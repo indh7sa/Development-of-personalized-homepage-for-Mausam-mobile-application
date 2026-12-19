@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "MAUSAM",
+    "slug": "mausam",
+    "description": "Personalized Weather Experience",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080D1B",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mausam.weather",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.mausam.weather",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#080D1B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "INTERNET"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow MAUSAM to access your location for local weather forecasts."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#4D9FFF"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#080D1B",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ]
+    ]
+  }
+}

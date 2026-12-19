@@ -1,0 +1,348 @@
+import { useState } from 'react';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTranslation } from 'react-i18next';
+
+import { AuthTextField } from '../components/AuthTextField';
+import { GlassCard } from '../components/GlassCard';
+import { ScreenContainer } from '../components/ScreenContainer';
+import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useAuth } from '../context/AuthContext';
+import type { RootStackParamList } from '../navigation/types';
+import { AuthServiceError, validateEmail, validatePassword } from '../services/authService';
+
+/**
+ * MAUSAM Firebase Email/Password Login Screen with validation and guest access fallback.
+ */
+export function LoginScreen() {
+  const { t } = useTranslation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { login, isConfigured } = useAuth();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleLogin = async () => {
+    const eErrKey = validateEmail(email);
+    const pErrKey = validatePassword(password);
+
+    setEmailError(eErrKey ? t(eErrKey) : null);
+    setPasswordError(pErrKey ? t(pErrKey) : null);
+    setSubmitError(null);
+
+    if (eErrKey || pErrKey) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await login(email, password);
+      navigation.navigate('MainTabs');
+    } catch (error) {
+      if (error instanceof AuthServiceError) {
+        setSubmitError(t(error.translationKey, { defaultValue: error.message }));
+      } else {
+        setSubmitError(t('authErrors.genericAuthFailed'));
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <ScreenContainer edges={['top', 'right', 'bottom', 'left']} style={styles.root}>
+      <View style={styles.ambientTopGlow} pointerEvents="none" />
+      <View style={styles.ambientBottomGlow} pointerEvents="none" />
+
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <View style={styles.topBar}>
+          <Pressable
+            onPress={() => navigation.goBack()}
+            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel={t('languageScreen.backA11y')}
+          >
+            <Ionicons name="arrow-back" size={20} color={COLORS.textPrimary} />
+          </Pressable>
+          <Text style={styles.brandText}>{t('common.appName')}</Text>
+          <View style={styles.topSpacer} />
+        </View>
+
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.scrollContent}
+        >
+          <View style={styles.contentInner}>
+            <Text style={styles.title}>{t('auth.loginTitle')}</Text>
+            <Text style={styles.subtitle}>{t('auth.loginSubtitle')}</Text>
+
+            {!isConfigured ? (
+              <GlassCard accent="purple" style={styles.configBanner} padding={SPACING.md}>
+                <View style={styles.bannerRow}>
+                  <Ionicons name="information-circle-outline" size={20} color={COLORS.accentPurple} />
+                  <Text style={styles.bannerText}>{t('auth.configMissingBanner')}</Text>
+                </View>
+              </GlassCard>
+            ) : null}
+
+            <GlassCard accent="blue" padding={SPACING.lg}>
+              <AuthTextField
+                label={t('auth.emailLabel')}
+                value={email}
+                onChangeText={setEmail}
+                placeholder={t('auth.emailPlaceholder')}
+                icon="mail-outline"
+                keyboardType="email-address"
+                error={emailError}
+              />
+
+              <AuthTextField
+                label={t('auth.passwordLabel')}
+                value={password}
+                onChangeText={setPassword}
+                placeholder={t('auth.passwordPlaceholder')}
+                icon="lock-closed-outline"
+                secureTextEntry
+                error={passwordError}
+                showToggleLabel={t('auth.showPasswordA11y')}
+                hideToggleLabel={t('auth.hidePasswordA11y')}
+              />
+
+              <Pressable
+                onPress={() => navigation.navigate('ForgotPassword')}
+                style={styles.forgotLink}
+                accessibilityRole="button"
+                accessibilityLabel={t('auth.forgotPassword')}
+              >
+                <Text style={styles.linkText}>{t('auth.forgotPassword')}</Text>
+              </Pressable>
+
+              {submitError ? (
+                <View style={styles.errorBanner}>
+                  <Ionicons name="alert-circle-outline" size={17} color={COLORS.accentPurple} />
+                  <Text style={styles.errorBannerText}>{submitError}</Text>
+                </View>
+              ) : null}
+
+              <Pressable
+                onPress={() => void handleLogin()}
+                disabled={isSubmitting}
+                style={({ pressed }) => [styles.primaryWrap, pressed && styles.pressed]}
+                accessibilityRole="button"
+                accessibilityLabel={t('auth.signInButton')}
+              >
+                <LinearGradient
+                  colors={GRADIENTS.accentPill}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.primaryButton}
+                >
+                  {isSubmitting ? (
+                    <ActivityIndicator size="small" color={COLORS.textPrimary} />
+                  ) : (
+                    <Text style={styles.primaryText}>{t('auth.signInButton')}</Text>
+                  )}
+                </LinearGradient>
+              </Pressable>
+            </GlassCard>
+
+            <View style={styles.footerLinks}>
+              <Pressable
+                onPress={() => navigation.navigate('Register')}
+                style={({ pressed }) => [pressed && styles.pressed]}
+                accessibilityRole="button"
+                accessibilityLabel={t('auth.noAccountRegister')}
+              >
+                <Text style={styles.footerPrompt}>
+                  {t('auth.noAccountPrompt')}{' '}
+                  <Text style={styles.linkText}>{t('auth.createAccountAction')}</Text>
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => navigation.navigate('MainTabs')}
+                style={({ pressed }) => [styles.guestButton, pressed && styles.pressed]}
+                accessibilityRole="button"
+                accessibilityLabel={t('auth.continueAsGuest')}
+              >
+                <Text style={styles.guestText}>{t('auth.continueAsGuest')}</Text>
+              </Pressable>
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ScreenContainer>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    overflow: 'hidden',
+  },
+  flex: {
+    flex: 1,
+  },
+  ambientTopGlow: {
+    position: 'absolute',
+    top: -110,
+    right: -90,
+    width: 260,
+    height: 260,
+    borderRadius: RADII.full,
+    backgroundColor: COLORS.glowBlue,
+  },
+  ambientBottomGlow: {
+    position: 'absolute',
+    bottom: -100,
+    left: -100,
+    width: 240,
+    height: 240,
+    borderRadius: RADII.full,
+    backgroundColor: COLORS.glowPurple,
+  },
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: SPACING.md,
+    paddingTop: SPACING.sm,
+    paddingBottom: SPACING.sm,
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderRadius: RADII.full,
+    backgroundColor: COLORS.backgroundSecondary,
+    borderWidth: 1,
+    borderColor: COLORS.borderGlass,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  brandText: {
+    ...TYPOGRAPHY.brandHeader,
+    color: COLORS.textPrimary,
+  },
+  topSpacer: {
+    width: 40,
+  },
+  scrollContent: {
+    paddingHorizontal: SPACING.md,
+    paddingTop: SPACING.md,
+    paddingBottom: SPACING.xxl,
+    alignItems: 'center',
+  },
+  contentInner: {
+    width: '100%',
+    maxWidth: 460,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: '700',
+    color: COLORS.textPrimary,
+    marginBottom: SPACING.xs,
+    lineHeight: 34,
+  },
+  subtitle: {
+    ...TYPOGRAPHY.body,
+    color: COLORS.textSecondary,
+    marginBottom: SPACING.lg,
+    lineHeight: 22,
+  },
+  configBanner: {
+    marginBottom: SPACING.md,
+  },
+  bannerRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: SPACING.xs,
+  },
+  bannerText: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textSecondary,
+    flex: 1,
+    lineHeight: 18,
+  },
+  forgotLink: {
+    alignSelf: 'flex-end',
+    marginBottom: SPACING.md,
+  },
+  linkText: {
+    ...TYPOGRAPHY.label,
+    color: COLORS.accentBlue,
+    lineHeight: 19,
+  },
+  errorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(147, 102, 255, 0.14)',
+    borderWidth: 1,
+    borderColor: COLORS.borderPurple,
+    borderRadius: RADII.md,
+    padding: SPACING.sm,
+    marginBottom: SPACING.md,
+    gap: SPACING.xs,
+  },
+  errorBannerText: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textPrimary,
+    flex: 1,
+    lineHeight: 18,
+  },
+  primaryWrap: {
+    borderRadius: RADII.full,
+    overflow: 'hidden',
+  },
+  primaryButton: {
+    height: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  primaryText: {
+    ...TYPOGRAPHY.label,
+    color: COLORS.textPrimary,
+    fontSize: 15,
+    lineHeight: 20,
+  },
+  footerLinks: {
+    alignItems: 'center',
+    marginTop: SPACING.lg,
+    gap: SPACING.md,
+  },
+  footerPrompt: {
+    ...TYPOGRAPHY.body,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+  },
+  guestButton: {
+    paddingVertical: SPACING.xs,
+    paddingHorizontal: SPACING.md,
+  },
+  guestText: {
+    ...TYPOGRAPHY.label,
+    color: COLORS.textMuted,
+  },
+  pressed: {
+    opacity: 0.78,
+  },
+});

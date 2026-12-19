@@ -1,0 +1,173 @@
+import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTranslation } from 'react-i18next';
+
+import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useLanguage } from '../context/LanguageContext';
+import type { DailyForecastItem } from '../types/weather';
+import { getWeatherIconName } from '../utils/greeting';
+import { formatLocalizedNumber } from '../utils/localeFormatting';
+import { GlassCard } from './GlassCard';
+import { SectionHeader } from './SectionHeader';
+
+interface WeeklyForecastSectionProps {
+  items: DailyForecastItem[];
+}
+
+/**
+ * 7-day forecast card with localized day/date labels and temperature range bars.
+ */
+export function WeeklyForecastSection({ items }: WeeklyForecastSectionProps) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+
+  const minWeekTemp = Math.min(...items.map((item) => item.lowTemp));
+  const maxWeekTemp = Math.max(...items.map((item) => item.highTemp));
+  const span = Math.max(1, maxWeekTemp - minWeekTemp);
+
+  return (
+    <View style={styles.section}>
+      <SectionHeader
+        title={t('weekly.title')}
+        subtitle={t('weekly.subtitle')}
+        icon="calendar-outline"
+      />
+
+      <GlassCard padding={SPACING.md}>
+        {items.map((dayItem, index) => {
+          const leftPercent = ((dayItem.lowTemp - minWeekTemp) / span) * 100;
+          const widthPercent = Math.max(
+            14,
+            ((dayItem.highTemp - dayItem.lowTemp) / span) * 100,
+          );
+          const isLast = index === items.length - 1;
+          const iconName = getWeatherIconName(dayItem.condition);
+
+          return (
+            <View key={dayItem.id} style={[styles.row, !isLast && styles.rowDivider]}>
+              <View style={styles.dayColumn}>
+                <Text style={[styles.dayText, index === 0 && styles.todayText]} numberOfLines={1}>
+                  {dayItem.day}
+                </Text>
+                <Text style={styles.dateText} numberOfLines={1}>
+                  {dayItem.dateLabel}
+                </Text>
+              </View>
+
+              <View style={styles.conditionColumn}>
+                <Ionicons
+                  name={iconName}
+                  size={20}
+                  color={dayItem.condition === 'sunny' ? COLORS.accentAmber : COLORS.accentBlue}
+                />
+                {dayItem.precipitationChance >= 20 ? (
+                  <Text style={styles.precipText}>
+                    {formatLocalizedNumber(dayItem.precipitationChance, language)}%
+                  </Text>
+                ) : null}
+              </View>
+
+              <View style={styles.rangeColumn}>
+                <Text style={styles.lowText}>
+                  {formatLocalizedNumber(dayItem.lowTemp, language)}°
+                </Text>
+                <View style={styles.barTrack}>
+                  <LinearGradient
+                    colors={GRADIENTS.tempRange}
+                    start={{ x: 0, y: 0.5 }}
+                    end={{ x: 1, y: 0.5 }}
+                    style={[
+                      styles.barFill,
+                      {
+                        left: `${leftPercent}%`,
+                        width: `${Math.min(100 - leftPercent, widthPercent)}%`,
+                      },
+                    ]}
+                  />
+                </View>
+                <Text style={styles.highText}>
+                  {formatLocalizedNumber(dayItem.highTemp, language)}°
+                </Text>
+              </View>
+            </View>
+          );
+        })}
+      </GlassCard>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: {
+    marginBottom: SPACING.xl,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: SPACING.sm,
+  },
+  rowDivider: {
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  dayColumn: {
+    width: 72,
+  },
+  dayText: {
+    ...TYPOGRAPHY.cardTitle,
+    color: COLORS.textPrimary,
+    lineHeight: 22,
+  },
+  todayText: {
+    color: COLORS.accentBlue,
+  },
+  dateText: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textMuted,
+    fontSize: 11,
+    lineHeight: 16,
+  },
+  conditionColumn: {
+    width: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.xxs,
+  },
+  precipText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: COLORS.accentCyan,
+  },
+  rangeColumn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.xs,
+  },
+  lowText: {
+    ...TYPOGRAPHY.label,
+    color: COLORS.textMuted,
+    width: 30,
+    textAlign: 'right',
+  },
+  barTrack: {
+    flex: 1,
+    height: 6,
+    borderRadius: RADII.full,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    overflow: 'hidden',
+  },
+  barFill: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    borderRadius: RADII.full,
+  },
+  highText: {
+    ...TYPOGRAPHY.label,
+    color: COLORS.textPrimary,
+    width: 30,
+    textAlign: 'left',
+  },
+});

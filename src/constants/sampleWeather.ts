@@ -1,0 +1,152 @@
+import { COLORS } from './theme';
+import type { BottomNavItem, SampleWeatherSnapshot } from '../types/weather';
+
+/**
+ * Clearly marked placeholder/sample data for Phase 2 UI verification.
+ * Live weather API integration will be added in a later phase.
+ */
+export const SAMPLE_WEATHER_PREVIEW: SampleWeatherSnapshot = {
+  isSampleData: true,
+  sampleLabel: 'Sample Preview',
+  locationName: 'Bengaluru',
+  regionLabel: 'Karnataka, IN',
+  currentTemperature: 26,
+  conditionLabel: 'Partly Cloudy',
+  conditionType: 'partly-cloudy',
+  feelsLike: 28,
+  highTemp: 29,
+  lowTemp: 19,
+  personalizedMessage:
+    'Pleasant morning breeze with soft afternoon clouds. Comfortable outdoor conditions are expected through early evening.',
+  recommendations: [
+    {
+      id: 'wear',
+      category: 'What to wear',
+      title: 'Light Cotton Layers',
+      detail: 'Keep a light overshirt handy for cooler evening gusts.',
+      icon: 'shirt-outline',
+      accentColor: COLORS.accentBlue,
+    },
+    {
+      id: 'umbrella',
+      category: 'Umbrella',
+      title: 'Not Needed Today',
+      detail: 'Low 15% rain chance; skies stay mostly dry.',
+      icon: 'umbrella-outline',
+      accentColor: COLORS.accentPurple,
+    },
+    {
+      id: 'outdoor',
+      category: 'Best outdoor time',
+      title: '6:30 AM – 9:30 AM',
+      detail: 'Mild 21°–24° warmth with gentle breeze and moderate UV.',
+      icon: 'walk-outline',
+      accentColor: COLORS.accentEmerald,
+    },
+    {
+      id: 'travel',
+      category: 'Travel suitability',
+      title: 'Ideal Conditions',
+      detail: '10 km visibility and calm winds for smooth commuting.',
+      icon: 'car-outline',
+      accentColor: COLORS.accentCyan,
+    },
+  ],
+  hourlyForecast: [
+    { id: 'h-now', time: 'Now', temperature: 26, condition: 'partly-cloudy', precipitationChance: 10, isCurrent: true },
+    { id: 'h-11', time: '11 AM', temperature: 27, condition: 'sunny', precipitationChance: 5 },
+    { id: 'h-12', time: '12 PM', temperature: 28, condition: 'sunny', precipitationChance: 5 },
+    { id: 'h-13', time: '1 PM', temperature: 29, condition: 'partly-cloudy', precipitationChance: 10 },
+    { id: 'h-14', time: '2 PM', temperature: 29, condition: 'partly-cloudy', precipitationChance: 15 },
+    { id: 'h-16', time: '4 PM', temperature: 27, condition: 'cloudy', precipitationChance: 20 },
+    { id: 'h-18', time: '6 PM', temperature: 24, condition: 'cloudy', precipitationChance: 15 },
+    { id: 'h-20', time: '8 PM', temperature: 22, condition: 'clear-night', precipitationChance: 10 },
+    { id: 'h-22', time: '10 PM', temperature: 20, condition: 'clear-night', precipitationChance: 5 },
+  ],
+  weeklyForecast: [
+    { id: 'd-1', day: 'Today', dateLabel: 'Tue', condition: 'partly-cloudy', conditionLabel: 'Partly Cloudy', lowTemp: 19, highTemp: 29, precipitationChance: 15 },
+    { id: 'd-2', day: 'Wed', dateLabel: 'Dec 16', condition: 'sunny', conditionLabel: 'Sunny', lowTemp: 18, highTemp: 30, precipitationChance: 5 },
+    { id: 'd-3', day: 'Thu', dateLabel: 'Dec 17', condition: 'partly-cloudy', conditionLabel: 'Breezy', lowTemp: 19, highTemp: 28, precipitationChance: 20 },
+    { id: 'd-4', day: 'Fri', dateLabel: 'Dec 18', condition: 'rain', conditionLabel: 'Light Showers', lowTemp: 18, highTemp: 25, precipitationChance: 65 },
+    { id: 'd-5', day: 'Sat', dateLabel: 'Dec 19', condition: 'cloudy', conditionLabel: 'Overcast', lowTemp: 17, highTemp: 26, precipitationChance: 35 },
+    { id: 'd-6', day: 'Sun', dateLabel: 'Dec 20', condition: 'partly-cloudy', conditionLabel: 'Clear Spells', lowTemp: 18, highTemp: 28, precipitationChance: 15 },
+    { id: 'd-7', day: 'Mon', dateLabel: 'Dec 21', condition: 'sunny', conditionLabel: 'Mostly Sunny', lowTemp: 19, highTemp: 29, precipitationChance: 10 },
+  ],
+  highlights: [
+    {
+      id: 'uv',
+      label: 'UV Index',
+      value: '5',
+      status: 'Moderate',
+      detail: 'Sun protection 11 AM – 3 PM',
+      icon: 'sunny-outline',
+      accentColor: COLORS.accentAmber,
+      progress: 0.45,
+    },
+    {
+      id: 'aqi',
+      label: 'Air Quality (AQI)',
+      value: '42',
+      status: 'Good',
+      detail: 'Clean air · Low PM2.5',
+      icon: 'leaf-outline',
+      accentColor: COLORS.accentEmerald,
+      progress: 0.22,
+    },
+    {
+      id: 'humidity',
+      label: 'Humidity',
+      value: '58%',
+      status: 'Balanced',
+      detail: 'Dew point around 16°C',
+      icon: 'water-outline',
+      accentColor: COLORS.accentBlue,
+      progress: 0.58,
+    },
+    {
+      id: 'wind',
+      label: 'Wind Speed',
+      value: '14 km/h',
+      status: 'WSW Breeze',
+      detail: 'Gusts up to 20 km/h',
+      icon: 'speedometer-outline',
+      accentColor: COLORS.accentCyan,
+      progress: 0.35,
+    },
+    {
+      id: 'sun',
+      label: 'Sunrise & Sunset',
+      value: '6:32 AM',
+      status: 'Sunset 6:04 PM',
+      detail: '11h 32m total daylight',
+      icon: 'partly-sunny-outline',
+      accentColor: COLORS.accentPurple,
+      progress: 0.52,
+    },
+    {
+      id: 'rain',
+      label: 'Rain Probability',
+      value: '15%',
+      status: 'Low Chance',
+      detail: 'Minimal passing cloud mist',
+      icon: 'rainy-outline',
+      accentColor: COLORS.accentBlue,
+      progress: 0.15,
+    },
+  ],
+  alert: {
+    id: 'alert-1',
+    severity: 'Sample Advisory',
+    title: 'Cooler Evening Breeze Expected',
+    summary:
+      'Gentle westerly gusts around 18–20 km/h after sunset may bring a crisp 4° drop in perceived temperature.',
+    timeWindow: '6:00 PM – 10:00 PM',
+  },
+};
+
+export const BOTTOM_NAV_ITEMS: BottomNavItem[] = [
+  { key: 'home', label: 'Home', icon: 'home-outline', activeIcon: 'home' },
+  { key: 'map', label: 'Map', icon: 'map-outline', activeIcon: 'map' },
+  { key: 'alerts', label: 'Alerts', icon: 'notifications-outline', activeIcon: 'notifications' },
+  { key: 'profile', label: 'Profile', icon: 'person-outline', activeIcon: 'person' },
+];
