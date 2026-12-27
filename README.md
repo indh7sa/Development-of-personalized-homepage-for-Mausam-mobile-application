@@ -1,6 +1,6 @@
 <<<<<<< HEAD
 <div align="center">
-
+link:https://mausam-weather-kr5ewwtr4-indhusanjay09-4767.vercel.app/
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1B2F66,50:4D9FFF,100:9366FF&height=220&section=header&text=MAUSAM&fontSize=68&fontColor=ffffff&animation=fadeIn&desc=Your%20Weather.%20Your%20Lifestyle.%20Your%20Experience.&descSize=18&fontAlignY=36&descAlignY=58" alt="MAUSAM banner" width="100%" />
 
 <img src="./assets/icon.png" alt="MAUSAM app icon" width="130" />
