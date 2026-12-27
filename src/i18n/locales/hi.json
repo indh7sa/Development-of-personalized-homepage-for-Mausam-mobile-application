@@ -1,0 +1,504 @@
+{
+  "common": {
+    "appName": "MAUSAM",
+    "done": "पूर्ण",
+    "retry": "पुनः प्रयास करें",
+    "close": "बंद करें",
+    "resetDefault": "डिफ़ॉल्ट रीसेट करें",
+    "attribution": "लाइव मौसम डेटा: Open-Meteo",
+    "currentLocation": "वर्तमान स्थान",
+    "global": "वैश्विक"
+  },
+  "tabs": {
+    "home": "होम",
+    "weatherMap": "मौसम मानचित्र",
+    "alerts": "अलर्ट",
+    "profile": "प्रोफ़ाइल"
+  },
+  "header": {
+    "selectLocation": "स्थान चुनें",
+    "locationDenied": "स्थान अनुमति अस्वीकृत",
+    "searching": "खोज रहे हैं...",
+    "changeLocationA11y": "स्थान बदलें",
+    "searchLocationA11y": "स्थान खोजें",
+    "notificationsA11y": "मौसम सूचनाएं",
+    "profileA11y": "उपयोगकर्ता प्रोफ़ाइल"
+  },
+  "hero": {
+    "updatedAt": "अपडेट {{time}}",
+    "feelsLike": "महसूस {{temp}}°",
+    "highShort": "अधिकतम: {{temp}}°",
+    "lowShort": "न्यूनतम: {{temp}}°",
+    "tempUnit": "C",
+    "illustrationA11y": "वर्तमान मौसम चित्रण"
+  },
+  "states": {
+    "loadingTitle": "लाइव मौसम लोड हो रहा है",
+    "loadingMessage": "Open-Meteo से आपके स्थानीय पूर्वानुमान से जुड़ रहा है...",
+    "permissionTitle": "स्थान अनुमति आवश्यक है",
+    "permissionDefault": "स्थानीय मौसम अपने आप लोड करने के लिए स्थान की अनुमति दें या कोई शहर खोजें।",
+    "errorTitle": "मौसम लोड नहीं हो सका",
+    "errorDefault": "कृपया अपना इंटरनेट कनेक्शन जांचें और पुनः प्रयास करें।",
+    "searchCity": "शहर खोजें",
+    "allowLocation": "स्थान अनुमति दें"
+  },
+  "searchModal": {
+    "title": "शहर खोजें",
+    "placeholder": "शहर का नाम दर्ज करें (जैसे दिल्ली, मुंबई)",
+    "useCurrentGps": "वर्तमान GPS स्थान उपयोग करें",
+    "searching": "शहर खोज रहे हैं...",
+    "typeHint": "दुनिया भर के शहर खोजने के लिए कम से कम 2 अक्षर लिखें।",
+    "noResults": "\"{{query}}\" से मेल खाने वाला कोई शहर नहीं मिला।",
+    "retrySearch": "पुनः खोजें",
+    "closeSearchA11y": "खोज बंद करें",
+    "clearSearchA11y": "खोज साफ़ करें"
+  },
+  "customizeModal": {
+    "title": "होमपेज कस्टमाइज़ करें",
+    "subtitle": "कार्ड का क्रम बदलें या अनावश्यक सेक्शन छिपाएं",
+    "closeA11y": "कस्टमाइज़ेशन बंद करें",
+    "moveUpA11y": "{{label}} को ऊपर ले जाएं",
+    "moveDownA11y": "{{label}} को नीचे ले जाएं",
+    "toggleA11y": "{{label}} को टॉगल करें",
+    "cards": {
+      "greeting": {
+        "label": "व्यक्तिगत अभिवादन",
+        "description": "समय के अनुसार अभिवादन और मौसम सारांश"
+      },
+      "savedLocations": {
+        "label": "सहेजे गए स्थान",
+        "description": "आपके सहेजे गए शहरों का लाइव मौसम"
+      },
+      "recommendations": {
+        "label": "स्मार्ट सुझाव",
+        "description": "कपड़े, छाता, बाहरी समय और यात्रा सलाह"
+      },
+      "hourly": {
+        "label": "24-घंटे का पूर्वानुमान",
+        "description": "हर घंटे का तापमान और बारिश की संभावना"
+      },
+      "weekly": {
+        "label": "7-दिन का पूर्वानुमान",
+        "description": "साप्ताहिक मौसम और तापमान सीमा"
+      },
+      "highlights": {
+        "label": "मौसम की मुख्य बातें",
+        "description": "UV इंडेक्स, नमी, हवा, सूर्योदय/सूर्यास्त और AQI"
+      },
+      "alerts": {
+        "label": "मौसम अलर्ट",
+        "description": "पूर्वानुमान आधारित सुरक्षा सूचनाएं"
+      }
+    }
+  },
+  "greeting": {
+    "morning": "सुप्रभात",
+    "afternoon": "नमस्कार",
+    "evening": "शुभ संध्या",
+    "night": "शुभ रात्रि",
+    "briefs": {
+      "studentRain": "{{condition}} · {{temp}}°C (अधिकतम {{high}}°C / न्यूनतम {{low}}°C)। आज {{rain}}% बारिश की संभावना है, कैंपस में किताबों और इलेक्ट्रॉनिक्स को सुरक्षित रखें।",
+      "studentClear": "{{condition}} · {{temp}}°C (अधिकतम {{high}}°C / न्यूनतम {{low}}°C)। {{rain}}% कम बारिश जोखिम से कक्षाओं के बीच आना-जाना आरामदायक रहेगा।",
+      "farmerWindy": "खेत की स्थिति {{conditionLower}} · {{temp}}°C, {{wind}} km/h {{compass}} हवा और {{rain}}% बारिश संभावना। तेज़ हवा छिड़काव कार्यों को प्रभावित कर सकती है।",
+      "farmerCalm": "खेत की स्थिति {{conditionLower}} · {{temp}}°C, {{wind}} km/h {{compass}} हवा और {{rain}}% बारिश संभावना। शांत हवा नियमित कृषि कार्यों के लिए अनुकूल है।",
+      "travellerRain": "अभी {{conditionLower}} · {{temp}}°C (महसूस {{feelsLike}}°C), आज {{low}}°–{{high}}°C। {{rain}}% तक बारिश संभव है—यात्रा में इनडोर विकल्प रखें।",
+      "travellerClear": "अभी {{conditionLower}} · {{temp}}°C (महसूस {{feelsLike}}°C), आज {{low}}°–{{high}}°C। {{rain}}% कम बारिश संभावना भ्रमण के लिए अनुकूल है।",
+      "fitnessWarm": "अभी {{temp}}°C, {{humidity}}% नमी और {{wind}} km/h हवा। अधिक गर्मी महसूस होने से सुबह या शाम का व्यायाम चुनें और पर्याप्त पानी पिएं।",
+      "fitnessComfort": "अभी {{temp}}°C, {{humidity}}% नमी और {{wind}} km/h हवा। आउटडोर दौड़ और व्यायाम के लिए संतुलित तापमान।",
+      "commuterRain": "आपके मार्ग पर {{condition}} · {{temp}}°C, {{wind}} km/h {{compass}} हवा और {{rain}}% बारिश की संभावना। गीली सड़कों के लिए अतिरिक्त समय लेकर निकलें।",
+      "commuterClear": "आपके मार्ग पर {{condition}} · {{temp}}°C, {{wind}} km/h {{compass}} हवा और {{rain}}% बारिश की संभावना। आज का सफर सुगम रहने की उम्मीद है।"
+    }
+  },
+  "personas": {
+    "personalizeFor": "व्यक्तिगत प्राथमिकता",
+    "customizeCards": "कार्ड बदलें",
+    "activePersona": "सक्रिय प्रोफ़ाइल",
+    "items": {
+      "commuter": {
+        "label": "दैनिक यात्री",
+        "shortLabel": "यात्री",
+        "tagline": "यातायात सुविधा, बारिश तैयारी और दृश्यता"
+      },
+      "student": {
+        "label": "छात्र",
+        "shortLabel": "छात्र",
+        "tagline": "कैंपस आवागमन, बैग सुरक्षा और आउटडोर समय"
+      },
+      "farmer": {
+        "label": "किसान",
+        "shortLabel": "किसान",
+        "tagline": "खेत कार्य समय, हवा की गति और वर्षा अनुमान"
+      },
+      "traveller": {
+        "label": "पर्यटक",
+        "shortLabel": "पर्यटक",
+        "tagline": "भ्रमण समय, पैकिंग और मार्ग तैयारी"
+      },
+      "fitness": {
+        "label": "फिटनेस प्रेमी",
+        "shortLabel": "फिटनेस",
+        "tagline": "व्यायाम का श्रेष्ठ समय, नमी और वायु आराम"
+      }
+    }
+  },
+  "recommendations": {
+    "sectionTitle": "स्मार्ट सुझाव",
+    "tailoredFor": "{{persona}} के लिए सुझाव",
+    "weatherDriven": "मौसम आधारित",
+    "generalAdvice": "सामान्य सलाह",
+    "categories": {
+      "wear": "क्या पहनें",
+      "umbrella": "छाता",
+      "outdoor": "बाहरी गतिविधि",
+      "bestTime": "बाहर जाने का श्रेष्ठ समय",
+      "travel": "यात्रा सुझाव",
+      "routine": "{{persona}} दिनचर्या"
+    },
+    "wear": {
+      "hotFitnessTitle": "पसीना सोखने वाले कपड़े",
+      "hotTitle": "हल्के हवादार कपड़े",
+      "hotDetail": "{{feelsLike}}°C गर्म एहसास; हल्के और हवादार कपड़े पहनें।",
+      "coldCommuterTitle": "गर्म विंटर कोट",
+      "coldTitle": "गर्म लेयर्ड जैकेट",
+      "coldDetail": "{{feelsLike}}°C ठंडक; हवा से बचाने वाले गर्म कपड़े पहनें।",
+      "coolStudentTitle": "हल्की हुडी या कार्डिगन",
+      "coolTitle": "हल्की जैकेट",
+      "coolDetail": "{{feelsLike}}°C हल्की ठंड; एक अतिरिक्त परत आरामदायक रहेगी।",
+      "mildTitle": "हल्के सूती कपड़े",
+      "mildDetail": "महसूस {{feelsLike}}°C (वास्तविक {{temp}}°C); आज के लिए हवादार कपड़े उपयुक्त हैं।",
+      "wetFootwearNote": " वाटर-रेज़िस्टेंट जूते पहनें।"
+    },
+    "umbrella": {
+      "packBagTitle": "छाता और बैग कवर रखें",
+      "carryTitle": "बारिश से बचाव साथ रखें",
+      "notNeededTitle": "छाते की ज़रूरत नहीं",
+      "neededDetail": "आज {{rain}}% बारिश संभावना (अभी {{precipMm}} mm)।",
+      "dryDetail": "आज {{rain}}% कम बारिश संभावना; मौसम शुष्क रहने की उम्मीद है।"
+    },
+    "outdoor": {
+      "idealTitle": "बेहद अनुकूल",
+      "moderateTitle": "मध्यम · समय सोचकर चुनें",
+      "indoorsTitle": "अंदर रहना बेहतर",
+      "detail": "{{context}} · अधिकतम UV {{uvMax}}, {{wind}} km/h हवा।",
+      "context": {
+        "student": "कैंपस खेल और पैदल चलना",
+        "farmer": "बाहरी फसल और खेत कार्य",
+        "traveller": "खुले स्थानों का भ्रमण और सैर",
+        "fitness": "आउटडोर दौड़ और साइकिलिंग",
+        "commuter": "पैदल या दोपहिया यात्रा"
+      }
+    },
+    "bestTime": {
+      "unavailableTitle": "पूर्वानुमान उपलब्ध नहीं",
+      "unavailableDetail": "प्रति घंटे का पूर्वानुमान अभी उपलब्ध नहीं है।",
+      "aroundTime": "लगभग {{time}}",
+      "detail": "पूर्वानुमान {{temp}}°C और {{rain}}% बारिश की संभावना दिखाता है।"
+    },
+    "travel": {
+      "delayTitle": "अनावश्यक यात्रा टालें",
+      "cautionTitle": "सावधानी से यात्रा करें",
+      "smoothTitle": "सुगम यात्रा संभावना",
+      "travellerDetail": "दिन की यात्रा के लिए दृश्यता और {{wind}} km/h {{compass}} हवा अनुकूलित है।",
+      "defaultDetail": "मार्गों पर {{wind}} km/h {{compass}} हवा और {{rain}}% बारिश संभावना।"
+    },
+    "general": {
+      "studentTitle": "कैंपस बैग तैयार रखें",
+      "studentDetail": "लंबे अध्ययन दिनों के लिए पानी की बोतल और हल्का कवर बैग में रखें।",
+      "farmerTitle": "सुबह के खेत कार्य तय करें",
+      "farmerDetail": "दोपहर की थकान से पहले भारी काम निपटाएं और मिट्टी की नमी दर्ज करें।",
+      "travellerTitle": "ऑफ़लाइन बैकअप रखें",
+      "travellerDetail": "नए मार्गों पर जाने से पहले ऑफ़लाइन मानचित्र और टिकट सहेज लें।",
+      "fitnessTitle": "वार्म-अप और गति संतुलित रखें",
+      "fitnessDetail": "5 मिनट के वार्म-अप से शुरुआत करें और अपनी क्षमता अनुसार गति रखें।",
+      "commuterTitle": "व्यस्त समय से पहले निकलें",
+      "commuterDetail": "अप्रत्याशित देरी से बचने के लिए 10 मिनट पहले प्रस्थान करें।"
+    }
+  },
+  "hourly": {
+    "title": "प्रति घंटा पूर्वानुमान",
+    "subtitle": "अगले 24 घंटे",
+    "now": "अभी"
+  },
+  "weekly": {
+    "title": "7-दिन का पूर्वानुमान",
+    "subtitle": "साप्ताहिक दृष्टिकोण",
+    "today": "आज"
+  },
+  "highlights": {
+    "title": "मौसम की मुख्य बातें",
+    "subtitle": "आज के आंकड़े",
+    "uv": "UV इंडेक्स",
+    "aqi": "वायु गुणवत्ता (US AQI)",
+    "humidity": "सापेक्ष आर्द्रता",
+    "wind": "हवा की गति",
+    "sun": "सूर्योदय और सूर्यास्त",
+    "precip": "वर्षा",
+    "outdoorSuitability": "बाहरी उपयुक्तता",
+    "rainProbability": "बारिश की संभावना",
+    "unavailable": "उपलब्ध नहीं",
+    "rainShort": "बारिश",
+    "status": {
+      "low": "कम",
+      "moderate": "मध्यम",
+      "high": "अधिक",
+      "veryHigh": "बहुत अधिक",
+      "good": "अच्छा",
+      "sensitive": "संवेदनशील समूह",
+      "unhealthy": "अस्वस्थ",
+      "humid": "नमी अधिक",
+      "dry": "शुष्क",
+      "comfortable": "आरामदायक",
+      "sunsetAt": "सूर्यास्त {{time}}",
+      "maxChance": "{{chance}}% अधिकतम संभावना",
+      "sourceUnavailable": "स्रोत उपलब्ध नहीं"
+    },
+    "detail": {
+      "uv": "दैनिक शिखर {{uvMax}} · धूप से बचाव",
+      "pm25": "PM2.5: {{pm25}} µg/m³",
+      "aqiSource": "Open-Meteo वायु गुणवत्ता",
+      "aqiUnavailable": "स्रोत से वायु गुणवत्ता डेटा उपलब्ध नहीं",
+      "unavailable": "स्रोत से डेटा उपलब्ध नहीं",
+      "cloudCover": "बादल आवरण {{cloud}}%",
+      "windDirection": "{{compass}} दिशा से हवा",
+      "solarSchedule": "स्थानीय सूर्य समय",
+      "precipCloud": "बादल आवरण {{cloud}}%"
+    }
+  },
+  "alerts": {
+    "sectionTitle": "मौसम अलर्ट",
+    "sectionSubtitle": "सलाह सूचना",
+    "stormSeverity": "तूफ़ान पूर्वानुमान अलर्ट",
+    "stormTitleUpcoming": "आंधी-तूफ़ान की संभावना ({{time}})",
+    "stormSummary": "अगले 24 घंटों में गरज-चमक की संभावना है। सुरक्षित स्थान पर रहें।",
+    "rainSeverity": "बारिश सलाह",
+    "rainTitle": "पूर्वानुमान में बारिश",
+    "rainSummary": "आज बारिश की संभावना {{rain}}% तक है। यात्रा के लिए अतिरिक्त समय रखें।",
+    "windSeverity": "तेज़ हवा सूचना",
+    "windTitle": "तेज़ हवा के झोंके",
+    "windSummary": "वर्तमान हवा की गति {{wind}} km/h है। हल्की बाहरी वस्तुएं सुरक्षित करें।",
+    "fogSeverity": "दृश्यता सलाह",
+    "fogTitle": "{{condition}} से कम दृश्यता",
+    "fogSummary": "कोहरे में वाहन चलाते समय विशेष सावधानी बरतें।",
+    "uvSeverity": "धूप और गर्मी सूचना",
+    "uvTitle": "दिन में उच्च UV स्तर",
+    "uvSummary": "UV इंडेक्स {{uvMax}} और तापमान {{high}}°C तक पहुंचेगा। धूप से सुरक्षा अपनाएं।",
+    "coldSeverity": "ठंड मौसम सूचना",
+    "coldTitle": "रात में ठंडा तापमान",
+    "coldSummary": "तापमान {{low}}°C के पास जा सकता है। गर्म कपड़े पहनें।",
+    "calmSeverity": "मौसम सामान्य",
+    "calmTitle": "शांत स्थानीय मौसम",
+    "calmSummary": "{{conditionLower}} स्थिति में अगले 24 घंटों के लिए कोई गंभीर चेतावनी नहीं है।",
+    "currentConditions": "वर्तमान स्थिति",
+    "today": "आज",
+    "next24Hours": "अगले 24 घंटे",
+    "middayHours": "दोपहर के घंटे",
+    "overnight": "रात / सुबह तड़के",
+    "aroundTime": "लगभग {{time}}",
+    "startingTime": "शुरुआत ~{{time}}"
+  },
+  "weatherCodes": {
+    "clearSky": "साफ़ आकाश",
+    "clearNight": "साफ़ रात",
+    "mainlyClear": "मुख्यतः साफ़",
+    "mostlyClear": "अधिकतर साफ़",
+    "partlyCloudy": "आंशिक बादल",
+    "overcast": "घने बादल",
+    "foggy": "कोहरा",
+    "rimeFog": "बर्फीला कोहरा",
+    "lightDrizzle": "हल्की फुहार",
+    "freezingDrizzle": "जमाने वाली फुहार",
+    "lightRain": "हल्की बारिश",
+    "moderateRain": "मध्यम बारिश",
+    "heavyRain": "तेज़ बारिश",
+    "freezingRain": "बर्फीली बारिश",
+    "snowfall": "हिमपात",
+    "rainShowers": "बारिश की बौछारें",
+    "heavyShowers": "तेज़ बौछारें",
+    "thunderstorm": "गरज के साथ बारिश",
+    "severeThunderstorm": "तीव्र आंधी-तूफ़ान",
+    "cloudy": "बादल छाए"
+  },
+  "compass": {
+    "N": "उ",
+    "NE": "उ-पू",
+    "E": "पू",
+    "SE": "द-पू",
+    "S": "द",
+    "SW": "द-प",
+    "W": "प",
+    "NW": "उ-प"
+  },
+  "weatherMap": {
+    "title": "मौसम मानचित्र",
+    "subtitle": "इंटरैक्टिव वायुमंडलीय परतें",
+    "heroTitle": "इंटरैक्टिव रडार कैनवास",
+    "heroDescription": "लाइव उपग्रह चित्र, वर्षा रडार और क्षेत्रीय मौसम परतें आगामी चरण में यहां जोड़ी जाएंगी।",
+    "supportedLayers": "समर्थित मानचित्र परतें",
+    "layers": {
+      "radar": "वर्षा रडार",
+      "temp": "तापमान हीटमैप",
+      "wind": "पवन प्रवाह",
+      "clouds": "बादल आवरण"
+    }
+  },
+  "alertsScreen": {
+    "title": "अलर्ट",
+    "subtitle": "मौसम सलाह और सुरक्षा सूचनाएं",
+    "emptyTitle": "कोई सक्रिय लाइव अलर्ट नहीं",
+    "emptyBody": "लाइव अलर्ट फ़ीड जुड़ने पर क्षेत्रीय चेतावनियां और कस्टम सूचनाएं यहां दिखेंगी।",
+    "categoriesTitle": "अलर्ट श्रेणियां",
+    "categories": {
+      "severeTitle": "गंभीर मौसम चेतावनी",
+      "severeDesc": "तेज़ हवाएं, आंधी-तूफ़ान और अत्यधिक तापमान की सूचनाएं।",
+      "rainTitle": "बारिश और यात्रा अलर्ट",
+      "rainDesc": "आपके स्थान पर बारिश पहुंचने से पहले समय पर छाता सूचना।",
+      "airTitle": "वायु गुणवत्ता और UV सूचनाएं",
+      "airDesc": "AQI या UV स्तर आपकी सीमा से ऊपर जाने पर उपयोगी अलर्ट।"
+    }
+  },
+  "profile": {
+    "title": "प्रोफ़ाइल",
+    "subtitle": "व्यक्तिगतकरण और प्राथमिकताएं",
+    "settingsHeading": "सेटिंग्स और डिस्प्ले",
+    "changeLanguage": "भाषा बदलें",
+    "customizeCards": "होमपेज कार्ड कस्टमाइज़ करें",
+    "visibleCount": "{{visible}}/{{total}} दृश्यमान",
+    "tempScale": "तापमान इकाई",
+    "tempScaleValue": "सेल्सियस (°C)",
+    "appearance": "थीम",
+    "appearanceValue": "MAUSAM डीप नेवी"
+  },
+  "languageScreen": {
+    "title": "भाषा",
+    "subtitle": "अपनी पसंदीदा ऐप भाषा चुनें",
+    "currentLabel": "चयनित भाषा",
+    "selectTitle": "उपलब्ध भाषाएं",
+    "note": "बदलाव पूरे ऐप में तुरंत लागू होते हैं। मौसम इकाइयां (°C, km/h, mm) अपरिवर्तित रहती हैं।",
+    "backA11y": "वापस जाएं"
+  },
+  "errors": {
+    "timeout": "मौसम अनुरोध का समय समाप्त हो गया। कृपया कनेक्शन जांचें और पुनः प्रयास करें।",
+    "network": "मौसम सेवा तक नहीं पहुंच सके। इंटरनेट कनेक्शन जांचें और पुनः प्रयास करें।",
+    "apiStatus": "मौसम सेवा ने स्थिति {{status}} लौटाई।",
+    "invalidResponse": "मौसम सेवा से अप्रत्याशित उत्तर प्राप्त हुआ।",
+    "incompleteForecast": "Open-Meteo ने अधूरा पूर्वानुमान डेटा लौटाया।",
+    "locationDenied": "स्थान की अनुमति अस्वीकार की गई। लाइव मौसम देखने के लिए अनुमति दें या शहर खोजें।",
+    "locationError": "डिवाइस का स्थान नहीं मिल सका। GPS सेटिंग जांचें या शहर खोजें।",
+    "citySearchError": "अभी शहर खोजे नहीं जा सके। अपना कनेक्शन जांचें।",
+    "genericWeatherError": "अभी मौसम लोड नहीं हो सका। कृपया पुनः प्रयास करें।"
+  },
+  "account": {
+    "guestTitle": "अतिथि मोड",
+    "guestSubtitle": "अपनी प्राथमिकताएं, पसंदीदा शहर और पर्सोना सिंक करने के लिए साइन इन करें।",
+    "cloudSynced": "क्लाउड सिंक सक्रिय",
+    "signOut": "साइन आउट"
+  },
+  "favorites": {
+    "savedCities": "पसंदीदा स्थान",
+    "liveSnapshots": "लाइव स्थिति",
+    "addCityButton": "शहर जोड़ें",
+    "emptyNote": "शहर सहेजने के लिए होम हेडर पर दिल आइकन दबाएं या शहर खोजें।",
+    "addA11y": "पसंदीदा स्थानों में जोड़ें",
+    "removeA11y": "पसंदीदा स्थानों से हटाएं"
+  },
+  "assistant": {
+    "title": "मौसम सहायक",
+    "bannerTitle": "MAUSAM मौसम सहायक से पूछें",
+    "bannerSubtitle": "लाइव Open-Meteo डेटा पर आधारित तुरंत उत्तर",
+    "groundedTag": "Open-Meteo लाइव",
+    "aiNotConfiguredBanner": "बाहरी AI प्रदाता (.env में EXPO_PUBLIC_AI_ENDPOINT / EXPO_PUBLIC_AI_API_KEY) कॉन्फ़िगर नहीं है। लाइव Open-Meteo डेटा पर आधारित स्थानीय सहायक सक्रिय है।",
+    "welcomeWithCity": "नमस्ते! {{city}} के तापमान, बारिश, कपड़े, UV, AQI या बाहर जाने के श्रेष्ठ समय के बारे में पूछें।",
+    "welcomeLoading": "सटीक उत्तर के लिए लाइव मौसम डेटा लोड हो रहा है...",
+    "welcomeNoCity": "लाइव मौसम अभी लोड नहीं हुआ है। पहले होम पर स्थान अनुमति दें या शहर चुनें।",
+    "noWeatherData": "लाइव मौसम डेटा अभी उपलब्ध नहीं है। होम टैब पर शहर लोड करें और फिर पूछें।",
+    "unavailableValue": "उपलब्ध नहीं",
+    "inputPlaceholder": "बारिश, कपड़े, UV, AQI या यात्रा के बारे में पूछें...",
+    "sendA11y": "प्रश्न भेजें",
+    "prompts": {
+      "summary": "आज का मौसम सारांश",
+      "umbrella": "क्या मुझे छाता चाहिए?",
+      "wear": "आज क्या पहनना चाहिए?",
+      "outdoor": "बाहर जाने का श्रेष्ठ समय?",
+      "aqiUv": "UV, AQI और सूर्य समय",
+      "weekly": "कल का पूर्वानुमान क्या है?"
+    },
+    "replies": {
+      "summary": "{{city}}: {{condition}}, {{temp}}°C (महसूस {{feels}}°C), अधिकतम {{high}}°C / न्यूनतम {{low}}°C। {{brief}}",
+      "umbrella": "{{city}} के लिए छाता जांच: {{title}}। {{detail}}",
+      "wear": "{{city}} कपड़ों की सलाह ({{temp}}°C, महसूस {{feels}}°C): {{title}}। {{detail}}",
+      "outdoor": "{{city}} बाहरी गतिविधि: {{suitability}}। श्रेष्ठ समय: {{window}}। {{summary}}",
+      "aqiAvailable": "US AQI {{aqi}} है",
+      "aqiUnavailable": "वायु गुणवत्ता (AQI) डेटा अभी स्रोत से उपलब्ध नहीं है",
+      "aqiUv": "{{city}} विवरण: UV इंडेक्स {{uv}} (शिखर {{uvMax}})। {{aqiPart}}। सूर्योदय {{sunrise}}, सूर्यास्त {{sunset}}।",
+      "weekly": "{{city}} आज: {{high}}°C / {{low}}°C। कल का पूर्वानुमान: {{tomorrowCondition}}, {{tomorrowLow}}°C से {{tomorrowHigh}}°C, {{tomorrowRain}}% बारिश संभावना।",
+      "windTravel": "{{city}} हवा और यात्रा: {{wind}} km/h {{compass}} हवा। {{title}} — {{detail}}"
+    }
+  },
+  "notifications": {
+    "permissionGrantedTitle": "स्मार्ट मौसम सूचनाएं सक्षम हैं",
+    "permissionGrantedBody": "आपको अपनी प्राथमिकताओं के अनुसार डुप्लिकेट-मुक्त बारिश रिमाइंडर और पूर्वानुमान सलाह मिलेगी।",
+    "permissionPromptTitle": "मौसम सूचनाएं सक्षम करें",
+    "permissionPromptBody": "बारिश या गंभीर मौसम बदलाव से पहले सूचना पाने के लिए अनुमति दें।",
+    "enableButton": "सूचनाएं अनुमति दें",
+    "forecastBasedLabel": "पूर्वानुमान सलाह (Open-Meteo)",
+    "officialWarningDistinction": "यह सूचना Open-Meteo पूर्वानुमान डेटा पर आधारित है, कोई आधिकारिक सरकारी मौसम चेतावनी नहीं है।",
+    "extremeForecastTitle": "{{city}} के लिए पूर्वानुमान सलाह",
+    "extremeForecastBody": "पूर्वानुमान में {{wind}} km/h हवा / {{high}}°C तापमान दिख रहा है। {{disclaimer}}",
+    "rainForecastTitle": "बारिश पूर्वानुमान रिमाइंडर · {{city}}",
+    "rainForecastBody": "Open-Meteo {{rain}}% बारिश संभावना ({{precipMm}} mm अभी) दिखाता है। छाता साथ रखें।"
+  },
+  "notificationsPrefs": {
+    "title": "सूचना प्राथमिकताएं",
+    "severeAlerts": "गंभीर मौसम अलर्ट",
+    "rainReminders": "बारिश और छाता रिमाइंडर",
+    "dailySummary": "दैनिक सुबह का सारांश"
+  },
+  "auth": {
+    "loginTitle": "वापसी पर स्वागत है",
+    "loginSubtitle": "अपना मौसम पर्सोना, भाषा और पसंदीदा शहर सिंक करने के लिए साइन इन करें।",
+    "registerTitle": "खाता बनाएं",
+    "registerSubtitle": "अपनी व्यक्तिगत MAUSAM प्राथमिकताएं क्लाउड में सुरक्षित सहेजें।",
+    "resetTitle": "पासवर्ड रीसेट करें",
+    "resetSubtitle": "पासवर्ड रीसेट लिंक पाने के लिए अपना ईमेल दर्ज करें।",
+    "emailLabel": "ईमेल पता",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholder": "कम से कम 6 अक्षर",
+    "confirmPasswordLabel": "पासवर्ड की पुष्टि करें",
+    "confirmPasswordPlaceholder": "पासवर्ड दोबारा दर्ज करें",
+    "nameLabel": "प्रदर्शित नाम",
+    "namePlaceholder": "आपका नाम",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "signInButton": "साइन इन करें",
+    "createAccountButton": "खाता बनाएं",
+    "sendResetButton": "रीसेट लिंक भेजें",
+    "noAccountPrompt": "खाता नहीं है?",
+    "noAccountRegister": "नया खाता बनाएं",
+    "haveAccountPrompt": "पहले से खाता है?",
+    "createAccountAction": "खाता बनाएं",
+    "signInAction": "साइन इन करें",
+    "continueAsGuest": "अतिथि के रूप में जारी रखें",
+    "backToLogin": "साइन इन पर वापस जाएं",
+    "showPasswordA11y": "पासवर्ड दिखाएं",
+    "hidePasswordA11y": "पासवर्ड छिपाएं",
+    "resetSentMessage": "पासवर्ड रीसेट निर्देश {{email}} पर भेज दिए गए हैं।",
+    "configMissingBanner": ".env में Firebase क्रेडेंशियल अभी कॉन्फ़िगर नहीं हैं। अतिथि मौसम पूरी तरह उपलब्ध है; क्लाउड लॉगिन के लिए EXPO_PUBLIC_FIREBASE_* कुंजियां जोड़ें।"
+  },
+  "authErrors": {
+    "emailRequired": "कृपया अपना ईमेल पता दर्ज करें।",
+    "invalidEmail": "कृपया एक मान्य ईमेल पता दर्ज करें।",
+    "passwordRequired": "कृपया अपना पासवर्ड दर्ज करें।",
+    "weakPassword": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
+    "passwordMismatch": "पासवर्ड मेल नहीं खाते।",
+    "nameRequired": "कृपया अपना नाम दर्ज करें।",
+    "nameTooShort": "नाम कम से कम 2 अक्षरों का होना चाहिए।",
+    "invalidCredentials": "गलत ईमेल या पासवर्ड। कृपया पुनः प्रयास करें।",
+    "emailInUse": "इस ईमेल से पहले से एक खाता मौजूद है।",
+    "tooManyRequests": "बहुत अधिक प्रयास। कृपया कुछ देर बाद पुनः प्रयास करें।",
+    "network": "नेटवर्क त्रुटि। अपना इंटरनेट कनेक्शन जांचें और पुनः प्रयास करें।",
+    "notConfigured": "Firebase अभी कॉन्फ़िगर नहीं है। .env में EXPO_PUBLIC_FIREBASE_* मान जोड़ें।",
+    "unauthorizedProfileAccess": "आपको किसी अन्य उपयोगकर्ता की प्रोफ़ाइल देखने की अनुमति नहीं है।",
+    "syncFailed": "ऑफ़लाइन हैं या अभी प्राथमिकताएं सिंक नहीं हो सकीं।",
+    "genericAuthFailed": "प्रमाणीकरण विफल रहा। कृपया पुनः प्रयास करें।"
+  }
+}

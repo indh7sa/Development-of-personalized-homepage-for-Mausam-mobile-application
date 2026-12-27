@@ -1,0 +1,504 @@
+{
+  "common": {
+    "appName": "MAUSAM",
+    "done": "ಮುಗಿದಿದೆ",
+    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "close": "ಮುಚ್ಚಿ",
+    "resetDefault": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ",
+    "attribution": "ನೇರ ಹವಾಮಾನ ಡೇಟಾ: Open-Meteo",
+    "currentLocation": "ಪ್ರಸ್ತುತ ಸ್ಥಳ",
+    "global": "ಜಾಗತಿಕ"
+  },
+  "tabs": {
+    "home": "ಮುಖಪುಟ",
+    "weatherMap": "ಹವಾಮಾನ ನಕ್ಷೆ",
+    "alerts": "ಎಚ್ಚರಿಕೆಗಳು",
+    "profile": "ಪ್ರೊಫೈಲ್"
+  },
+  "header": {
+    "selectLocation": "ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "locationDenied": "ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ",
+    "searching": "ಹುಡುಕುತ್ತಿದೆ...",
+    "changeLocationA11y": "ಸ್ಥಳ ಬದಲಾಯಿಸಿ",
+    "searchLocationA11y": "ಸ್ಥಳ ಹುಡುಕಿ",
+    "notificationsA11y": "ಹವಾಮಾನ ಅಧಿಸೂಚನೆಗಳು",
+    "profileA11y": "ಬಳಕೆದಾರ ಪ್ರೊಫೈಲ್"
+  },
+  "hero": {
+    "updatedAt": "ನವೀಕರಣ {{time}}",
+    "feelsLike": "ಅನುಭವ {{temp}}°",
+    "highShort": "ಗರಿಷ್ಠ: {{temp}}°",
+    "lowShort": "ಕನಿಷ್ಠ: {{temp}}°",
+    "tempUnit": "C",
+    "illustrationA11y": "ಪ್ರಸ್ತುತ ಹವಾಮಾನ ಚಿತ್ರಣ"
+  },
+  "states": {
+    "loadingTitle": "ನೇರ ಹವಾಮಾನವನ್ನು ಪಡೆಯುತ್ತಿದೆ",
+    "loadingMessage": "Open-Meteo ಮೂಲಕ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಮುನ್ಸೂಚನೆಗೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ...",
+    "permissionTitle": "ಸ್ಥಳ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ",
+    "permissionDefault": "ಸ್ಥಳೀಯ ಹವಾಮಾನವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪಡೆಯಲು ಅನುಮತಿ ನೀಡಿ ಅಥವಾ ನಗರವನ್ನು ಹುಡುಕಿ.",
+    "errorTitle": "ಹವಾಮಾನ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+    "errorDefault": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "searchCity": "ನಗರ ಹುಡುಕಿ",
+    "allowLocation": "ಸ್ಥಳ ಅನುಮತಿಸಿ"
+  },
+  "searchModal": {
+    "title": "ನಗರ ಹುಡುಕಿ",
+    "placeholder": "ನಗರದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ (ಉದಾ. ಬೆಂಗಳೂರು, ಮೈಸೂರು)",
+    "useCurrentGps": "ಪ್ರಸ್ತುತ GPS ಸ್ಥಳವನ್ನು ಬಳಸಿ",
+    "searching": "ನಗರಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ...",
+    "typeHint": "ಪ್ರಪಂಚದ ನಗರಗಳನ್ನು ಹುಡುಕಲು ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.",
+    "noResults": "\"{{query}}\" ಗೆ ಹೊಂದುವ ನಗರಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+    "retrySearch": "ಮತ್ತೆ ಹುಡುಕಿ",
+    "closeSearchA11y": "ಹುಡುಕಾಟ ಮುಚ್ಚಿ",
+    "clearSearchA11y": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ"
+  },
+  "customizeModal": {
+    "title": "ಮುಖಪುಟವನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ",
+    "subtitle": "ವಿಭಾಗಗಳ ಕ್ರಮವನ್ನು ಬದಲಾಯಿಸಿ ಅಥವಾ ಬೇಡದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ",
+    "closeA11y": "ಕಸ್ಟಮೈಸೇಶನ್ ಮುಚ್ಚಿ",
+    "moveUpA11y": "{{label}} ಅನ್ನು ಮೇಲಕ್ಕೆ ಸರಿಸಿ",
+    "moveDownA11y": "{{label}} ಅನ್ನು ಕೆಳಗೆ ಸರಿಸಿ",
+    "toggleA11y": "{{label}} ಅನ್ನು ಬದಲಾಯಿಸಿ",
+    "cards": {
+      "greeting": {
+        "label": "ವೈಯಕ್ತಿಕ ಶುಭಾಶಯ",
+        "description": "ಸಮಯಕ್ಕೆ ತಕ್ಕ ಶುಭಾಶಯ ಮತ್ತು ಹವಾಮಾನ ಸಾರಾಂಶ"
+      },
+      "savedLocations": {
+        "label": "ಉಳಿಸಿದ ಸ್ಥಳಗಳು",
+        "description": "ನಿಮ್ಮ ಉಳಿಸಿದ ನಗರಗಳ ನೇರ ಹವಾಮಾನ"
+      },
+      "recommendations": {
+        "label": "ಸ್ಮಾರ್ಟ್ ಸಲಹೆಗಳು",
+        "description": "ಉಡುಪು, ಕೊಡೆ, ಹೊರಾಂಗಣ ಸಮಯ ಮತ್ತು ಪ್ರಯಾಣ ಸಲಹೆ"
+      },
+      "hourly": {
+        "label": "24-ಗಂಟೆಯ ಮುನ್ಸೂಚನೆ",
+        "description": "ಪ್ರತಿ ಗಂಟೆಯ ತಾಪಮಾನ ಮತ್ತು ಮಳೆ ಸಾಧ್ಯತೆ"
+      },
+      "weekly": {
+        "label": "7-ದಿನದ ಮುನ್ಸೂಚನೆ",
+        "description": "ವಾರದ ಹವಾಮಾನ ಮತ್ತು ತಾಪಮಾನ ವ್ಯಾಪ್ತಿ"
+      },
+      "highlights": {
+        "label": "ಹವಾಮಾನ ಮುಖ್ಯಾಂಶಗಳು",
+        "description": "UV ಸೂಚ್ಯಂಕ, ತೇವಾಂಶ, ಗಾಳಿ, ಸೂರ್ಯೋದಯ/ಸೂರ್ಯಾಸ್ತ ಮತ್ತು AQI"
+      },
+      "alerts": {
+        "label": "ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
+        "description": "ಮುನ್ಸೂಚನೆ ಆಧಾರಿತ ಸುರಕ್ಷತಾ ಮಾಹಿತಿ"
+      }
+    }
+  },
+  "greeting": {
+    "morning": "ಶುಭೋದಯ",
+    "afternoon": "ಶುಭ ಮಧ್ಯಾಹ್ನ",
+    "evening": "ಶುಭ ಸಂಜೆ",
+    "night": "ಶುಭ ರಾತ್ರಿ",
+    "briefs": {
+      "studentRain": "{{condition}} · {{temp}}°C (ಗರಿಷ್ಠ {{high}}°C / ಕನಿಷ್ಠ {{low}}°C). ಇಂದು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ ಇರುವುದರಿಂದ ಕ್ಯಾಂಪಸ್ ನಡಿಗೆಯಲ್ಲಿ ಪುಸ್ತಕಗಳು ಮತ್ತು ಸಾಧನಗಳನ್ನು ರಕ್ಷಿಸಿ.",
+      "studentClear": "{{condition}} · {{temp}}°C (ಗರಿಷ್ಠ {{high}}°C / ಕನಿಷ್ಠ {{low}}°C). {{rain}}% ಕಡಿಮೆ ಮಳೆ ಸಾಧ್ಯತೆಯಿಂದ ತರಗತಿಗಳ ನಡುವೆ ಓಡಾಟ ಆರಾಮದಾಯಕವಾಗಿದೆ.",
+      "farmerWindy": "ಹೊಲದ ಸ್ಥಿತಿ {{conditionLower}} · {{temp}}°C, {{wind}} km/h {{compass}} ಗಾಳಿ ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ. ಬಲವಾದ ಗಾಳಿಯು ಸಿಂಪಡಣೆ ಕೆಲಸಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರಬಹುದು.",
+      "farmerCalm": "ಹೊಲದ ಸ್ಥಿತಿ {{conditionLower}} · {{temp}}°C, {{wind}} km/h {{compass}} ಗಾಳಿ ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ. ಶಾಂತ ಗಾಳಿಯು ದೈನಂದಿನ ಕೃಷಿ ಕೆಲಸಗಳಿಗೆ ಅನುಕೂಲಕರವಾಗಿದೆ.",
+      "travellerRain": "ಪ್ರಸ್ತುತ {{conditionLower}} · {{temp}}°C (ಅನುಭವ {{feelsLike}}°C), ಇಂದು {{low}}°–{{high}}°C. {{rain}}% ವರೆಗೆ ಮಳೆ ಸಾಧ್ಯತೆ ಇದೆ—ಒಳಾಂಗಣ ಪರ್ಯಾಯಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ.",
+      "travellerClear": "ಪ್ರಸ್ತುತ {{conditionLower}} · {{temp}}°C (ಅನುಭವ {{feelsLike}}°C), ಇಂದು {{low}}°–{{high}}°C. {{rain}}% ಕಡಿಮೆ ಮಳೆ ಸಾಧ್ಯತೆಯು ಪ್ರವಾಸಕ್ಕೆ ಉತ್ತಮವಾಗಿದೆ.",
+      "fitnessWarm": "ಈಗ {{temp}}°C, {{humidity}}% ತೇವಾಂಶ ಮತ್ತು {{wind}} km/h ಗಾಳಿ ಇದೆ. ಹೆಚ್ಚು ಬಿಸಿ ಅನಿಸುವುದರಿಂದ ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ವ್ಯಾಯಾಮ ಮಾಡಿ ಮತ್ತು ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ.",
+      "fitnessComfort": "ಈಗ {{temp}}°C, {{humidity}}% ತೇವಾಂಶ ಮತ್ತು {{wind}} km/h ಗಾಳಿ ಇದೆ. ಹೊರಾಂಗಣ ಓಟ ಮತ್ತು ವ್ಯಾಯಾಮಕ್ಕೆ ಅನುಕೂಲಕರ ಹವಾಮಾನ.",
+      "commuterRain": "ನಿಮ್ಮ ಮಾರ್ಗದಲ್ಲಿ {{condition}} · {{temp}}°C, {{wind}} km/h {{compass}} ಗಾಳಿ ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ. ಒದ್ದೆ ರಸ್ತೆಗಳಿಗಾಗಿ ಹೆಚ್ಚುವರಿ ಸಮಯವನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ.",
+      "commuterClear": "ನಿಮ್ಮ ಮಾರ್ಗದಲ್ಲಿ {{condition}} · {{temp}}°C, {{wind}} km/h {{compass}} ಗಾಳಿ ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ. ಇಂದಿನ ಪ್ರಯಾಣ ಸುಗಮವಾಗಿರಲಿದೆ."
+    }
+  },
+  "personas": {
+    "personalizeFor": "ವೈಯಕ್ತೀಕರಿಸಿ",
+    "customizeCards": "ಕಾರ್ಡ್‌ಗಳನ್ನು ಬದಲಿಸಿ",
+    "activePersona": "ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್",
+    "items": {
+      "commuter": {
+        "label": "ದೈನಂದಿನ ಪ್ರಯಾಣಿಕ",
+        "shortLabel": "ಪ್ರಯಾಣಿಕ",
+        "tagline": "ಪ್ರಯಾಣದ ಆರಾಮ, ಮಳೆ ಸಿದ್ಧತೆ ಮತ್ತು ರಸ್ತೆ ಗೋಚರತೆ"
+      },
+      "student": {
+        "label": "ವಿದ್ಯಾರ್ಥಿ",
+        "shortLabel": "ವಿದ್ಯಾರ್ಥಿ",
+        "tagline": "ಕ್ಯಾಂಪಸ್ ನಡಿಗೆ, ಬ್ಯಾಗ್ ರಕ್ಷಣೆ ಮತ್ತು ವಿರಾಮಗಳು"
+      },
+      "farmer": {
+        "label": "ರೈತ",
+        "shortLabel": "ರೈತ",
+        "tagline": "ಕೃಷಿ ಸಮಯ, ಗಾಳಿಯ ವೇಗ ಮತ್ತು ಮಳೆ ಮುನ್ಸೂಚನೆ"
+      },
+      "traveller": {
+        "label": "ಪ್ರವಾಸಿಗ",
+        "shortLabel": "ಪ್ರವಾಸಿಗ",
+        "tagline": "ಪ್ರವಾಸ ಸಮಯ, ಪ್ಯಾಕಿಂಗ್ ಮತ್ತು ಮಾರ್ಗ ಸಿದ್ಧತೆ"
+      },
+      "fitness": {
+        "label": "ಫಿಟ್‌ನೆಸ್ ಪ್ರೇಮಿ",
+        "shortLabel": "ಫಿಟ್‌ನೆಸ್",
+        "tagline": "ಉತ್ತಮ ವ್ಯಾಯಾಮ ಸಮಯ, ತೇವಾಂಶ ಮತ್ತು ಗಾಳಿಯ ಗುಣಮಟ್ಟ"
+      }
+    }
+  },
+  "recommendations": {
+    "sectionTitle": "ಸ್ಮಾರ್ಟ್ ಸಲಹೆಗಳು",
+    "tailoredFor": "{{persona}} ಗಾಗಿ ಸಲಹೆಗಳು",
+    "weatherDriven": "ಹವಾಮಾನ ಆಧಾರಿತ",
+    "generalAdvice": "ಸಾಮಾನ್ಯ ಸಲಹೆ",
+    "categories": {
+      "wear": "ಏನು ಧರಿಸಬೇಕು",
+      "umbrella": "ಕೊಡೆ",
+      "outdoor": "ಹೊರಾಂಗಣ ಸೂಕ್ತತೆ",
+      "bestTime": "ಹೊರಗೆ ಹೋಗಲು ಉತ್ತಮ ಸಮಯ",
+      "travel": "ಪ್ರಯಾಣ ಸಲಹೆ",
+      "routine": "{{persona}} ದಿನಚರಿ"
+    },
+    "wear": {
+      "hotFitnessTitle": "ಬೆವರು ಹೀರುವ ಉಡುಪು",
+      "hotTitle": "ಹಗುರವಾದ ಗಾಳಿಯಾಡುವ ಬಟ್ಟೆ",
+      "hotDetail": "{{feelsLike}}°C ಬೆಚ್ಚನೆಯ ಅನುಭವ; ತಿಳಿ ಬಣ್ಣದ ಗಾಳಿಯಾಡುವ ಬಟ್ಟೆ ಧರಿಸಿ.",
+      "coldCommuterTitle": "ಬೆಚ್ಚನೆಯ ಪ್ರಯಾಣದ ಕೋಟ್",
+      "coldTitle": "ಬೆಚ್ಚನೆಯ ಲೇಯರ್ಡ್ ಜಾಕೆಟ್",
+      "coldDetail": "{{feelsLike}}°C ಚಳಿ; ಗಾಳಿಯನ್ನು ತಡೆಯುವ ಬೆಚ್ಚನೆಯ ಉಡುಪು ಧರಿಸಿ.",
+      "coolStudentTitle": "ಹಗುರವಾದ ಹೂಡಿ ಅಥವಾ ಕಾರ್ಡಿಗನ್",
+      "coolTitle": "ಹಗುರವಾದ ಜಾಕೆಟ್",
+      "coolDetail": "{{feelsLike}}°C ತಂಪಾದ ಅನುಭವ; ಒಂದು ಹೆಚ್ಚುವರಿ ಪದರ ಆರಾಮ ನೀಡುತ್ತದೆ.",
+      "mildTitle": "ಹಗುರವಾದ ಹತ್ತಿ ಬಟ್ಟೆಗಳು",
+      "mildDetail": "ಅನುಭವ {{feelsLike}}°C (ನಿಜ {{temp}}°C); ಇಂದಿನ ಹವಾಮಾನಕ್ಕೆ ಸೂಕ್ತ.",
+      "wetFootwearNote": " ನೀರು ನಿರೋಧಕ ಪಾದರಕ್ಷೆಗಳನ್ನು ಧರಿಸಿ."
+    },
+    "umbrella": {
+      "packBagTitle": "ಕೊಡೆ ಮತ್ತು ಬ್ಯಾಗ್ ಕವರ್ ಇಟ್ಟುಕೊಳ್ಳಿ",
+      "carryTitle": "ಮಳೆ ರಕ್ಷಣೆ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ",
+      "notNeededTitle": "ಕೊಡೆ ಅಗತ್ಯವಿಲ್ಲ",
+      "neededDetail": "{{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ (ಈಗ {{precipMm}} mm).",
+      "dryDetail": "ಇಂದು {{rain}}% ಕಡಿಮೆ ಮಳೆ ಸಾಧ್ಯತೆ; ಒಣ ಹವಾಮಾನ."
+    },
+    "outdoor": {
+      "idealTitle": "ಬಹಳ ಸೂಕ್ತವಾಗಿದೆ",
+      "moderateTitle": "ಮಧ್ಯಮ · ಸಮಯ ನೋಡಿಕೊಂಡು ಹೊರಡಿ",
+      "indoorsTitle": "ಒಳಾಂಗಣದಲ್ಲಿರುವುದು ಉತ್ತಮ",
+      "detail": "{{context}} · ಗರಿಷ್ಠ UV {{uvMax}}, {{wind}} km/h ಗಾಳಿ.",
+      "context": {
+        "student": "ಕ್ಯಾಂಪಸ್ ಕ್ರೀಡೆ ಮತ್ತು ನಡಿಗೆ",
+        "farmer": "ಹೊರಾಂಗಣ ಬೆಳೆ ಮತ್ತು ಹೊಲದ ಕೆಲಸಗಳು",
+        "traveller": "ಹೊರಾಂಗಣ ಪ್ರವಾಸ ಮತ್ತು ನಡಿಗೆ",
+        "fitness": "ಹೊರಾಂಗಣ ಓಟ ಮತ್ತು ಸೈಕ್ಲಿಂಗ್",
+        "commuter": "ನಡಿಗೆ ಅಥವಾ ದ್ವಿಚಕ್ರ ಪ್ರಯಾಣ"
+      }
+    },
+    "bestTime": {
+      "unavailableTitle": "ಮುನ್ಸೂಚನೆ ಲಭ್ಯವಿಲ್ಲ",
+      "unavailableDetail": "ಗಂಟೆಯ ಮುನ್ಸೂಚನೆ ಸದ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
+      "aroundTime": "ಸುಮಾರು {{time}}",
+      "detail": "ಮುನ್ಸೂಚನೆಯು {{temp}}°C ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆಯನ್ನು ತೋರಿಸುತ್ತದೆ."
+    },
+    "travel": {
+      "delayTitle": "ಅನಗತ್ಯ ಪ್ರಯಾಣ ಮುಂದೂಡಿ",
+      "cautionTitle": "ಎಚ್ಚರಿಕೆಯಿಂದ ಪ್ರಯಾಣಿಸಿ",
+      "smoothTitle": "ಸುಗಮ ಪ್ರಯಾಣದ ನಿರೀಕ್ಷೆ",
+      "travellerDetail": "ದಿನದ ಪ್ರವಾಸಗಳಿಗೆ ಗೋಚರತೆ ಮತ್ತು {{wind}} km/h {{compass}} ಗಾಳಿ ಮೌಲ್ಯಮಾಪನವಾಗಿದೆ.",
+      "defaultDetail": "ಮಾರ್ಗಗಳಲ್ಲಿ {{wind}} km/h {{compass}} ಗಾಳಿ ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ."
+    },
+    "general": {
+      "studentTitle": "ಕ್ಯಾಂಪಸ್ ಬ್ಯಾಗ್ ಸಿದ್ಧವಾಗಿಡಿ",
+      "studentDetail": "ದೀರ್ಘ ಅಧ್ಯಯನ ದಿನಗಳಿಗೆ ನೀರಿನ ಬಾಟಲಿ ಮತ್ತು ಹಗುರವಾದ ಕವರ್ ಬ್ಯಾಗ್‌ನಲ್ಲಿಡಿ.",
+      "farmerTitle": "ಬೆಳಗಿನ ಹೊಲದ ಕೆಲಸಗಳನ್ನು ಯೋಜಿಸಿ",
+      "farmerDetail": "ಮಧ್ಯಾಹ್ನದ ಆಯಾಸಕ್ಕೂ ಮುನ್ನ ಕಠಿಣ ಕೆಲಸಗಳನ್ನು ಮುಗಿಸಿ ಮಣ್ಣಿನ ತೇವಾಂಶ ಗಮನಿಸಿ.",
+      "travellerTitle": "ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಇಟ್ಟುಕೊಳ್ಳಿ",
+      "travellerDetail": "ಹೊಸ ಮಾರ್ಗಗಳಿಗೆ ತೆರಳುವ ಮೊದಲು ಆಫ್‌ಲೈನ್ ನಕ್ಷೆಗಳು ಮತ್ತು ಟಿಕೆಟ್‌ಗಳನ್ನು ಉಳಿಸಿ.",
+      "fitnessTitle": "ವಾರ್ಮ್-ಅಪ್ ಮತ್ತು ವೇಗ ಸಮತೋಲನಗೊಳಿಸಿ",
+      "fitnessDetail": "5 ನಿಮಿಷಗಳ ವಾರ್ಮ್-ಅಪ್‌ನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ ನಿಮ್ಮ ಶಕ್ತಿಗೆ ತಕ್ಕಂತೆ ವೇಗ ಹೊಂದಿಸಿ.",
+      "commuterTitle": "ದಟ್ಟಣೆ ಸಮಯಕ್ಕೂ ಮುನ್ನ ಹೊರಡಿ",
+      "commuterDetail": "ಪ್ರಯಾಣದ ವಿಳಂಬ ತಪ್ಪಿಸಲು 10 ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಹೊರಡಿ."
+    }
+  },
+  "hourly": {
+    "title": "ಗಂಟೆಯ ಮುನ್ಸೂಚನೆ",
+    "subtitle": "ಮುಂದಿನ 24 ಗಂಟೆಗಳು",
+    "now": "ಈಗ"
+  },
+  "weekly": {
+    "title": "7-ದಿನದ ಮುನ್ಸೂಚನೆ",
+    "subtitle": "ವಾರದ ನೋಟ",
+    "today": "ಇಂದು"
+  },
+  "highlights": {
+    "title": "ಹವಾಮಾನ ಮುಖ್ಯಾಂಶಗಳು",
+    "subtitle": "ಇಂದಿನ ಅಳತೆಗಳು",
+    "uv": "UV ಸೂಚ್ಯಂಕ",
+    "aqi": "ಗಾಳಿಯ ಗುಣಮಟ್ಟ (US AQI)",
+    "humidity": "ಸಾಪೇಕ್ಷ ತೇವಾಂಶ",
+    "wind": "ಗಾಳಿಯ ವೇಗ",
+    "sun": "ಸೂರ್ಯೋದಯ ಮತ್ತು ಸೂರ್ಯಾಸ್ತ",
+    "precip": "ಮಳೆ",
+    "outdoorSuitability": "ಹೊರಾಂಗಣ ಸೂಕ್ತತೆ",
+    "rainProbability": "ಮಳೆ ಸಾಧ್ಯತೆ",
+    "unavailable": "ಲಭ್ಯವಿಲ್ಲ",
+    "rainShort": "ಮಳೆ",
+    "status": {
+      "low": "ಕಡಿಮೆ",
+      "moderate": "ಮಧ್ಯಮ",
+      "high": "ಹೆಚ್ಚು",
+      "veryHigh": "ಅತಿ ಹೆಚ್ಚು",
+      "good": "ಉತ್ತಮ",
+      "sensitive": "ಸೂಕ್ಷ್ಮ ಗುಂಪುಗಳು",
+      "unhealthy": "ಅನಾರೋಗ್ಯಕರ",
+      "humid": "ತೇವಾಂಶ ಹೆಚ್ಚು",
+      "dry": "ಒಣ",
+      "comfortable": "ಆರಾಮದಾಯಕ",
+      "sunsetAt": "ಸೂರ್ಯಾಸ್ತ {{time}}",
+      "maxChance": "ಗರಿಷ್ಠ {{chance}}%",
+      "sourceUnavailable": "ಮೂಲ ಲಭ್ಯವಿಲ್ಲ"
+    },
+    "detail": {
+      "uv": "ದಿನದ ಗರಿಷ್ಠ {{uvMax}} · ಬಿಸಿಲು ಎಚ್ಚರಿಕೆ",
+      "pm25": "PM2.5: {{pm25}} µg/m³",
+      "aqiSource": "Open-Meteo ಗಾಳಿಯ ಗುಣಮಟ್ಟ",
+      "aqiUnavailable": "ಮೂಲದಿಂದ ಗಾಳಿಯ ಗುಣಮಟ್ಟ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ",
+      "unavailable": "ಮೂಲದಿಂದ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ",
+      "cloudCover": "ಮೋಡ ಕವಿದಿರುವಿಕೆ {{cloud}}%",
+      "windDirection": "{{compass}} ದಿಕ್ಕಿನಿಂದ ಗಾಳಿ",
+      "solarSchedule": "ಸ್ಥಳೀಯ ಸೂರ್ಯ ಸಮಯ",
+      "precipCloud": "ಮೋಡ ಕವಿದಿರುವಿಕೆ {{cloud}}%"
+    }
+  },
+  "alerts": {
+    "sectionTitle": "ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
+    "sectionSubtitle": "ಸಲಹಾ ಸೂಚನೆ",
+    "stormSeverity": "ಚಂಡಮಾರುತ ಮುನ್ಸೂಚನೆ ಎಚ್ಚರಿಕೆ",
+    "stormTitleUpcoming": "ಗುಡುಗು ಸಹಿತ ಮಳೆ ನಿರೀಕ್ಷೆ ({{time}})",
+    "stormSummary": "ಮುಂದಿನ 24 ಗಂಟೆಗಳಲ್ಲಿ ಗುಡುಗು ಸಹಿತ ಮಳೆ ಸಾಧ್ಯತೆ ಇದೆ. ಸುರಕ್ಷಿತ ಒಳಾಂಗಣದಲ್ಲಿರಿ.",
+    "rainSeverity": "ಮಳೆ ಸಲಹೆ",
+    "rainTitle": "ಮುನ್ಸೂಚನೆಯಲ್ಲಿ ಮಳೆ",
+    "rainSummary": "ಇಂದು ಮಳೆ ಸಾಧ್ಯತೆ {{rain}}% ವರೆಗೆ ಇದೆ. ಪ್ರಯಾಣಕ್ಕೆ ಹೆಚ್ಚುವರಿ ಸಮಯ ಮೀಸಲಿಡಿ.",
+    "windSeverity": "ಗಾಳಿ ಸೂಚನೆ",
+    "windTitle": "ಬಲವಾದ ಗಾಳಿ ಬೀಸುತ್ತಿದೆ",
+    "windSummary": "ಪ್ರಸ್ತುತ ಗಾಳಿಯ ವೇಗ {{wind}} km/h. ಹೊರಗಿನ ಹಗುರ ವಸ್ತುಗಳನ್ನು ಭದ್ರಪಡಿಸಿ.",
+    "fogSeverity": "ಗೋಚರತೆ ಸಲಹೆ",
+    "fogTitle": "{{condition}} ದಿಂದ ಗೋಚರತೆ ಕಡಿಮೆ",
+    "fogSummary": "ಮಂಜಿನಲ್ಲಿ ವಾಹನ ಚಲಾಯಿಸುವಾಗ ಜಾಗರೂಕರಾಗಿರಿ.",
+    "uvSeverity": "ಬಿಸಿಲು ಮತ್ತು ಶಾಖ ಸೂಚನೆ",
+    "uvTitle": "ಹಗಲಿನಲ್ಲಿ ಹೆಚ್ಚಿನ UV ಮಟ್ಟ",
+    "uvSummary": "UV ಸೂಚ್ಯಂಕ {{uvMax}} ಮತ್ತು ತಾಪಮಾನ {{high}}°C ತಲುಪಲಿದೆ. ಬಿಸಿಲು ರಕ್ಷಣೆ ಬಳಸಿ.",
+    "coldSeverity": "ಚಳಿ ಹವಾಮಾನ ಸೂಚನೆ",
+    "coldTitle": "ರಾತ್ರಿ ತಂಪಾದ ತಾಪಮಾನ",
+    "coldSummary": "ತಾಪಮಾನ {{low}}°C ಸಮೀಪಕ್ಕೆ ಇಳಿಯಲಿದೆ. ಬೆಚ್ಚನೆಯ ಉಡುಪು ಧರಿಸಿ.",
+    "calmSeverity": "ಎಲ್ಲವೂ ಶಾಂತ",
+    "calmTitle": "ಶಾಂತ ಸ್ಥಳೀಯ ಹವಾಮಾನ",
+    "calmSummary": "{{conditionLower}} ಸ್ಥಿತಿಯಲ್ಲಿ ಮುಂದಿನ 24 ಗಂಟೆಗಳಲ್ಲಿ ತೀವ್ರ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ.",
+    "currentConditions": "ಪ್ರಸ್ತುತ ಪರಿಸ್ಥಿತಿ",
+    "today": "ಇಂದು",
+    "next24Hours": "ಮುಂದಿನ 24 ಗಂಟೆಗಳು",
+    "middayHours": "ಮಧ್ಯಾಹ್ನದ ಸಮಯ",
+    "overnight": "ರಾತ್ರಿ / ಬೆಳಗಿನ ಜಾವ",
+    "aroundTime": "ಸುಮಾರು {{time}}",
+    "startingTime": "ಆರಂಭ ~{{time}}"
+  },
+  "weatherCodes": {
+    "clearSky": "ಸ್ಪಷ್ಟ ಆಕಾಶ",
+    "clearNight": "ಸ್ಪಷ್ಟ ರಾತ್ರಿ",
+    "mainlyClear": "ಮುಖ್ಯವಾಗಿ ಸ್ಪಷ್ಟ",
+    "mostlyClear": "ಬಹುತೇಕ ಸ್ಪಷ್ಟ",
+    "partlyCloudy": "ಭಾಗಶಃ ಮೋಡ",
+    "overcast": "ಸಂಪೂರ್ಣ ಮೋಡ",
+    "foggy": "ಮಂಜು",
+    "rimeFog": "ಹಿಮ ಮಂಜು",
+    "lightDrizzle": "ತುಂತುರು ಮಳೆ",
+    "freezingDrizzle": "ತಂಪಾದ ತುಂತುರು",
+    "lightRain": "ಸಣ್ಣ ಮಳೆ",
+    "moderateRain": "ಮಧ್ಯಮ ಮಳೆ",
+    "heavyRain": "ಭಾರಿ ಮಳೆ",
+    "freezingRain": "ಹಿಮ ಮಳೆ",
+    "snowfall": "ಹಿಮಪಾತ",
+    "rainShowers": "ಮಳೆ ಸಿಂಚನ",
+    "heavyShowers": "ಭಾರಿ ಸಿಂಚನ",
+    "thunderstorm": "ಗುಡುಗು ಸಹಿತ ಮಳೆ",
+    "severeThunderstorm": "ತೀವ್ರ ಗುಡುಗು ಮಳೆ",
+    "cloudy": "ಮೋಡ ಕವಿದಿದೆ"
+  },
+  "compass": {
+    "N": "ಉ",
+    "NE": "ಈ",
+    "E": "ಪೂ",
+    "SE": "ಆ",
+    "S": "ದ",
+    "SW": "ನೈ",
+    "W": "ಪ",
+    "NW": "ವಾ"
+  },
+  "weatherMap": {
+    "title": "ಹವಾಮಾನ ನಕ್ಷೆ",
+    "subtitle": "ಸಂವಾದಾತ್ಮಕ ವಾತಾವರಣ ಪದರಗಳು",
+    "heroTitle": "ಸಂವಾದಾತ್ಮಕ ರಾಡಾರ್ ಕ್ಯಾನ್ವಾಸ್",
+    "heroDescription": "ನೇರ ಉಪಗ್ರಹ ಚಿತ್ರಗಳು, ಮಳೆ ರಾಡಾರ್ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಹವಾಮಾನ ಪದರಗಳನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.",
+    "supportedLayers": "ಬೆಂಬಲಿತ ನಕ್ಷೆ ಪದರಗಳು",
+    "layers": {
+      "radar": "ಮಳೆ ರಾಡಾರ್",
+      "temp": "ತಾಪಮಾನ ಹೀಟ್‌ಮ್ಯಾಪ್",
+      "wind": "ಗಾಳಿ ಪ್ರವಾಹಗಳು",
+      "clouds": "ಮೋಡ ಆವರಣ"
+    }
+  },
+  "alertsScreen": {
+    "title": "ಎಚ್ಚರಿಕೆಗಳು",
+    "subtitle": "ಹವಾಮಾನ ಸಲಹೆಗಳು ಮತ್ತು ಸುರಕ್ಷತಾ ಸೂಚನೆಗಳು",
+    "emptyTitle": "ಸಕ್ರಿಯ ನೇರ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ",
+    "emptyBody": "ನೇರ ಎಚ್ಚರಿಕೆ ಸೇವೆಗಳು ಸಂಪರ್ಕಗೊಂಡಾಗ ಪ್ರಾದೇಶಿಕ ಸೂಚನೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+    "categoriesTitle": "ಎಚ್ಚರಿಕೆ ವರ್ಗಗಳು",
+    "categories": {
+      "severeTitle": "ತೀವ್ರ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
+      "severeDesc": "ಬಲವಾದ ಗಾಳಿ, ಗುಡುಗು ಮಳೆ ಮತ್ತು ತೀವ್ರ ತಾಪಮಾನದ ಸೂಚನೆಗಳು.",
+      "rainTitle": "ಮಳೆ ಮತ್ತು ಪ್ರಯಾಣ ಎಚ್ಚರಿಕೆಗಳು",
+      "rainDesc": "ನಿಮ್ಮ ಸ್ಥಳಕ್ಕೆ ಮಳೆ ಬರುವ ಮುನ್ನ ಸಮಯೋಚಿತ ಕೊಡೆ ನೆನಪುಗಳು.",
+      "airTitle": "ಗಾಳಿ ಗುಣಮಟ್ಟ ಮತ್ತು UV ಸೂಚನೆಗಳು",
+      "airDesc": "AQI ಅಥವಾ UV ಮಟ್ಟ ಮೀರಿದಾಗ ಉಪಯುಕ್ತ ಎಚ್ಚರಿಕೆಗಳು."
+    }
+  },
+  "profile": {
+    "title": "ಪ್ರೊಫೈಲ್",
+    "subtitle": "ವೈಯಕ್ತೀಕರಣ ಮತ್ತು ಆದ್ಯತೆಗಳು",
+    "settingsHeading": "ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ಡಿಸ್‌ಪ್ಲೇ",
+    "changeLanguage": "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
+    "customizeCards": "ಮುಖಪುಟ ಕಾರ್ಡ್‌ಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ",
+    "visibleCount": "{{visible}}/{{total}} ಗೋಚರ",
+    "tempScale": "ತಾಪಮಾನ ಮಾಪಕ",
+    "tempScaleValue": "ಸೆಲ್ಸಿಯಸ್ (°C)",
+    "appearance": "ವಿನ್ಯಾಸ",
+    "appearanceValue": "MAUSAM ಡೀಪ್ ನೇವಿ"
+  },
+  "languageScreen": {
+    "title": "ಭಾಷೆ",
+    "subtitle": "ನಿಮ್ಮ ಆದ್ಯತೆಯ ಆ್ಯಪ್ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "currentLabel": "ಆಯ್ಕೆಮಾಡಿದ ಭಾಷೆ",
+    "selectTitle": "ಲಭ್ಯವಿರುವ ಭಾಷೆಗಳು",
+    "note": "ಬದಲಾವಣೆಗಳು ಆ್ಯಪ್‌ನಾದ್ಯಂತ ತಕ್ಷಣ ಅನ್ವಯವಾಗುತ್ತವೆ. ಹವಾಮಾನ ಘಟಕಗಳು (°C, km/h, mm) ಸ್ಥಿರವಾಗಿರುತ್ತವೆ.",
+    "backA11y": "ಹಿಂದಕ್ಕೆ ಹೋಗಿ"
+  },
+  "errors": {
+    "timeout": "ಹವಾಮಾನ ವಿನಂತಿ ಸಮಯ ಮೀರಿದೆ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "network": "ಹವಾಮಾನ ಸೇವೆಯನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "apiStatus": "ಹವಾಮಾನ ಸೇವೆಯು {{status}} ಸ್ಥಿತಿಯೊಂದಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಿದೆ.",
+    "invalidResponse": "ಹವಾಮಾನ ಸೇವೆಯಿಂದ ಅನಿರೀಕ್ಷಿತ ಉತ್ತರ ಬಂದಿದೆ.",
+    "incompleteForecast": "Open-Meteo ಅಪೂರ್ಣ ಮುನ್ಸೂಚನೆ ಡೇಟಾ ನೀಡಿದೆ.",
+    "locationDenied": "ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ನೇರ ಹವಾಮಾನ ನೋಡಲು ಅನುಮತಿ ನೀಡಿ ಅಥವಾ ನಗರ ಹುಡುಕಿ.",
+    "locationError": "ಸಾಧನದ ಸ್ಥಳವನ್ನು ಕಂಡುಹಿಡಿಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. GPS ಪರಿಶೀಲಿಸಿ ಅಥವಾ ನಗರ ಹುಡುಕಿ.",
+    "citySearchError": "ಸದ್ಯ ನಗರಗಳನ್ನು ಹುಡುಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ.",
+    "genericWeatherError": "ಸದ್ಯ ಹವಾಮಾನ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "account": {
+    "guestTitle": "ಅತಿಥಿ ಮೋಡ್",
+    "guestSubtitle": "ನಿಮ್ಮ ಆದ್ಯತೆಗಳು, ನೆಚ್ಚಿನ ನಗರಗಳು ಮತ್ತು ಪರ್ಸೋನಾವನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+    "cloudSynced": "ಕ್ಲೌಡ್ ಸಿಂಕ್ ಸಕ್ರಿಯವಾಗಿದೆ",
+    "signOut": "ಸೈನ್ ಔಟ್"
+  },
+  "favorites": {
+    "savedCities": "ನೆಚ್ಚಿನ ಸ್ಥಳಗಳು",
+    "liveSnapshots": "ನೇರ ಸ್ಥಿತಿ",
+    "addCityButton": "ನಗರ ಸೇರಿಸಿ",
+    "emptyNote": "ನಗರಗಳನ್ನು ಉಳಿಸಲು ಮುಖಪುಟ ಶೀರ್ಷಿಕೆಯಲ್ಲಿರುವ ಹೃದಯ ಐಕಾನ್ ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಹುಡುಕಿ.",
+    "addA11y": "ನೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ",
+    "removeA11y": "ನೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ"
+  },
+  "assistant": {
+    "title": "ಹವಾಮಾನ ಸಹಾಯಕ",
+    "bannerTitle": "MAUSAM ಹವಾಮಾನ ಸಹಾಯಕರನ್ನು ಕೇಳಿ",
+    "bannerSubtitle": "ನೇರ Open-Meteo ಡೇಟಾ ಆಧಾರಿತ ತ್ವರಿತ ಉತ್ತರಗಳು",
+    "groundedTag": "Open-Meteo ಲೈವ್",
+    "aiNotConfiguredBanner": "ಬಾಹ್ಯ AI ಪೂರೈಕೆದಾರ (.env ನಲ್ಲಿ EXPO_PUBLIC_AI_ENDPOINT / EXPO_PUBLIC_AI_API_KEY) ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ನೇರ Open-Meteo ಡೇಟಾ ಆಧಾರಿತ ಸಹಾಯಕ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ.",
+    "welcomeWithCity": "ನಮಸ್ಕಾರ! {{city}} ತಾಪಮಾನ, ಮಳೆ, ಉಡುಪು, UV, AQI ಅಥವಾ ಹೊರಗೆ ಹೋಗಲು ಉತ್ತಮ ಸಮಯದ ಬಗ್ಗೆ ಕೇಳಿ.",
+    "welcomeLoading": "ನಿಖರವಾದ ಉತ್ತರಗಳಿಗಾಗಿ ನೇರ ಹವಾಮಾನ ಡೇಟಾ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+    "welcomeNoCity": "ನೇರ ಹವಾಮಾನ ಇನ್ನೂ ಲೋಡ್ ಆಗಿಲ್ಲ. ಮೊದಲು ಮುಖಪುಟದಲ್ಲಿ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "noWeatherData": "ನೇರ ಹವಾಮಾನ ಡೇಟಾ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಮುಖಪುಟ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನಗರವನ್ನು ಲೋಡ್ ಮಾಡಿ ಮತ್ತೆ ಕೇಳಿ.",
+    "unavailableValue": "ಲಭ್ಯವಿಲ್ಲ",
+    "inputPlaceholder": "ಮಳೆ, ಉಡುಪು, UV, AQI ಅಥವಾ ಪ್ರಯಾಣದ ಬಗ್ಗೆ ಕೇಳಿ...",
+    "sendA11y": "ಪ್ರಶ್ನೆ ಕಳುಹಿಸಿ",
+    "prompts": {
+      "summary": "ಇಂದಿನ ಹವಾಮಾನ ಸಾರಾಂಶ",
+      "umbrella": "ನನಗೆ ಕೊಡೆ ಬೇಕೇ?",
+      "wear": "ಇಂದು ಏನು ಧರಿಸಬೇಕು?",
+      "outdoor": "ಹೊರಗೆ ಹೋಗಲು ಉತ್ತಮ ಸಮಯ?",
+      "aqiUv": "UV, AQI ಮತ್ತು ಸೂರ್ಯ ಸಮಯ",
+      "weekly": "ನಾಳೆಯ ಮುನ್ಸೂಚನೆ ಏನು?"
+    },
+    "replies": {
+      "summary": "{{city}}: {{condition}}, {{temp}}°C (ಅನುಭವ {{feels}}°C), ಗರಿಷ್ಠ {{high}}°C / ಕನಿಷ್ಠ {{low}}°C. {{brief}}",
+      "umbrella": "{{city}} ಕೊಡೆ ಪರಿಶೀಲನೆ: {{title}}. {{detail}}",
+      "wear": "{{city}} ಉಡುಪು ಸಲಹೆ ({{temp}}°C, ಅನುಭವ {{feels}}°C): {{title}}. {{detail}}",
+      "outdoor": "{{city}} ಹೊರಾಂಗಣ ಸೂಕ್ತತೆ: {{suitability}}. ಉತ್ತಮ ಸಮಯ: {{window}}. {{summary}}",
+      "aqiAvailable": "US AQI {{aqi}} ಆಗಿದೆ",
+      "aqiUnavailable": "ಗಾಳಿಯ ಗುಣಮಟ್ಟ (AQI) ಡೇಟಾ ಸದ್ಯ ಮೂಲದಿಂದ ಲಭ್ಯವಿಲ್ಲ",
+      "aqiUv": "{{city}} ವಿವರಗಳು: UV ಸೂಚ್ಯಂಕ {{uv}} (ಗರಿಷ್ಠ {{uvMax}}). {{aqiPart}}. ಸೂರ್ಯೋದಯ {{sunrise}}, ಸೂರ್ಯಾಸ್ತ {{sunset}}.",
+      "weekly": "{{city}} ಇಂದು: {{high}}°C / {{low}}°C. ನಾಳೆಯ ಮುನ್ಸೂಚನೆ: {{tomorrowCondition}}, {{tomorrowLow}}°C ನಿಂದ {{tomorrowHigh}}°C, {{tomorrowRain}}% ಮಳೆ ಸಾಧ್ಯತೆ.",
+      "windTravel": "{{city}} ಗಾಳಿ ಮತ್ತು ಪ್ರಯಾಣ: {{wind}} km/h {{compass}} ಗಾಳಿ. {{title}} — {{detail}}"
+    }
+  },
+  "notifications": {
+    "permissionGrantedTitle": "ಸ್ಮಾರ್ಟ್ ಹವಾಮಾನ ಅಧಿಸೂಚನೆಗಳು ಸಕ್ರಿಯವಾಗಿವೆ",
+    "permissionGrantedBody": "ನಿಮ್ಮ ಆದ್ಯತೆಗಳ ಆಧಾರದ ಮೇಲೆ ಪುನರಾವರ್ತನೆಯಾಗದ ಮಳೆ ಮತ್ತು ಮುನ್ಸೂಚನೆ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪಡೆಯುತ್ತೀರಿ.",
+    "permissionPromptTitle": "ಹವಾಮಾನ ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ",
+    "permissionPromptBody": "ಮಳೆ ಅಥವಾ ತೀವ್ರ ಬದಲಾವಣೆಗಳ ಮುನ್ನ MAUSAM ತಿಳಿಸಲು ಅನುಮತಿ ನೀಡಿ.",
+    "enableButton": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ",
+    "forecastBasedLabel": "ಮುನ್ಸೂಚನೆ ಸಲಹೆ (Open-Meteo)",
+    "officialWarningDistinction": "ಈ ಸೂಚನೆಯು Open-Meteo ಮುನ್ಸೂಚನೆ ಡೇಟಾದಿಂದ ಪಡೆಯಲಾಗಿದೆ; ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಯಲ್ಲ.",
+    "extremeForecastTitle": "{{city}} ಮುನ್ಸೂಚನೆ ಸಲಹೆ",
+    "extremeForecastBody": "ಮುನ್ಸೂಚನೆಯು {{wind}} km/h ಗಾಳಿ / {{high}}°C ಗರಿಷ್ಠ ತೋರಿಸುತ್ತದೆ. {{disclaimer}}",
+    "rainForecastTitle": "ಮಳೆ ಮುನ್ಸೂಚನೆ ಜ್ಞಾಪನೆ · {{city}}",
+    "rainForecastBody": "Open-Meteo {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ ({{precipMm}} mm ಈಗ) ತೋರಿಸುತ್ತದೆ. ಕೊಡೆ ಇಟ್ಟುಕೊಳ್ಳಿ."
+  },
+  "notificationsPrefs": {
+    "title": "ಅಧಿಸೂಚನೆ ಆದ್ಯತೆಗಳು",
+    "severeAlerts": "ತೀವ್ರ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
+    "rainReminders": "ಮಳೆ ಮತ್ತು ಕೊಡೆ ಜ್ಞಾಪನೆಗಳು",
+    "dailySummary": "ದೈನಂದಿನ ಬೆಳಗಿನ ಸಾರಾಂಶ"
+  },
+  "auth": {
+    "loginTitle": "ಮರಳಿ ಸ್ವಾಗತ",
+    "loginSubtitle": "ನಿಮ್ಮ ಹವಾಮಾನ ಪರ್ಸೋನಾ, ಭಾಷೆ ಮತ್ತು ನೆಚ್ಚಿನ ನಗರಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+    "registerTitle": "ಖಾತೆ ರಚಿಸಿ",
+    "registerSubtitle": "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ MAUSAM ಆದ್ಯತೆಗಳನ್ನು ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಿ.",
+    "resetTitle": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ",
+    "resetSubtitle": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಪಡೆಯಲು ನಿಮ್ಮ ಖಾತೆಯ ಇಮೇಲ್ ನಮೂದಿಸಿ.",
+    "emailLabel": "ಇಮೇಲ್ ವಿಳಾಸ",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
+    "passwordPlaceholder": "ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು",
+    "confirmPasswordLabel": "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+    "confirmPasswordPlaceholder": "ಪಾಸ್‌ವರ್ಡ್ ಮರು-ನಮೂದಿಸಿ",
+    "nameLabel": "ಪ್ರದರ್ಶನ ಹೆಸರು",
+    "namePlaceholder": "ನಿಮ್ಮ ಹೆಸರು",
+    "forgotPassword": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರುವಿರಾ?",
+    "signInButton": "ಸೈನ್ ಇನ್",
+    "createAccountButton": "ಖಾತೆ ರಚಿಸಿ",
+    "sendResetButton": "ಮರುಹೊಂದಿಕೆ ಲಿಂಕ್ ಕಳುಹಿಸಿ",
+    "noAccountPrompt": "ಖಾತೆ ಇಲ್ಲವೇ?",
+    "noAccountRegister": "ಹೊಸ ಖಾತೆ ರಚಿಸಿ",
+    "haveAccountPrompt": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?",
+    "createAccountAction": "ಖಾತೆ ರಚಿಸಿ",
+    "signInAction": "ಸೈನ್ ಇನ್",
+    "continueAsGuest": "ಅತಿಥಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ",
+    "backToLogin": "ಸೈನ್ ಇನ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+    "showPasswordA11y": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ",
+    "hidePasswordA11y": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ",
+    "resetSentMessage": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಸೂಚನೆಗಳನ್ನು {{email}} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "configMissingBanner": ".env ನಲ್ಲಿ Firebase ವಿವರಗಳನ್ನು ಇನ್ನೂ ಹೊಂದಿಸಲಾಗಿಲ್ಲ. ಅತಿಥಿ ಹವಾಮಾನ ಸಂಪೂರ್ಣವಾಗಿ ಲಭ್ಯವಿದೆ; ಕ್ಲೌಡ್ ಲಾಗಿನ್‌ಗಾಗಿ EXPO_PUBLIC_FIREBASE_* ಕೀಗಳನ್ನು ಸೇರಿಸಿ."
+  },
+  "authErrors": {
+    "emailRequired": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.",
+    "invalidEmail": "ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.",
+    "passwordRequired": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.",
+    "weakPassword": "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು.",
+    "passwordMismatch": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.",
+    "nameRequired": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
+    "nameTooShort": "ಹೆಸರು ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು.",
+    "invalidCredentials": "ತಪ್ಪಾದ ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "emailInUse": "ಈ ಇಮೇಲ್‌ನೊಂದಿಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ.",
+    "tooManyRequests": "ಹೆಚ್ಚಿನ ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "network": "ನೆಟ್‌ವರ್ಕ್ ದೋಷ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "notConfigured": "Firebase ಇನ್ನೂ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. .env ನಲ್ಲಿ EXPO_PUBLIC_FIREBASE_* ಮೌಲ್ಯಗಳನ್ನು ಸೇರಿಸಿ.",
+    "unauthorizedProfileAccess": "ಇನ್ನೊಬ್ಬ ಬಳಕೆದಾರರ ಪ್ರೊಫೈಲ್ ಪ್ರವೇಶಿಸಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ.",
+    "syncFailed": "ಆಫ್‌ಲೈನ್ ಆಗಿದೆ ಅಥವಾ ಸದ್ಯ ಆದ್ಯತೆಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
+    "genericAuthFailed": "ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  }
+}

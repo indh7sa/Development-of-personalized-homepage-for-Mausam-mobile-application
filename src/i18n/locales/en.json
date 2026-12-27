@@ -1,0 +1,504 @@
+{
+  "common": {
+    "appName": "MAUSAM",
+    "done": "Done",
+    "retry": "Retry",
+    "close": "Close",
+    "resetDefault": "Reset Default",
+    "attribution": "Live weather data provided by Open-Meteo",
+    "currentLocation": "Current Location",
+    "global": "Global"
+  },
+  "tabs": {
+    "home": "Home",
+    "weatherMap": "Weather Map",
+    "alerts": "Alerts",
+    "profile": "Profile"
+  },
+  "header": {
+    "selectLocation": "Select Location",
+    "locationDenied": "Location denied",
+    "searching": "Searching...",
+    "changeLocationA11y": "Change location",
+    "searchLocationA11y": "Search location",
+    "notificationsA11y": "Weather notifications",
+    "profileA11y": "User profile"
+  },
+  "hero": {
+    "updatedAt": "Updated {{time}}",
+    "feelsLike": "Feels like {{temp}}°",
+    "highShort": "H: {{temp}}°",
+    "lowShort": "L: {{temp}}°",
+    "tempUnit": "C",
+    "illustrationA11y": "Current weather illustration"
+  },
+  "states": {
+    "loadingTitle": "Fetching Live Weather",
+    "loadingMessage": "Connecting to your local forecast via Open-Meteo...",
+    "permissionTitle": "Location Access Needed",
+    "permissionDefault": "Allow location access to load local conditions automatically, or search any city.",
+    "errorTitle": "Unable to Load Weather",
+    "errorDefault": "Please check your internet connection and try again.",
+    "searchCity": "Search City",
+    "allowLocation": "Allow Location"
+  },
+  "searchModal": {
+    "title": "Search City",
+    "placeholder": "Enter city name (e.g., Bengaluru, London)",
+    "useCurrentGps": "Use Current GPS Location",
+    "searching": "Searching cities...",
+    "typeHint": "Type at least 2 characters to search worldwide cities.",
+    "noResults": "No cities matched \"{{query}}\".",
+    "retrySearch": "Retry Search",
+    "closeSearchA11y": "Close search",
+    "clearSearchA11y": "Clear search text"
+  },
+  "customizeModal": {
+    "title": "Customize Homepage",
+    "subtitle": "Reorder sections or hide cards you don't need",
+    "closeA11y": "Close customization",
+    "moveUpA11y": "Move {{label}} up",
+    "moveDownA11y": "Move {{label}} down",
+    "toggleA11y": "Toggle {{label}}",
+    "cards": {
+      "greeting": {
+        "label": "Personalized Greeting",
+        "description": "Time-of-day greeting & persona weather summary"
+      },
+      "savedLocations": {
+        "label": "Saved Locations",
+        "description": "Live current weather across your saved cities"
+      },
+      "recommendations": {
+        "label": "Smart Recommendations",
+        "description": "Clothing, umbrella, outdoor time & travel advice"
+      },
+      "hourly": {
+        "label": "24-Hour Forecast",
+        "description": "Hour-by-hour temperature and rain probability"
+      },
+      "weekly": {
+        "label": "7-Day Forecast",
+        "description": "Weekly weather outlook and temperature range"
+      },
+      "highlights": {
+        "label": "Weather Highlights",
+        "description": "UV index, humidity, wind, sunrise/sunset & AQI"
+      },
+      "alerts": {
+        "label": "Weather Alerts",
+        "description": "Forecast-driven safety and condition advisories"
+      }
+    }
+  },
+  "greeting": {
+    "morning": "Good Morning",
+    "afternoon": "Good Afternoon",
+    "evening": "Good Evening",
+    "night": "Good Night",
+    "briefs": {
+      "studentRain": "{{condition}} at {{temp}}°C (high {{high}}°C / low {{low}}°C). With {{rain}}% rain chance today, keep electronics and books protected during campus walks.",
+      "studentClear": "{{condition}} at {{temp}}°C (high {{high}}°C / low {{low}}°C). Low {{rain}}% rain risk makes walking between classes and outdoor breaks comfortable.",
+      "farmerWindy": "Field conditions are {{conditionLower}} at {{temp}}°C with {{wind}} km/h {{compass}} winds and {{rain}}% daily rain probability. Stronger breezes may affect spraying or light cover tasks.",
+      "farmerCalm": "Field conditions are {{conditionLower}} at {{temp}}°C with {{wind}} km/h {{compass}} winds and {{rain}}% daily rain probability. Calmer winds support routine outdoor crop work.",
+      "travellerRain": "Currently {{conditionLower}} at {{temp}}°C (feels like {{feelsLike}}°C), ranging {{low}}°–{{high}}°C today. Expect up to {{rain}}% rain chance—keep flexible indoor backup stops.",
+      "travellerClear": "Currently {{conditionLower}} at {{temp}}°C (feels like {{feelsLike}}°C), ranging {{low}}°–{{high}}°C today. Clearer {{rain}}% rain outlook supports sightseeing and transit.",
+      "fitnessWarm": "{{temp}}°C right now with {{humidity}}% relative humidity and {{wind}} km/h wind. Warmer apparent heat—favor cooler early or evening training slots and hydrate consistently.",
+      "fitnessComfort": "{{temp}}°C right now with {{humidity}}% relative humidity and {{wind}} km/h wind. Comfortable thermal range for steady outdoor cardio or strength sessions.",
+      "commuterRain": "{{condition}} at {{temp}}°C along your route, with {{wind}} km/h {{compass}} winds and {{rain}}% rain chance today. Allow extra transit margin for wet surfaces.",
+      "commuterClear": "{{condition}} at {{temp}}°C along your route, with {{wind}} km/h {{compass}} winds and {{rain}}% rain chance today. Smooth commute conditions expected across today's window."
+    }
+  },
+  "personas": {
+    "personalizeFor": "Personalize For",
+    "customizeCards": "Customize Cards",
+    "activePersona": "Active Persona",
+    "items": {
+      "commuter": {
+        "label": "Daily Commuter",
+        "shortLabel": "Commuter",
+        "tagline": "Transit comfort, rain prep & road visibility"
+      },
+      "student": {
+        "label": "Student",
+        "shortLabel": "Student",
+        "tagline": "Campus walks, bag protection & outdoor breaks"
+      },
+      "farmer": {
+        "label": "Farmer",
+        "shortLabel": "Farmer",
+        "tagline": "Fieldwork windows, wind speed & rainfall outlook"
+      },
+      "traveller": {
+        "label": "Traveller",
+        "shortLabel": "Traveller",
+        "tagline": "Sightseeing windows, packing & route readiness"
+      },
+      "fitness": {
+        "label": "Fitness Enthusiast",
+        "shortLabel": "Fitness",
+        "tagline": "Optimal workout hours, humidity & air comfort"
+      }
+    }
+  },
+  "recommendations": {
+    "sectionTitle": "Smart Recommendations",
+    "tailoredFor": "Tailored for {{persona}}",
+    "weatherDriven": "Weather-Driven",
+    "generalAdvice": "General Advice",
+    "categories": {
+      "wear": "What to wear",
+      "umbrella": "Umbrella",
+      "outdoor": "Outdoor suitability",
+      "bestTime": "Best time outside",
+      "travel": "Travel suggestion",
+      "routine": "{{persona}} routine"
+    },
+    "wear": {
+      "hotFitnessTitle": "Moisture-Wicking Gear",
+      "hotTitle": "Light Breathable Fabric",
+      "hotDetail": "Warm {{feelsLike}}°C apparent temp; wear airy, light-colored clothing.",
+      "coldCommuterTitle": "Insulated Commuter Coat",
+      "coldTitle": "Warm Layered Jacket",
+      "coldDetail": "Chilly {{feelsLike}}°C feel; layer up with wind-resistant outerwear.",
+      "coolStudentTitle": "Light Hoodie or Cardigan",
+      "coolTitle": "Light Jacket Layer",
+      "coolDetail": "Crisp {{feelsLike}}°C feel; a light extra layer keeps you comfortable.",
+      "mildTitle": "Light Cotton Layers",
+      "mildDetail": "Feels like {{feelsLike}}°C ({{temp}}°C actual); breathable layers suit today.",
+      "wetFootwearNote": " Add water-resistant footwear."
+    },
+    "umbrella": {
+      "packBagTitle": "Pack Umbrella & Cover",
+      "carryTitle": "Carry Rain Protection",
+      "notNeededTitle": "No Umbrella Needed",
+      "neededDetail": "{{rain}}% forecast rain probability ({{precipMm}} mm now).",
+      "dryDetail": "Low {{rain}}% rain chance today; dry conditions likely."
+    },
+    "outdoor": {
+      "idealTitle": "Highly Suitable",
+      "moderateTitle": "Moderate · Time Carefully",
+      "indoorsTitle": "Prefer Indoors",
+      "detail": "{{context}} · UV peak {{uvMax}}, {{wind}} km/h wind.",
+      "context": {
+        "student": "Campus sports & outdoor walks",
+        "farmer": "Outdoor crop & field operations",
+        "traveller": "Open-air sightseeing & walking tours",
+        "fitness": "Outdoor running & cycling",
+        "commuter": "Walking or two-wheeler transit"
+      }
+    },
+    "bestTime": {
+      "unavailableTitle": "Forecast Unavailable",
+      "unavailableDetail": "Hourly forecast slots are not available right now.",
+      "aroundTime": "Around {{time}}",
+      "detail": "Forecast shows {{temp}}°C with {{rain}}% rain chance."
+    },
+    "travel": {
+      "delayTitle": "Delay Non-Essential Travel",
+      "cautionTitle": "Travel with Caution",
+      "smoothTitle": "Smooth Travel Outlook",
+      "travellerDetail": "Visibility & {{wind}} km/h {{compass}} winds evaluated for day trips.",
+      "defaultDetail": "{{wind}} km/h {{compass}} winds and {{rain}}% rain probability on routes."
+    },
+    "general": {
+      "studentTitle": "Pack Smart for Campus",
+      "studentDetail": "Keep a reusable water bottle and light sleeve in your backpack for long study days.",
+      "farmerTitle": "Plan Morning Field Blocks",
+      "farmerDetail": "Log soil moisture and schedule heavy physical work before peak afternoon fatigue.",
+      "travellerTitle": "Keep Offline Backups",
+      "travellerDetail": "Save offline maps and transit passes before exploring unfamiliar routes.",
+      "fitnessTitle": "Warm Up & Pace Effort",
+      "fitnessDetail": "Start with a 5-minute dynamic warm-up and adjust pace to your perceived exertion.",
+      "commuterTitle": "Buffer Peak Departures",
+      "commuterDetail": "Leave 10 minutes earlier during rush hour to avoid unexpected transit delays."
+    }
+  },
+  "hourly": {
+    "title": "Hourly Forecast",
+    "subtitle": "Next 24 hours",
+    "now": "Now"
+  },
+  "weekly": {
+    "title": "7-Day Forecast",
+    "subtitle": "Weekly outlook",
+    "today": "Today"
+  },
+  "highlights": {
+    "title": "Weather Highlights",
+    "subtitle": "Today's metrics",
+    "uv": "UV Index",
+    "aqi": "Air Quality (US AQI)",
+    "humidity": "Relative Humidity",
+    "wind": "Wind Speed",
+    "sun": "Sunrise & Sunset",
+    "precip": "Precipitation",
+    "outdoorSuitability": "Outdoor Suitability",
+    "rainProbability": "Rain Probability",
+    "unavailable": "Unavailable",
+    "rainShort": "rain",
+    "status": {
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "veryHigh": "Very High",
+      "good": "Good",
+      "sensitive": "Sensitive Groups",
+      "unhealthy": "Unhealthy",
+      "humid": "Humid",
+      "dry": "Dry",
+      "comfortable": "Comfortable",
+      "sunsetAt": "Sunset {{time}}",
+      "maxChance": "{{chance}}% max chance",
+      "sourceUnavailable": "Source unavailable"
+    },
+    "detail": {
+      "uv": "Daily peak {{uvMax}} · Sun awareness",
+      "pm25": "PM2.5: {{pm25}} µg/m³",
+      "aqiSource": "Open-Meteo Air Quality",
+      "aqiUnavailable": "Air quality source did not return data",
+      "unavailable": "Data unavailable from source",
+      "cloudCover": "Cloud cover at {{cloud}}%",
+      "windDirection": "Blowing from {{compass}} direction",
+      "solarSchedule": "Local solar schedule",
+      "precipCloud": "Cloud cover {{cloud}}%"
+    }
+  },
+  "alerts": {
+    "sectionTitle": "Weather Alerts",
+    "sectionSubtitle": "Advisory notice",
+    "stormSeverity": "Storm Forecast Alert",
+    "stormTitleUpcoming": "Thunderstorms Expected ({{time}})",
+    "stormSummary": "Forecast shows thunderstorm activity in the next 24 hours. Plan indoor shelter and avoid open areas.",
+    "rainSeverity": "Rain Advisory",
+    "rainTitle": "Wet Weather in Forecast",
+    "rainSummary": "Rain probability reaches {{rain}}% today. Allow extra travel time and keep rain gear ready.",
+    "windSeverity": "Wind Notice",
+    "windTitle": "Breezy Gusts Active",
+    "windSummary": "Current wind speed is {{wind}} km/h. Secure light outdoor items.",
+    "fogSeverity": "Visibility Advisory",
+    "fogTitle": "{{condition}} Reducing Visibility",
+    "fogSummary": "Use caution while driving or commuting during foggy conditions.",
+    "uvSeverity": "Sun & Heat Notice",
+    "uvTitle": "High Daytime UV Exposure",
+    "uvSummary": "Peak UV index reaches {{uvMax}} with highs near {{high}}°C. Wear sun protection.",
+    "coldSeverity": "Cold Weather Notice",
+    "coldTitle": "Chilly Overnight Temperatures",
+    "coldSummary": "Temperatures drop near {{low}}°C. Dress in insulated layers.",
+    "calmSeverity": "All Clear",
+    "calmTitle": "Calm Local Conditions",
+    "calmSummary": "No severe weather signals detected in the 24-hour forecast for {{conditionLower}} conditions.",
+    "currentConditions": "Current Conditions",
+    "today": "Today",
+    "next24Hours": "Next 24 Hours",
+    "middayHours": "Midday Hours",
+    "overnight": "Overnight / Early Morning",
+    "aroundTime": "Around {{time}}",
+    "startingTime": "Starting ~{{time}}"
+  },
+  "weatherCodes": {
+    "clearSky": "Clear Sky",
+    "clearNight": "Clear Night",
+    "mainlyClear": "Mainly Clear",
+    "mostlyClear": "Mostly Clear",
+    "partlyCloudy": "Partly Cloudy",
+    "overcast": "Overcast",
+    "foggy": "Foggy",
+    "rimeFog": "Rime Fog",
+    "lightDrizzle": "Light Drizzle",
+    "freezingDrizzle": "Freezing Drizzle",
+    "lightRain": "Light Rain",
+    "moderateRain": "Moderate Rain",
+    "heavyRain": "Heavy Rain",
+    "freezingRain": "Freezing Rain",
+    "snowfall": "Snowfall",
+    "rainShowers": "Rain Showers",
+    "heavyShowers": "Heavy Showers",
+    "thunderstorm": "Thunderstorm",
+    "severeThunderstorm": "Severe Thunderstorm",
+    "cloudy": "Cloudy"
+  },
+  "compass": {
+    "N": "N",
+    "NE": "NE",
+    "E": "E",
+    "SE": "SE",
+    "S": "S",
+    "SW": "SW",
+    "W": "W",
+    "NW": "NW"
+  },
+  "weatherMap": {
+    "title": "Weather Map",
+    "subtitle": "Interactive atmospheric layers",
+    "heroTitle": "Interactive Radar Canvas",
+    "heroDescription": "Live satellite imagery, precipitation radar, and regional weather layers will be connected here in an upcoming phase.",
+    "supportedLayers": "Supported Map Layers",
+    "layers": {
+      "radar": "Precipitation Radar",
+      "temp": "Temperature Heatmap",
+      "wind": "Wind Streams",
+      "clouds": "Cloud Cover"
+    }
+  },
+  "alertsScreen": {
+    "title": "Alerts",
+    "subtitle": "Weather advisories & safety notices",
+    "emptyTitle": "No Active Live Alerts",
+    "emptyBody": "Real-time regional advisories and custom alert notifications will appear here once alert feeds are connected.",
+    "categoriesTitle": "Alert Categories",
+    "categories": {
+      "severeTitle": "Severe Weather Warnings",
+      "severeDesc": "High winds, thunderstorms, and extreme temperature notices.",
+      "rainTitle": "Rain & Commute Alerts",
+      "rainDesc": "Timely umbrella reminders before rain reaches your location.",
+      "airTitle": "Air Quality & UV Notices",
+      "airDesc": "Helpful alerts when AQI or UV levels cross your comfort threshold."
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Personalization & preferences",
+    "settingsHeading": "Settings & Display",
+    "changeLanguage": "Change Language",
+    "customizeCards": "Customize Homepage Cards",
+    "visibleCount": "{{visible}}/{{total}} visible",
+    "tempScale": "Temperature Scale",
+    "tempScaleValue": "Celsius (°C)",
+    "appearance": "Appearance",
+    "appearanceValue": "MAUSAM Deep Navy"
+  },
+  "languageScreen": {
+    "title": "Language",
+    "subtitle": "Choose your preferred app language",
+    "currentLabel": "Selected Language",
+    "selectTitle": "Available Languages",
+    "note": "Changes apply immediately across the app. Weather measurement units (°C, km/h, mm) stay consistent.",
+    "backA11y": "Go back"
+  },
+  "errors": {
+    "timeout": "The weather request timed out. Please check your connection and retry.",
+    "network": "Unable to reach the weather service. Check your internet connection and try again.",
+    "apiStatus": "Weather service responded with status {{status}}.",
+    "invalidResponse": "Received an unexpected response format from the weather service.",
+    "incompleteForecast": "Open-Meteo returned incomplete forecast data.",
+    "locationDenied": "Location permission was denied. Allow location access or search for a city to view live weather.",
+    "locationError": "Unable to determine your device location. Please check GPS settings or search for a city.",
+    "citySearchError": "Unable to search cities right now. Check your connection.",
+    "genericWeatherError": "Unable to load weather right now. Please try again."
+  },
+  "account": {
+    "guestTitle": "Guest Mode",
+    "guestSubtitle": "Sign in to sync your preferences, favourites, and persona across devices.",
+    "cloudSynced": "Cloud sync active",
+    "signOut": "Sign Out"
+  },
+  "favorites": {
+    "savedCities": "Favourite Locations",
+    "liveSnapshots": "Live conditions",
+    "addCityButton": "Add City",
+    "emptyNote": "Tap the heart icon on the Home header or search to save cities.",
+    "addA11y": "Save to favourite locations",
+    "removeA11y": "Remove from favourite locations"
+  },
+  "assistant": {
+    "title": "Weather Assistant",
+    "bannerTitle": "Ask MAUSAM Weather Assistant",
+    "bannerSubtitle": "Instant answers grounded in live Open-Meteo data",
+    "groundedTag": "Open-Meteo Live",
+    "aiNotConfiguredBanner": "External AI provider is not configured (EXPO_PUBLIC_AI_ENDPOINT / EXPO_PUBLIC_AI_API_KEY in .env). Using MAUSAM's deterministic assistant grounded strictly in live Open-Meteo data.",
+    "welcomeWithCity": "Hi! Ask me anything about {{city}}'s live temperature, rain, clothing, UV, AQI, or best outdoor hours.",
+    "welcomeLoading": "Loading live weather data so I can answer accurately...",
+    "welcomeNoCity": "Live weather is not loaded yet. Allow location or select a city on Home first.",
+    "noWeatherData": "Live weather data is not available yet. Please load a city on the Home tab and ask again.",
+    "unavailableValue": "Unavailable",
+    "inputPlaceholder": "Ask about rain, outfit, UV, AQI, or travel...",
+    "sendA11y": "Send question",
+    "prompts": {
+      "summary": "Today's weather summary",
+      "umbrella": "Do I need an umbrella?",
+      "wear": "What should I wear?",
+      "outdoor": "Best time to go outside?",
+      "aqiUv": "Check UV, AQI & sun times",
+      "weekly": "What's tomorrow's forecast?"
+    },
+    "replies": {
+      "summary": "{{city}}: {{condition}}, {{temp}}°C (feels like {{feels}}°C), high {{high}}°C / low {{low}}°C. {{brief}}",
+      "umbrella": "Umbrella check for {{city}}: {{title}}. {{detail}}",
+      "wear": "Outfit guidance for {{city}} ({{temp}}°C, feels like {{feels}}°C): {{title}}. {{detail}}",
+      "outdoor": "Outdoor suitability in {{city}}: {{suitability}}. Best forecast window: {{window}}. {{summary}}",
+      "aqiAvailable": "US AQI is {{aqi}}",
+      "aqiUnavailable": "Air quality (AQI) data is currently unavailable from the data source",
+      "aqiUv": "{{city}} insights: UV index {{uv}} (daily peak {{uvMax}}). {{aqiPart}}. Sunrise {{sunrise}}, sunset {{sunset}}.",
+      "weekly": "{{city}} today: {{high}}°C / {{low}}°C. Tomorrow's forecast: {{tomorrowCondition}}, {{tomorrowLow}}°C to {{tomorrowHigh}}°C with {{tomorrowRain}}% rain probability.",
+      "windTravel": "Wind & travel for {{city}}: {{wind}} km/h {{compass}} winds. {{title}} — {{detail}}"
+    }
+  },
+  "notifications": {
+    "permissionGrantedTitle": "Smart Weather Notifications Enabled",
+    "permissionGrantedBody": "You'll receive deduplicated rain reminders and forecast advisories based on your preferences.",
+    "permissionPromptTitle": "Enable Weather Notifications",
+    "permissionPromptBody": "Allow notification access so MAUSAM can alert you ahead of rain or severe forecast shifts.",
+    "enableButton": "Allow Notifications",
+    "forecastBasedLabel": "Forecast Advisory (Open-Meteo)",
+    "officialWarningDistinction": "This notice is derived from Open-Meteo forecast data, not an official government weather warning. Always follow local meteorological authorities during severe weather.",
+    "extremeForecastTitle": "Forecast Advisory for {{city}}",
+    "extremeForecastBody": "Forecast indicates {{wind}} km/h winds / {{high}}°C peak. {{disclaimer}}",
+    "rainForecastTitle": "Rain Forecast Reminder · {{city}}",
+    "rainForecastBody": "Open-Meteo shows {{rain}}% rain probability ({{precipMm}} mm current). Carry rain protection."
+  },
+  "notificationsPrefs": {
+    "title": "Notification Preferences",
+    "severeAlerts": "Severe Weather Alerts",
+    "rainReminders": "Rain & Umbrella Reminders",
+    "dailySummary": "Daily Morning Summary"
+  },
+  "auth": {
+    "loginTitle": "Welcome Back",
+    "loginSubtitle": "Sign in to sync your weather persona, language, and favourite cities.",
+    "registerTitle": "Create Account",
+    "registerSubtitle": "Save your personalized MAUSAM preferences securely in the cloud.",
+    "resetTitle": "Reset Password",
+    "resetSubtitle": "Enter your account email to receive a password reset link.",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Minimum 6 characters",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Re-enter password",
+    "nameLabel": "Display Name",
+    "namePlaceholder": "Your name",
+    "forgotPassword": "Forgot Password?",
+    "signInButton": "Sign In",
+    "createAccountButton": "Create Account",
+    "sendResetButton": "Send Reset Link",
+    "noAccountPrompt": "Don't have an account?",
+    "noAccountRegister": "Create a new account",
+    "haveAccountPrompt": "Already have an account?",
+    "createAccountAction": "Create Account",
+    "signInAction": "Sign In",
+    "continueAsGuest": "Continue as Guest",
+    "backToLogin": "Back to Sign In",
+    "showPasswordA11y": "Show password",
+    "hidePasswordA11y": "Hide password",
+    "resetSentMessage": "Password reset instructions have been sent to {{email}}.",
+    "configMissingBanner": "Firebase credentials are not configured in .env yet. Guest weather remains fully available; add EXPO_PUBLIC_FIREBASE_* keys to enable cloud auth and sync."
+  },
+  "authErrors": {
+    "emailRequired": "Please enter your email address.",
+    "invalidEmail": "Please enter a valid email address.",
+    "passwordRequired": "Please enter your password.",
+    "weakPassword": "Password must be at least 6 characters long.",
+    "passwordMismatch": "Passwords do not match.",
+    "nameRequired": "Please enter your display name.",
+    "nameTooShort": "Display name must be at least 2 characters.",
+    "invalidCredentials": "Incorrect email or password. Please try again.",
+    "emailInUse": "An account with this email already exists.",
+    "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+    "network": "Network error. Check your internet connection and try again.",
+    "notConfigured": "Firebase is not configured yet. Add EXPO_PUBLIC_FIREBASE_* values to .env.",
+    "unauthorizedProfileAccess": "You do not have permission to access another user's profile.",
+    "syncFailed": "Offline or unable to sync preferences right now.",
+    "genericAuthFailed": "Authentication failed. Please try again."
+  }
+}
