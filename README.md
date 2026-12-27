@@ -25,7 +25,8 @@
 [Status](#-project-status) · [Overview](#-overview) · [Features](#-features) · [Personas](#-personas) · [Architecture](#-system-architecture) · [Quick start](#-quick-start) · [Roadmap](#-roadmap)
 
 </div>
-Link:https://mausam-weather-kr5ewwtr4-indhusanjay09-4767.vercel.app/
+                              Link:https://mausam-weather-kr5ewwtr4-indhusanjay09-4767.vercel.app/
+
 ---
 
 ## 📊 Project Status
