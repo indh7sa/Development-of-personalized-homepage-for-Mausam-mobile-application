@@ -39,6 +39,7 @@ export function buildForecastUrl(latitude: number, longitude: number): string {
     hourly: [
       'temperature_2m',
       'precipitation_probability',
+      'precipitation',
       'weather_code',
       'uv_index',
       'is_day',
@@ -298,6 +299,68 @@ function isValidCoordinates(latitude: number, longitude: number): boolean {
 }
 
 /**
+ * Fetches 7–16 day Open-Meteo daily forecast for the interactive Weather Calendar.
+ */
+export async function fetchExtendedDailyForecast(
+  latitude: number,
+  longitude: number,
+  days = 14,
+  options: FetchJsonOptions = {},
+): Promise<DailyForecastItem[]> {
+  if (!isValidCoordinates(latitude, longitude)) {
+    throw new WeatherServiceError(
+      'INVALID_RESPONSE',
+      'Location coordinates are out of range.',
+      undefined,
+      'errors.invalidResponse',
+    );
+  }
+
+  const clampedDays = Math.max(7, Math.min(16, Math.round(days)));
+  const params = new URLSearchParams({
+    latitude: latitude.toFixed(4),
+    longitude: longitude.toFixed(4),
+    daily: [
+      'weather_code',
+      'temperature_2m_max',
+      'temperature_2m_min',
+      'precipitation_probability_max',
+    ].join(','),
+    temperature_unit: 'celsius',
+    timezone: 'auto',
+    forecast_days: String(clampedDays),
+  });
+
+  const url = `${OPEN_METEO_FORECAST_BASE}?${params.toString()}`;
+  const response = await fetchJsonWithTimeout<OpenMeteoForecastResponse>(url, options);
+
+  if (!response.daily?.time?.length) {
+    throw new WeatherServiceError(
+      'INVALID_RESPONSE',
+      'Open-Meteo returned incomplete calendar forecast data.',
+      undefined,
+      'errors.incompleteForecast',
+    );
+  }
+
+  return response.daily.time.map((dateStr, index) => {
+    const codeInfo = interpretWeatherCode(response.daily.weather_code[index] ?? 0, true);
+    const { day, dateLabel } = formatDailyDate(dateStr, index);
+    return {
+      id: `cal-${dateStr}`,
+      rawDate: dateStr,
+      day,
+      dateLabel,
+      condition: codeInfo.conditionType,
+      conditionLabel: codeInfo.label,
+      lowTemp: Math.round(response.daily.temperature_2m_min[index] ?? 0),
+      highTemp: Math.round(response.daily.temperature_2m_max[index] ?? 0),
+      precipitationChance: Math.round(response.daily.precipitation_probability_max[index] ?? 0),
+    };
+  });
+}
+
+/**
  * Fetches live Open-Meteo forecast and air quality data for coordinates and maps it for MAUSAM UI.
  */
 export async function fetchWeatherForLocation(
@@ -401,6 +464,12 @@ export async function fetchWeatherForLocation(
         slotIsDay,
       );
 
+      const rawHourlyPrecip = forecast.hourly.precipitation?.[sourceIndex];
+      const hourlyPrecipMm =
+        typeof rawHourlyPrecip === 'number' && Number.isFinite(rawHourlyPrecip)
+          ? Number(rawHourlyPrecip.toFixed(1))
+          : undefined;
+
       return {
         id: `hr-${timeStr}`,
         rawTime: timeStr,
@@ -410,6 +479,7 @@ export async function fetchWeatherForLocation(
         precipitationChance: Math.round(
           forecast.hourly.precipitation_probability[sourceIndex] ?? 0,
         ),
+        precipitationMm: hourlyPrecipMm,
         isDay: slotIsDay,
         isCurrent: idx === 0,
       };

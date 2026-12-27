@@ -3,7 +3,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { UserPersonaId } from '../types/weather';
 import { getPersonaConfig, USER_PERSONAS } from '../utils/personalization';
 
@@ -22,19 +23,31 @@ export function PersonaSelectorStrip({
   onOpenCustomize,
 }: PersonaSelectorStripProps) {
   const { t } = useTranslation();
+  const { colors, gradients } = useTheme();
 
   return (
     <View style={styles.container}>
       <View style={styles.topRow}>
-        <Text style={styles.label}>{t('personas.personalizeFor')}</Text>
+        <Text style={[styles.label, { color: colors.textMuted }]}>
+          {t('personas.personalizeFor')}
+        </Text>
         <Pressable
           onPress={onOpenCustomize}
-          style={({ pressed }) => [styles.customizeButton, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.customizeButton,
+            {
+              backgroundColor: colors.backgroundSecondary,
+              borderColor: colors.borderAccent,
+            },
+            pressed && styles.pressed,
+          ]}
           accessibilityRole="button"
           accessibilityLabel={t('personas.customizeCards')}
         >
-          <Ionicons name="options-outline" size={14} color={COLORS.accentBlue} />
-          <Text style={styles.customizeText}>{t('personas.customizeCards')}</Text>
+          <Ionicons name="options-outline" size={14} color={colors.accentBlue} />
+          <Text style={[styles.customizeText, { color: colors.accentBlue }]}>
+            {t('personas.customizeCards')}
+          </Text>
         </Pressable>
       </View>
 
@@ -58,18 +71,30 @@ export function PersonaSelectorStrip({
             >
               {isActive ? (
                 <LinearGradient
-                  colors={GRADIENTS.accentPill}
+                  colors={gradients.accentPill}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={styles.pillActive}
                 >
-                  <Ionicons name={persona.icon} size={15} color={COLORS.textPrimary} />
-                  <Text style={styles.pillTextActive}>{localized.shortLabel}</Text>
+                  <Ionicons name={persona.icon} size={15} color={colors.textOnAccent} />
+                  <Text style={[styles.pillTextActive, { color: colors.textOnAccent }]}>
+                    {localized.shortLabel}
+                  </Text>
                 </LinearGradient>
               ) : (
-                <View style={styles.pillInactive}>
-                  <Ionicons name={persona.icon} size={15} color={COLORS.textSecondary} />
-                  <Text style={styles.pillTextInactive}>{localized.shortLabel}</Text>
+                <View
+                  style={[
+                    styles.pillInactive,
+                    {
+                      backgroundColor: colors.backgroundSecondary,
+                      borderColor: colors.borderGlass,
+                    },
+                  ]}
+                >
+                  <Ionicons name={persona.icon} size={15} color={colors.textSecondary} />
+                  <Text style={[styles.pillTextInactive, { color: colors.textSecondary }]}>
+                    {localized.shortLabel}
+                  </Text>
                 </View>
               )}
             </Pressable>
@@ -94,15 +119,12 @@ const styles = StyleSheet.create({
   },
   label: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     lineHeight: 18,
   },
   customizeButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.xxs + 1,
@@ -110,7 +132,6 @@ const styles = StyleSheet.create({
   },
   customizeText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.accentBlue,
     fontWeight: '600',
     lineHeight: 17,
   },
@@ -132,9 +153,7 @@ const styles = StyleSheet.create({
   pillInactive: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.sm + 2,
     paddingVertical: SPACING.xs + 1,
@@ -142,12 +161,10 @@ const styles = StyleSheet.create({
   },
   pillTextActive: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     lineHeight: 19,
   },
   pillTextInactive: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
     fontWeight: '500',
     lineHeight: 19,
   },

@@ -18,8 +18,9 @@ import { useTranslation } from 'react-i18next';
 import { AuthTextField } from '../components/AuthTextField';
 import { GlassCard } from '../components/GlassCard';
 import { ScreenContainer } from '../components/ScreenContainer';
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import type { RootStackParamList } from '../navigation/types';
 import { AuthServiceError, validateEmail } from '../services/authService';
 
@@ -28,6 +29,7 @@ import { AuthServiceError, validateEmail } from '../services/authService';
  */
 export function ForgotPasswordScreen() {
   const { t } = useTranslation();
+  const { colors, gradients } = useTheme();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { resetPassword, isConfigured } = useAuth();
 
@@ -64,7 +66,7 @@ export function ForgotPasswordScreen() {
 
   return (
     <ScreenContainer edges={['top', 'right', 'bottom', 'left']} style={styles.root}>
-      <View style={styles.ambientTopGlow} pointerEvents="none" />
+      <View style={[styles.ambientTopGlow, { backgroundColor: colors.glowBlue }]} pointerEvents="none" />
 
       <KeyboardAvoidingView
         style={styles.flex}
@@ -73,13 +75,22 @@ export function ForgotPasswordScreen() {
         <View style={styles.topBar}>
           <Pressable
             onPress={() => navigation.goBack()}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+            style={({ pressed }) => [
+              styles.backButton,
+              {
+                backgroundColor: colors.backgroundSecondary,
+                borderColor: colors.borderGlass,
+              },
+              pressed && styles.pressed,
+            ]}
             accessibilityRole="button"
             accessibilityLabel={t('languageScreen.backA11y')}
           >
-            <Ionicons name="arrow-back" size={20} color={COLORS.textPrimary} />
+            <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
           </Pressable>
-          <Text style={styles.brandText}>{t('common.appName')}</Text>
+          <Text style={[styles.brandText, { color: colors.textPrimary }]}>
+            {t('common.appName')}
+          </Text>
           <View style={styles.topSpacer} />
         </View>
 
@@ -89,14 +100,20 @@ export function ForgotPasswordScreen() {
           contentContainerStyle={styles.scrollContent}
         >
           <View style={styles.contentInner}>
-            <Text style={styles.title}>{t('auth.resetTitle')}</Text>
-            <Text style={styles.subtitle}>{t('auth.resetSubtitle')}</Text>
+            <Text style={[styles.title, { color: colors.textPrimary }]}>
+              {t('auth.resetTitle')}
+            </Text>
+            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+              {t('auth.resetSubtitle')}
+            </Text>
 
             {!isConfigured ? (
               <GlassCard accent="purple" style={styles.configBanner} padding={SPACING.md}>
                 <View style={styles.bannerRow}>
-                  <Ionicons name="information-circle-outline" size={20} color={COLORS.accentPurple} />
-                  <Text style={styles.bannerText}>{t('auth.configMissingBanner')}</Text>
+                  <Ionicons name="information-circle-outline" size={20} color={colors.accentPurple} />
+                  <Text style={[styles.bannerText, { color: colors.textSecondary }]}>
+                    {t('auth.configMissingBanner')}
+                  </Text>
                 </View>
               </GlassCard>
             ) : null}
@@ -113,16 +130,34 @@ export function ForgotPasswordScreen() {
               />
 
               {submitError ? (
-                <View style={styles.errorBanner}>
-                  <Ionicons name="alert-circle-outline" size={17} color={COLORS.accentPurple} />
-                  <Text style={styles.errorBannerText}>{submitError}</Text>
+                <View
+                  style={[
+                    styles.errorBanner,
+                    {
+                      backgroundColor: colors.tintSecondary,
+                      borderColor: colors.borderPurple,
+                    },
+                  ]}
+                >
+                  <Ionicons name="alert-circle-outline" size={17} color={colors.accentPurple} />
+                  <Text style={[styles.errorBannerText, { color: colors.textPrimary }]}>
+                    {submitError}
+                  </Text>
                 </View>
               ) : null}
 
               {sentSuccess ? (
-                <View style={styles.successBanner}>
-                  <Ionicons name="checkmark-circle-outline" size={18} color={COLORS.accentEmerald} />
-                  <Text style={styles.successText}>
+                <View
+                  style={[
+                    styles.successBanner,
+                    {
+                      backgroundColor: colors.tintPrimary,
+                      borderColor: colors.accentEmerald,
+                    },
+                  ]}
+                >
+                  <Ionicons name="checkmark-circle-outline" size={18} color={colors.accentEmerald} />
+                  <Text style={[styles.successText, { color: colors.textPrimary }]}>
                     {t('auth.resetSentMessage', { email: email.trim() })}
                   </Text>
                 </View>
@@ -136,15 +171,17 @@ export function ForgotPasswordScreen() {
                 accessibilityLabel={t('auth.sendResetButton')}
               >
                 <LinearGradient
-                  colors={GRADIENTS.accentPill}
+                  colors={gradients.accentPill}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={styles.primaryButton}
                 >
                   {isSubmitting ? (
-                    <ActivityIndicator size="small" color={COLORS.textPrimary} />
+                    <ActivityIndicator size="small" color={colors.textOnAccent} />
                   ) : (
-                    <Text style={styles.primaryText}>{t('auth.sendResetButton')}</Text>
+                    <Text style={[styles.primaryText, { color: colors.textOnAccent }]}>
+                      {t('auth.sendResetButton')}
+                    </Text>
                   )}
                 </LinearGradient>
               </Pressable>
@@ -156,7 +193,9 @@ export function ForgotPasswordScreen() {
               accessibilityRole="button"
               accessibilityLabel={t('auth.backToLogin')}
             >
-              <Text style={styles.linkText}>{t('auth.backToLogin')}</Text>
+              <Text style={[styles.linkText, { color: colors.accentBlue }]}>
+                {t('auth.backToLogin')}
+              </Text>
             </Pressable>
           </View>
         </ScrollView>
@@ -180,7 +219,6 @@ const styles = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.glowBlue,
   },
   topBar: {
     flexDirection: 'row',
@@ -194,15 +232,12 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandText: {
     ...TYPOGRAPHY.brandHeader,
-    color: COLORS.textPrimary,
   },
   topSpacer: {
     width: 40,
@@ -220,13 +255,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     marginBottom: SPACING.xs,
     lineHeight: 34,
   },
   subtitle: {
     ...TYPOGRAPHY.body,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.lg,
     lineHeight: 22,
   },
@@ -240,16 +273,13 @@ const styles = StyleSheet.create({
   },
   bannerText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     flex: 1,
     lineHeight: 18,
   },
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(147, 102, 255, 0.14)',
     borderWidth: 1,
-    borderColor: COLORS.borderPurple,
     borderRadius: RADII.md,
     padding: SPACING.sm,
     marginBottom: SPACING.md,
@@ -257,16 +287,13 @@ const styles = StyleSheet.create({
   },
   errorBannerText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textPrimary,
     flex: 1,
     lineHeight: 18,
   },
   successBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(61, 213, 152, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(61, 213, 152, 0.4)',
     borderRadius: RADII.md,
     padding: SPACING.sm,
     marginBottom: SPACING.md,
@@ -274,7 +301,6 @@ const styles = StyleSheet.create({
   },
   successText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textPrimary,
     flex: 1,
     lineHeight: 18,
   },
@@ -289,7 +315,6 @@ const styles = StyleSheet.create({
   },
   primaryText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     fontSize: 15,
     lineHeight: 20,
   },
@@ -300,7 +325,6 @@ const styles = StyleSheet.create({
   },
   linkText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.accentBlue,
     lineHeight: 19,
   },
   pressed: {

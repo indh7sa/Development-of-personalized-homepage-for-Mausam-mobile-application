@@ -53,6 +53,35 @@ service cloud.firestore {
         && request.resource.data.uid == resource.data.uid;
 
       allow delete: if isOwner();
+
+      // Personal Weather Journal entries owned strictly by the authenticated user.
+      match /journal/{entryId} {
+        allow read: if isOwner();
+        allow create, update: if isOwner()
+          && request.resource.data.uid == userId
+          && request.resource.data.note is string
+          && request.resource.data.note.size() >= 1
+          && request.resource.data.note.size() <= 1000
+          && request.resource.data.dateIso is string
+          && request.resource.data.locationName is string
+          && hasNoSensitiveFields(request.resource.data);
+        allow delete: if isOwner();
+      }
+
+      // Family Weather Dashboard locations saved explicitly by the user with consent confirmation.
+      match /familyLocations/{memberId} {
+        allow read: if isOwner();
+        allow create, update: if isOwner()
+          && request.resource.data.uid == userId
+          && request.resource.data.memberName is string
+          && request.resource.data.memberName.size() >= 1
+          && request.resource.data.memberName.size() <= 60
+          && request.resource.data.consentConfirmed == true
+          && request.resource.data.latitude is number
+          && request.resource.data.longitude is number
+          && hasNoSensitiveFields(request.resource.data);
+        allow delete: if isOwner();
+      }
     }
   }
 }

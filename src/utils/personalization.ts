@@ -7,8 +7,10 @@ import type {
   DailyForecastItem,
   HomeCardPreference,
   HourlyForecastItem,
+  IoniconName,
   LiveWeatherData,
   RecommendationItem,
+  UserInterestId,
   UserPersonaConfig,
   UserPersonaId,
   WeatherAlertItem,
@@ -59,6 +61,15 @@ export const USER_PERSONAS: UserPersonaConfig[] = [
   },
 ];
 
+export const USER_INTERESTS: { id: UserInterestId; icon: IoniconName }[] = [
+  { id: 'outdoorSports', icon: 'bicycle-outline' },
+  { id: 'photography', icon: 'camera-outline' },
+  { id: 'gardening', icon: 'flower-outline' },
+  { id: 'airHealth', icon: 'pulse-outline' },
+  { id: 'roadTrips', icon: 'car-outline' },
+  { id: 'uvCare', icon: 'sunny-outline' },
+];
+
 export const DEFAULT_HOME_CARDS: HomeCardPreference[] = [
   {
     id: 'greeting',
@@ -79,9 +90,21 @@ export const DEFAULT_HOME_CARDS: HomeCardPreference[] = [
     visible: true,
   },
   {
+    id: 'healthInsights',
+    label: 'Health & Comfort Insights',
+    description: 'Real UV protection, AQI respiratory & lifestyle insights',
+    visible: true,
+  },
+  {
     id: 'hourly',
     label: '24-Hour Forecast',
     description: 'Hour-by-hour temperature and rain probability',
+    visible: true,
+  },
+  {
+    id: 'rainTimeline',
+    label: 'Rain Prediction Timeline',
+    description: 'Hourly rain probability bars and expected rainfall (mm)',
     visible: true,
   },
   {
@@ -103,6 +126,125 @@ export const DEFAULT_HOME_CARDS: HomeCardPreference[] = [
     visible: true,
   },
 ];
+
+export interface HealthInsightItem {
+  id: string;
+  title: string;
+  status: string;
+  detail: string;
+  icon: IoniconName;
+  accentColor: string;
+}
+
+/**
+ * Generates real weather-derived health, UV, air quality, and interest-aligned insights.
+ */
+export function buildHealthInsights(
+  weather: LiveWeatherData,
+  interests: UserInterestId[],
+  t: TFunction,
+  language: AppLanguageCode,
+): HealthInsightItem[] {
+  const hasAqi = typeof weather.usAqi === 'number' && Number.isFinite(weather.usAqi);
+  const aqiItem: HealthInsightItem = hasAqi && weather.usAqi !== null
+    ? {
+        id: 'health-aqi',
+        title: t('healthInsights.aqiTitle'),
+        status: `${formatLocalizedNumber(weather.usAqi, language)} US AQI`,
+        detail:
+          weather.usAqi <= 50
+            ? t('healthInsights.aqiGood', {
+                pm25:
+                  weather.pm25 !== null
+                    ? formatLocalizedNumber(weather.pm25, language, {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1,
+                      })
+                    : '--',
+              })
+            : weather.usAqi <= 100
+              ? t('healthInsights.aqiModerate')
+              : t('healthInsights.aqiSensitive'),
+        icon: 'leaf-outline',
+        accentColor:
+          weather.usAqi <= 50
+            ? COLORS.accentEmerald
+            : weather.usAqi <= 100
+              ? COLORS.accentAmber
+              : COLORS.accentPurple,
+      }
+    : {
+        id: 'health-aqi',
+        title: t('healthInsights.aqiTitle'),
+        status: t('highlights.unavailable'),
+        detail: t('highlights.detail.aqiUnavailable'),
+        icon: 'leaf-outline',
+        accentColor: COLORS.textMuted,
+      };
+
+  const uvRounded = Math.round(weather.uvMax);
+  const uvItem: HealthInsightItem = {
+    id: 'health-uv',
+    title: t('healthInsights.uvTitle'),
+    status: t('healthInsights.uvPeak', {
+      uv: formatLocalizedNumber(uvRounded, language),
+    }),
+    detail:
+      weather.uvMax >= 6
+        ? t('healthInsights.uvHighDetail')
+        : t('healthInsights.uvLowDetail'),
+    icon: 'sunny-outline',
+    accentColor: weather.uvMax >= 6 ? COLORS.accentAmber : COLORS.accentEmerald,
+  };
+
+  const comfortItem: HealthInsightItem = {
+    id: 'health-comfort',
+    title: t('healthInsights.comfortTitle'),
+    status: `${formatLocalizedNumber(weather.humidity, language)}% ${t('highlights.humidity')}`,
+    detail:
+      weather.humidity >= 75 || weather.feelsLike >= 32
+        ? t('healthInsights.comfortHumidDetail', {
+            feels: formatLocalizedNumber(weather.feelsLike, language),
+          })
+        : weather.humidity <= 30
+          ? t('healthInsights.comfortDryDetail')
+          : t('healthInsights.comfortBalancedDetail'),
+    icon: 'water-outline',
+    accentColor: COLORS.accentBlue,
+  };
+
+  const items: HealthInsightItem[] = [aqiItem, uvItem, comfortItem];
+
+  if (interests.length > 0) {
+    const firstInterest = interests[0];
+    items.push({
+      id: `interest-${firstInterest}`,
+      title: t(`interests.items.${firstInterest}`),
+      status: t('recommendations.weatherDriven'),
+      detail:
+        firstInterest === 'photography'
+          ? t('healthInsights.interestPhotography', {
+              cloud: formatLocalizedNumber(weather.cloudCoverPercent, language),
+            })
+          : firstInterest === 'gardening'
+            ? t('healthInsights.interestGardening', {
+                rain: formatLocalizedNumber(weather.precipChanceToday, language),
+              })
+            : firstInterest === 'roadTrips'
+              ? t('healthInsights.interestRoadTrips', {
+                  wind: formatLocalizedNumber(weather.windSpeed, language),
+                })
+              : t('healthInsights.interestGeneralOutdoor', {
+                  temp: formatLocalizedNumber(weather.currentTemperature, language),
+                  rain: formatLocalizedNumber(weather.precipChanceToday, language),
+                }),
+      icon: USER_INTERESTS.find((item) => item.id === firstInterest)?.icon ?? 'sparkles-outline',
+      accentColor: COLORS.accentPurple,
+    });
+  }
+
+  return items;
+}
 
 export function getPersonaConfig(
   personaId: UserPersonaId,
@@ -373,7 +515,27 @@ export function buildPersonaRecommendations(
     },
   );
 
-  // 6. General Persona Tip (General Advice — clearly distinguished!)
+  // 6. Sunglasses & Hydration Weather Guidance (Weather-Driven)
+  const needsSunglasses = uvMax >= 5 || weather.conditionType === 'sunny';
+  const sunTitle = needsSunglasses
+    ? t('recommendations.sunglasses.wearTitle')
+    : t('recommendations.sunglasses.optionalTitle');
+  const sunDetail = needsSunglasses
+    ? t('recommendations.sunglasses.wearDetail', { uvMax: uvMaxStr })
+    : t('recommendations.sunglasses.optionalDetail', { uvMax: uvMaxStr });
+
+  const needsExtraHydration = feelsLike >= 29 || weather.humidity >= 75 || persona === 'fitness';
+  const hydrationTitle = needsExtraHydration
+    ? t('recommendations.hydration.highTitle')
+    : t('recommendations.hydration.steadyTitle');
+  const hydrationDetail = needsExtraHydration
+    ? t('recommendations.hydration.highDetail', {
+        feelsLike: feelsLikeStr,
+        humidity: formatLocalizedNumber(weather.humidity, language),
+      })
+    : t('recommendations.hydration.steadyDetail');
+
+  // 7. General Persona Tip (General Advice — clearly distinguished!)
   const generalTitle = t(`recommendations.general.${persona}Title`);
   const generalDetail = t(`recommendations.general.${persona}Detail`);
 
@@ -398,6 +560,26 @@ export function buildPersonaRecommendations(
       detail: umbrellaDetail,
       icon: 'umbrella-outline',
       accentColor: COLORS.accentBlue,
+      basis: 'weather',
+      basisLabel: weatherBadge,
+    },
+    {
+      id: 'sunglasses',
+      category: t('recommendations.categories.sunglasses'),
+      title: sunTitle,
+      detail: sunDetail,
+      icon: 'glasses-outline',
+      accentColor: COLORS.accentAmber,
+      basis: 'weather',
+      basisLabel: weatherBadge,
+    },
+    {
+      id: 'hydration',
+      category: t('recommendations.categories.hydration'),
+      title: hydrationTitle,
+      detail: hydrationDetail,
+      icon: 'water-outline',
+      accentColor: COLORS.accentCyan,
       basis: 'weather',
       basisLabel: weatherBadge,
     },

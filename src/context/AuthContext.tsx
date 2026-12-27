@@ -93,7 +93,7 @@ export function mergeFavoriteLists(
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { language, setLanguage } = useLanguage();
-  const { persona, cards, applyRemotePreferences } = usePersonalization();
+  const { persona, interests, cards, applyRemotePreferences } = usePersonalization();
 
   const [user, setUser] = useState<AuthUserSummary | null>(null);
   const [profile, setProfile] = useState<UserProfileDocument | null>(null);
@@ -111,6 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const latestLocalRef = useRef({
     language,
     persona,
+    interests,
     cards,
     guestFavorites,
     guestNotifPrefs,
@@ -120,11 +121,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     latestLocalRef.current = {
       language,
       persona,
+      interests,
       cards,
       guestFavorites,
       guestNotifPrefs,
     };
-  }, [cards, guestFavorites, guestNotifPrefs, language, persona]);
+  }, [cards, guestFavorites, guestNotifPrefs, interests, language, persona]);
 
   // Hydrate guest saved locations and notification prefs from AsyncStorage
   useEffect(() => {
@@ -187,6 +189,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await setLanguage(existing.selectedLanguage);
           applyRemotePreferences({
             persona: existing.selectedPersona,
+            interests: existing.selectedInterests,
             cards: customizationPreferenceToCards(existing.homepageCustomization),
           });
 
@@ -271,6 +274,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             ...prev,
             selectedLanguage: language,
             selectedPersona: persona,
+            selectedInterests: interests,
             homepageCustomization: nextCustomization,
             updatedAt: new Date().toISOString(),
           }
@@ -280,9 +284,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void syncPatch({
       selectedLanguage: language,
       selectedPersona: persona,
+      selectedInterests: interests,
       homepageCustomization: nextCustomization,
     });
-  }, [cards, language, persona, syncPatch, user]);
+  }, [cards, interests, language, persona, syncPatch, user]);
 
   const login = useCallback(async (email: string, password: string) => {
     await loginWithEmail(email, password);

@@ -15,8 +15,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { buildFavoriteLocationId, useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { searchCitiesByName } from '../services/geocodingApi';
 import { WeatherServiceError } from '../services/httpClient';
 import type { CitySearchResult } from '../types/weather';
@@ -39,6 +40,7 @@ export function CitySearchModal({
   onUseCurrentLocation,
 }: CitySearchModalProps) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const { favoriteLocations, toggleFavoriteLocation } = useAuth();
 
   const [query, setQuery] = useState('');
@@ -132,31 +134,51 @@ export function CitySearchModal({
       presentationStyle="pageSheet"
       onRequestClose={handleClose}
     >
-      <SafeAreaView style={styles.safeArea} edges={['top', 'right', 'bottom', 'left']}>
+      <SafeAreaView
+        style={[styles.safeArea, { backgroundColor: colors.backgroundPrimary }]}
+        edges={['top', 'right', 'bottom', 'left']}
+      >
         <KeyboardAvoidingView
           style={styles.flex}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <View style={styles.header}>
-            <Text style={styles.headerTitle}>{t('searchModal.title')}</Text>
+            <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>
+              {t('searchModal.title')}
+            </Text>
             <Pressable
               onPress={handleClose}
-              style={({ pressed }) => [styles.closeButton, pressed && styles.pressed]}
+              style={({ pressed }) => [
+                styles.closeButton,
+                {
+                  backgroundColor: colors.backgroundSecondary,
+                  borderColor: colors.borderGlass,
+                },
+                pressed && styles.pressed,
+              ]}
               accessibilityRole="button"
               accessibilityLabel={t('searchModal.closeSearchA11y')}
             >
-              <Ionicons name="close" size={22} color={COLORS.textPrimary} />
+              <Ionicons name="close" size={22} color={colors.textPrimary} />
             </Pressable>
           </View>
 
-          <View style={styles.searchBar}>
-            <Ionicons name="search-outline" size={18} color={COLORS.accentBlue} />
+          <View
+            style={[
+              styles.searchBar,
+              {
+                backgroundColor: colors.backgroundSecondary,
+                borderColor: colors.borderAccent,
+              },
+            ]}
+          >
+            <Ionicons name="search-outline" size={18} color={colors.accentBlue} />
             <TextInput
               value={query}
               onChangeText={setQuery}
               placeholder={t('searchModal.placeholder')}
-              placeholderTextColor={COLORS.textMuted}
-              style={styles.input}
+              placeholderTextColor={colors.textMuted}
+              style={[styles.input, { color: colors.textPrimary }]}
               autoFocus
               returnKeyType="search"
               autoCorrect={false}
@@ -168,7 +190,7 @@ export function CitySearchModal({
                 accessibilityRole="button"
                 accessibilityLabel={t('searchModal.clearSearchA11y')}
               >
-                <Ionicons name="close-circle" size={18} color={COLORS.textMuted} />
+                <Ionicons name="close-circle" size={18} color={colors.textMuted} />
               </Pressable>
             ) : null}
           </View>
@@ -181,35 +203,49 @@ export function CitySearchModal({
           >
             <GlassCard accent="blue" padding={SPACING.sm + 2}>
               <View style={styles.gpsRow}>
-                <Ionicons name="navigate" size={18} color={COLORS.accentBlue} />
-                <Text style={styles.gpsText}>{t('searchModal.useCurrentGps')}</Text>
+                <Ionicons name="navigate" size={18} color={colors.accentBlue} />
+                <Text style={[styles.gpsText, { color: colors.textPrimary }]}>
+                  {t('searchModal.useCurrentGps')}
+                </Text>
               </View>
             </GlassCard>
           </Pressable>
 
           {isSearching ? (
             <View style={styles.centerState}>
-              <ActivityIndicator size="small" color={COLORS.accentBlue} />
-              <Text style={styles.stateText}>{t('searchModal.searching')}</Text>
+              <ActivityIndicator size="small" color={colors.accentBlue} />
+              <Text style={[styles.stateText, { color: colors.textSecondary }]}>
+                {t('searchModal.searching')}
+              </Text>
             </View>
           ) : searchError ? (
             <View style={styles.centerState}>
-              <Ionicons name="cloud-offline-outline" size={26} color={COLORS.accentPurple} />
-              <Text style={styles.stateText}>{searchError}</Text>
+              <Ionicons name="cloud-offline-outline" size={26} color={colors.accentPurple} />
+              <Text style={[styles.stateText, { color: colors.textSecondary }]}>{searchError}</Text>
               <Pressable
                 onPress={() => void executeSearch(query)}
-                style={styles.retryChip}
+                style={[
+                  styles.retryChip,
+                  {
+                    backgroundColor: colors.backgroundSecondary,
+                    borderColor: colors.borderAccent,
+                  },
+                ]}
                 accessibilityRole="button"
                 accessibilityLabel={t('searchModal.retrySearch')}
               >
-                <Text style={styles.retryChipText}>{t('searchModal.retrySearch')}</Text>
+                <Text style={[styles.retryChipText, { color: colors.accentBlue }]}>
+                  {t('searchModal.retrySearch')}
+                </Text>
               </Pressable>
             </View>
           ) : query.trim().length < 2 ? (
             <View style={styles.idleContainer}>
               {favoriteLocations.length > 0 ? (
                 <View style={styles.favSection}>
-                  <Text style={styles.favHeading}>{t('favorites.savedCities')}</Text>
+                  <Text style={[styles.favHeading, { color: colors.textSecondary }]}>
+                    {t('favorites.savedCities')}
+                  </Text>
                   <FlatList
                     data={favoriteLocations}
                     keyExtractor={(item) => item.id}
@@ -233,10 +269,14 @@ export function CitySearchModal({
                         <GlassCard accent="purple" padding={SPACING.md}>
                           <View style={styles.resultRow}>
                             <View style={styles.resultTextGroup}>
-                              <Text style={styles.resultCity}>{item.name}</Text>
-                              <Text style={styles.resultRegion}>{item.region}</Text>
+                              <Text style={[styles.resultCity, { color: colors.textPrimary }]}>
+                                {item.name}
+                              </Text>
+                              <Text style={[styles.resultRegion, { color: colors.textSecondary }]}>
+                                {item.region}
+                              </Text>
                             </View>
-                            <Ionicons name="heart" size={18} color={COLORS.accentPurple} />
+                            <Ionicons name="heart" size={18} color={colors.accentPurple} />
                           </View>
                         </GlassCard>
                       </Pressable>
@@ -245,15 +285,17 @@ export function CitySearchModal({
                 </View>
               ) : (
                 <View style={styles.centerState}>
-                  <Ionicons name="globe-outline" size={26} color={COLORS.textMuted} />
-                  <Text style={styles.stateText}>{t('searchModal.typeHint')}</Text>
+                  <Ionicons name="globe-outline" size={26} color={colors.textMuted} />
+                  <Text style={[styles.stateText, { color: colors.textSecondary }]}>
+                    {t('searchModal.typeHint')}
+                  </Text>
                 </View>
               )}
             </View>
           ) : results.length === 0 ? (
             <View style={styles.centerState}>
-              <Ionicons name="search-outline" size={26} color={COLORS.textMuted} />
-              <Text style={styles.stateText}>
+              <Ionicons name="search-outline" size={26} color={colors.textMuted} />
+              <Text style={[styles.stateText, { color: colors.textSecondary }]}>
                 {t('searchModal.noResults', { query: query.trim() })}
               </Text>
             </View>
@@ -277,8 +319,12 @@ export function CitySearchModal({
                     <GlassCard padding={SPACING.md}>
                       <View style={styles.resultRow}>
                         <View style={styles.resultTextGroup}>
-                          <Text style={styles.resultCity}>{item.name}</Text>
-                          <Text style={styles.resultRegion}>{item.region}</Text>
+                          <Text style={[styles.resultCity, { color: colors.textPrimary }]}>
+                            {item.name}
+                          </Text>
+                          <Text style={[styles.resultRegion, { color: colors.textSecondary }]}>
+                            {item.region}
+                          </Text>
                         </View>
                         <View style={styles.resultActions}>
                           <Pressable
@@ -300,10 +346,10 @@ export function CitySearchModal({
                             <Ionicons
                               name={isSaved ? 'heart' : 'heart-outline'}
                               size={19}
-                              color={isSaved ? COLORS.accentPurple : COLORS.textSecondary}
+                              color={isSaved ? colors.accentPurple : colors.textSecondary}
                             />
                           </Pressable>
-                          <Ionicons name="chevron-forward" size={18} color={COLORS.accentBlue} />
+                          <Ionicons name="chevron-forward" size={18} color={colors.accentBlue} />
                         </View>
                       </View>
                     </GlassCard>
@@ -321,7 +367,6 @@ export function CitySearchModal({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: COLORS.backgroundPrimary,
     paddingHorizontal: SPACING.md,
   },
   flex: {
@@ -336,25 +381,20 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     lineHeight: 28,
   },
   closeButton: {
     width: 38,
     height: 38,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     borderRadius: RADII.lg,
     paddingHorizontal: SPACING.md,
     height: 50,
@@ -364,7 +404,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     ...TYPOGRAPHY.body,
-    color: COLORS.textPrimary,
   },
   gpsButtonWrap: {
     marginBottom: SPACING.md,
@@ -376,7 +415,6 @@ const styles = StyleSheet.create({
   },
   gpsText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     lineHeight: 19,
   },
   centerState: {
@@ -394,20 +432,16 @@ const styles = StyleSheet.create({
   },
   favHeading: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.xs,
     lineHeight: 19,
   },
   stateText: {
     ...TYPOGRAPHY.body,
-    color: COLORS.textSecondary,
     textAlign: 'center',
     lineHeight: 22,
   },
   retryChip: {
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.xs,
@@ -415,7 +449,6 @@ const styles = StyleSheet.create({
   },
   retryChipText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.accentBlue,
     lineHeight: 19,
   },
   listContent: {
@@ -441,13 +474,11 @@ const styles = StyleSheet.create({
   },
   resultCity: {
     ...TYPOGRAPHY.cardTitle,
-    color: COLORS.textPrimary,
     marginBottom: 2,
     lineHeight: 22,
   },
   resultRegion: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 18,
   },
   pressed: {

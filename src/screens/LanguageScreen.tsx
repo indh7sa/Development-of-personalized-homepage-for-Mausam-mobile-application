@@ -6,8 +6,9 @@ import { useTranslation } from 'react-i18next';
 
 import { GlassCard } from '../components/GlassCard';
 import { ScreenContainer } from '../components/ScreenContainer';
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { getLanguageMeta, SUPPORTED_LANGUAGES } from '../i18n/languages';
 
 /**
@@ -17,26 +18,44 @@ export function LanguageScreen() {
   const navigation = useNavigation();
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
+  const { colors, gradients } = useTheme();
   const activeMeta = getLanguageMeta(language);
 
   return (
     <ScreenContainer edges={['top', 'right', 'bottom', 'left']} style={styles.root}>
-      <View style={styles.ambientTopGlow} pointerEvents="none" />
-      <View style={styles.ambientBottomGlow} pointerEvents="none" />
+      <View
+        style={[styles.ambientTopGlow, { backgroundColor: colors.glowBlue }]}
+        pointerEvents="none"
+      />
+      <View
+        style={[styles.ambientBottomGlow, { backgroundColor: colors.glowPurple }]}
+        pointerEvents="none"
+      />
 
       <View style={styles.topBar}>
         <Pressable
           onPress={() => navigation.goBack()}
-          style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.backButton,
+            {
+              backgroundColor: colors.backgroundSecondary,
+              borderColor: colors.borderGlass,
+            },
+            pressed && styles.pressed,
+          ]}
           accessibilityRole="button"
           accessibilityLabel={t('languageScreen.backA11y')}
         >
-          <Ionicons name="arrow-back" size={20} color={COLORS.textPrimary} />
+          <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
         </Pressable>
 
         <View style={styles.headerTextGroup}>
-          <Text style={styles.headerTitle}>{t('languageScreen.title')}</Text>
-          <Text style={styles.headerSubtitle}>{t('languageScreen.subtitle')}</Text>
+          <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>
+            {t('languageScreen.title')}
+          </Text>
+          <Text style={[styles.headerSubtitle, { color: colors.textSecondary }]}>
+            {t('languageScreen.subtitle')}
+          </Text>
         </View>
       </View>
 
@@ -48,24 +67,30 @@ export function LanguageScreen() {
           <GlassCard accent="purple" style={styles.summaryCard} padding={SPACING.md}>
             <View style={styles.summaryRow}>
               <LinearGradient
-                colors={GRADIENTS.accentPill}
+                colors={gradients.accentPill}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.activeBadge}
               >
-                <Text style={styles.activeBadgeScript}>{activeMeta.scriptBadge}</Text>
+                <Text style={[styles.activeBadgeScript, { color: colors.textOnAccent }]}>
+                  {activeMeta.scriptBadge}
+                </Text>
               </LinearGradient>
 
               <View style={styles.summaryTextGroup}>
-                <Text style={styles.summaryLabel}>{t('languageScreen.currentLabel')}</Text>
-                <Text style={styles.summaryValue}>
+                <Text style={[styles.summaryLabel, { color: colors.textMuted }]}>
+                  {t('languageScreen.currentLabel')}
+                </Text>
+                <Text style={[styles.summaryValue, { color: colors.textPrimary }]}>
                   {activeMeta.nativeName} · {activeMeta.englishName}
                 </Text>
               </View>
             </View>
           </GlassCard>
 
-          <Text style={styles.groupHeading}>{t('languageScreen.selectTitle')}</Text>
+          <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+            {t('languageScreen.selectTitle')}
+          </Text>
 
           <View style={styles.optionsList}>
             {SUPPORTED_LANGUAGES.map((option) => {
@@ -88,13 +113,18 @@ export function LanguageScreen() {
                       <View
                         style={[
                           styles.scriptCircle,
-                          isSelected && styles.scriptCircleSelected,
+                          {
+                            backgroundColor: isSelected
+                              ? colors.tintPrimary
+                              : colors.backgroundPrimary,
+                            borderColor: isSelected ? colors.borderAccent : colors.borderSubtle,
+                          },
                         ]}
                       >
                         <Text
                           style={[
                             styles.scriptText,
-                            isSelected && styles.scriptTextSelected,
+                            { color: isSelected ? colors.accentBlue : colors.textSecondary },
                           ]}
                         >
                           {option.scriptBadge}
@@ -102,8 +132,10 @@ export function LanguageScreen() {
                       </View>
 
                       <View style={styles.optionTextGroup}>
-                        <Text style={styles.nativeTitle}>{option.nativeName}</Text>
-                        <Text style={styles.englishSubtitle}>
+                        <Text style={[styles.nativeTitle, { color: colors.textPrimary }]}>
+                          {option.nativeName}
+                        </Text>
+                        <Text style={[styles.englishSubtitle, { color: colors.textSecondary }]}>
                           {option.englishName} ({option.code.toUpperCase()})
                         </Text>
                       </View>
@@ -111,7 +143,7 @@ export function LanguageScreen() {
                       <Ionicons
                         name={isSelected ? 'checkmark-circle' : 'ellipse-outline'}
                         size={22}
-                        color={isSelected ? COLORS.accentBlue : COLORS.textMuted}
+                        color={isSelected ? colors.accentBlue : colors.textMuted}
                       />
                     </View>
                   </GlassCard>
@@ -120,7 +152,9 @@ export function LanguageScreen() {
             })}
           </View>
 
-          <Text style={styles.noteText}>{t('languageScreen.note')}</Text>
+          <Text style={[styles.noteText, { color: colors.textMuted }]}>
+            {t('languageScreen.note')}
+          </Text>
         </View>
       </ScrollView>
     </ScreenContainer>
@@ -139,7 +173,6 @@ const styles = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.glowBlue,
   },
   ambientBottomGlow: {
     position: 'absolute',
@@ -148,7 +181,6 @@ const styles = StyleSheet.create({
     width: 240,
     height: 240,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.glowPurple,
   },
   topBar: {
     flexDirection: 'row',
@@ -162,9 +194,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -174,12 +204,10 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 22,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     lineHeight: 30,
   },
   headerSubtitle: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 18,
   },
   scrollContent: {
@@ -209,24 +237,20 @@ const styles = StyleSheet.create({
   activeBadgeScript: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.textPrimary,
   },
   summaryTextGroup: {
     flex: 1,
   },
   summaryLabel: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     marginBottom: 2,
   },
   summaryValue: {
     ...TYPOGRAPHY.sectionTitle,
-    color: COLORS.textPrimary,
     lineHeight: 24,
   },
   groupHeading: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.sm,
     paddingHorizontal: SPACING.xxs,
   },
@@ -242,23 +266,13 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: RADII.md,
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  scriptCircleSelected: {
-    borderColor: COLORS.borderAccent,
-    backgroundColor: 'rgba(77, 159, 255, 0.14)',
   },
   scriptText: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.textSecondary,
-  },
-  scriptTextSelected: {
-    color: COLORS.accentBlue,
   },
   optionTextGroup: {
     flex: 1,
@@ -266,17 +280,14 @@ const styles = StyleSheet.create({
   nativeTitle: {
     fontSize: 17,
     fontWeight: '600',
-    color: COLORS.textPrimary,
     lineHeight: 25,
   },
   englishSubtitle: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 18,
   },
   noteText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     textAlign: 'center',
     marginTop: SPACING.lg,
     lineHeight: 18,

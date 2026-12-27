@@ -11,9 +11,10 @@ import {
 import { Platform } from 'react-native';
 
 import type { AppLanguageCode } from '../i18n/languages';
-import type { NotificationPreferences } from '../types/user';
+import type { FavoriteLocationItem, NotificationPreferences } from '../types/user';
 import type { LiveWeatherData } from '../types/weather';
 import { formatLocalizedNumber } from '../utils/localeFormatting';
+import { fetchWeatherForLocation } from './weatherApi';
 
 export const MAUSAM_CHANNEL_ID = 'mausam-weather-alerts';
 export const STORAGE_KEY_NOTIFIED_EVENTS = 'mausam.notified_events.v1';
@@ -46,7 +47,7 @@ export async function ensureAndroidNotificationChannel(): Promise<void> {
       name: 'MAUSAM Weather Forecasts',
       importance: AndroidImportance.DEFAULT,
       vibrationPattern: [0, 200, 150, 200],
-      lightColor: '#4D9FFF',
+      lightColor: '#D4AF70',
     });
   } catch {
     // Ignore channel setup issues on unsupported runtimes
@@ -83,7 +84,7 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
 export function buildNotificationDedupeKey(
   latitude: number,
   longitude: number,
-  kind: 'rain' | 'extreme',
+  kind: 'rain' | 'extreme' | 'summary',
   dateIso: string,
 ): string {
   const datePart = dateIso.split('T')[0] || 'today';
@@ -111,7 +112,7 @@ export async function evaluateAndDispatchWeatherNotifications(
     t: TFunction;
   },
   deps: NotificationDispatcherDeps = {},
-): Promise<{ dispatchedKinds: ('rain' | 'extreme')[] }> {
+): Promise<{ dispatchedKinds: ('rain' | 'extreme' | 'summary')[] }> {
   const { weather, preferences, language, t } = params;
   if (!weather) {
     return { dispatchedKinds: [] };
@@ -152,12 +153,17 @@ export async function evaluateAndDispatchWeatherNotifications(
     sentMap = {};
   }
 
-  const dispatchedKinds: ('rain' | 'extreme')[] = [];
+  const dispatchedKinds: ('rain' | 'extreme' | 'summary')[] = [];
   const dateIso = weather.rawCurrentTime || new Date().toISOString();
 
   // 1. Extreme-weather forecast check (distinct from official government warnings)
   const isExtremeForecast =
-    weather.weatherCode >= 95 || weather.windSpeed >= 40 || weather.highTemp >= 40;
+    weather.weatherCode >= 95 ||
+    weather.weatherCode >= 65 ||
+    weather.precipitationMm >= 10 ||
+    weather.windSpeed >= 40 ||
+    weather.highTemp >= 40 ||
+    weather.lowTemp <= 2;
   if (preferences.severeAlerts && isExtremeForecast) {
     const key = buildNotificationDedupeKey(
       weather.location.latitude,
@@ -207,6 +213,30 @@ export async function evaluateAndDispatchWeatherNotifications(
     }
   }
 
+  // 3. Daily forecast summary check (dispatched once per day when enabled)
+  if (preferences.dailySummary) {
+    const key = buildNotificationDedupeKey(
+      weather.location.latitude,
+      weather.location.longitude,
+      'summary',
+      dateIso,
+    );
+
+    if (!sentMap[key]) {
+      await schedule({
+        title: t('notifications.dailySummaryTitle', { city: weather.location.name }),
+        body: t('notifications.dailySummaryBody', {
+          temp: formatLocalizedNumber(weather.currentTemperature, language),
+          high: formatLocalizedNumber(weather.highTemp, language),
+          low: formatLocalizedNumber(weather.lowTemp, language),
+          rain: formatLocalizedNumber(weather.precipChanceToday, language),
+        }),
+      });
+      sentMap[key] = new Date().toISOString();
+      dispatchedKinds.push('summary');
+    }
+  }
+
   if (dispatchedKinds.length > 0) {
     try {
       // Keep only the latest 40 notification records to avoid unbounded storage growth
@@ -221,4 +251,65 @@ export async function evaluateAndDispatchWeatherNotifications(
   }
 
   return { dispatchedKinds };
+}
+
+/**
+ * Evaluates forecast alerts across the primary active location and up to 5 saved favourite locations.
+ */
+export async function evaluateMultiLocationAlerts(
+  params: {
+    primaryWeather: LiveWeatherData | null;
+    favoriteLocations: FavoriteLocationItem[];
+    preferences: NotificationPreferences;
+    language: AppLanguageCode;
+    t: TFunction;
+  },
+  deps: NotificationDispatcherDeps = {},
+): Promise<{ checkedLocations: number; totalDispatched: number }> {
+  const { primaryWeather, favoriteLocations, preferences, language, t } = params;
+  let checkedLocations = 0;
+  let totalDispatched = 0;
+
+  if (primaryWeather) {
+    checkedLocations += 1;
+    const res = await evaluateAndDispatchWeatherNotifications(
+      { weather: primaryWeather, preferences, language, t },
+      deps,
+    );
+    totalDispatched += res.dispatchedKinds.length;
+  }
+
+  const extraSaved = favoriteLocations
+    .filter(
+      (fav) =>
+        !primaryWeather ||
+        Math.abs(fav.latitude - primaryWeather.location.latitude) > 0.02 ||
+        Math.abs(fav.longitude - primaryWeather.location.longitude) > 0.02,
+    )
+    .slice(0, 5);
+
+  const settled = await Promise.allSettled(
+    extraSaved.map((fav) =>
+      fetchWeatherForLocation({
+        latitude: fav.latitude,
+        longitude: fav.longitude,
+        name: fav.name,
+        region: fav.region,
+        source: 'search',
+      }),
+    ),
+  );
+
+  for (const item of settled) {
+    if (item.status === 'fulfilled') {
+      checkedLocations += 1;
+      const res = await evaluateAndDispatchWeatherNotifications(
+        { weather: item.value, preferences, language, t },
+        deps,
+      );
+      totalDispatched += res.dispatchedKinds.length;
+    }
+  }
+
+  return { checkedLocations, totalDispatched };
 }

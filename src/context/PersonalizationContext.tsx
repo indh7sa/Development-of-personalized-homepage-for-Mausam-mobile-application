@@ -9,21 +9,25 @@ import {
   type ReactNode,
 } from 'react';
 
-import type { HomeCardId, HomeCardPreference, UserPersonaId } from '../types/weather';
-import { DEFAULT_HOME_CARDS, USER_PERSONAS } from '../utils/personalization';
+import type { HomeCardId, HomeCardPreference, UserInterestId, UserPersonaId } from '../types/weather';
+import { DEFAULT_HOME_CARDS, USER_INTERESTS, USER_PERSONAS } from '../utils/personalization';
 
 const STORAGE_KEY_PERSONA = 'mausam.persona.v1';
 const STORAGE_KEY_CARDS = 'mausam.home_cards.v1';
+const STORAGE_KEY_INTERESTS = 'mausam.interests.v1';
 
 interface PersonalizationContextValue {
   persona: UserPersonaId;
   setPersona: (nextPersona: UserPersonaId) => void;
+  interests: UserInterestId[];
+  toggleInterest: (interestId: UserInterestId) => void;
   cards: HomeCardPreference[];
   moveCard: (cardId: HomeCardId, direction: 'up' | 'down') => void;
   toggleCardVisibility: (cardId: HomeCardId) => void;
   resetCardLayout: () => void;
   applyRemotePreferences: (remote: {
     persona?: UserPersonaId;
+    interests?: UserInterestId[];
     cards?: HomeCardPreference[];
   }) => void;
 }
@@ -32,6 +36,20 @@ const PersonalizationContext = createContext<PersonalizationContextValue | null>
 
 function isValidPersona(value: string): value is UserPersonaId {
   return USER_PERSONAS.some((item) => item.id === value);
+}
+
+function sanitizeInterests(raw: unknown): UserInterestId[] {
+  if (!Array.isArray(raw)) return [];
+  const valid = new Set(USER_INTERESTS.map((i) => i.id));
+  const seen = new Set<UserInterestId>();
+  const out: UserInterestId[] = [];
+  for (const item of raw) {
+    if (typeof item === 'string' && valid.has(item as UserInterestId) && !seen.has(item as UserInterestId)) {
+      seen.add(item as UserInterestId);
+      out.push(item as UserInterestId);
+    }
+  }
+  return out;
 }
 
 /**
@@ -115,6 +133,7 @@ export function toggleCardInList(
 
 export function PersonalizationProvider({ children }: { children: ReactNode }) {
   const [persona, setPersonaState] = useState<UserPersonaId>('commuter');
+  const [interests, setInterestsState] = useState<UserInterestId[]>(['outdoorSports']);
   const [cards, setCards] = useState<HomeCardPreference[]>(DEFAULT_HOME_CARDS);
 
   useEffect(() => {
@@ -122,9 +141,10 @@ export function PersonalizationProvider({ children }: { children: ReactNode }) {
 
     const hydrate = async () => {
       try {
-        const [savedPersona, savedCardsRaw] = await Promise.all([
+        const [savedPersona, savedCardsRaw, savedInterestsRaw] = await Promise.all([
           AsyncStorage.getItem(STORAGE_KEY_PERSONA),
           AsyncStorage.getItem(STORAGE_KEY_CARDS),
+          AsyncStorage.getItem(STORAGE_KEY_INTERESTS),
         ]);
 
         if (!active) return;
@@ -136,6 +156,11 @@ export function PersonalizationProvider({ children }: { children: ReactNode }) {
         if (savedCardsRaw) {
           const parsed = JSON.parse(savedCardsRaw) as unknown;
           setCards(mergeSavedCards(parsed));
+        }
+
+        if (savedInterestsRaw) {
+          const parsedInterests = JSON.parse(savedInterestsRaw) as unknown;
+          setInterestsState(sanitizeInterests(parsedInterests));
         }
       } catch {
         // Ignore storage read issues and fall back to defaults cleanly
@@ -157,6 +182,15 @@ export function PersonalizationProvider({ children }: { children: ReactNode }) {
   const setPersona = useCallback((nextPersona: UserPersonaId) => {
     setPersonaState(nextPersona);
     void AsyncStorage.setItem(STORAGE_KEY_PERSONA, nextPersona).catch(() => {});
+  }, []);
+
+  const toggleInterest = useCallback((interestId: UserInterestId) => {
+    setInterestsState((prev) => {
+      const exists = prev.includes(interestId);
+      const next = exists ? prev.filter((item) => item !== interestId) : [...prev, interestId];
+      void AsyncStorage.setItem(STORAGE_KEY_INTERESTS, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
   }, []);
 
   const moveCard = useCallback(
@@ -187,10 +221,21 @@ export function PersonalizationProvider({ children }: { children: ReactNode }) {
   }, [persistCards]);
 
   const applyRemotePreferences = useCallback(
-    (remote: { persona?: UserPersonaId; cards?: HomeCardPreference[] }) => {
+    (remote: {
+      persona?: UserPersonaId;
+      interests?: UserInterestId[];
+      cards?: HomeCardPreference[];
+    }) => {
       if (remote.persona && isValidPersona(remote.persona)) {
         setPersonaState(remote.persona);
         void AsyncStorage.setItem(STORAGE_KEY_PERSONA, remote.persona).catch(() => {});
+      }
+      if (Array.isArray(remote.interests)) {
+        const nextInterests = sanitizeInterests(remote.interests);
+        setInterestsState(nextInterests);
+        void AsyncStorage.setItem(STORAGE_KEY_INTERESTS, JSON.stringify(nextInterests)).catch(
+          () => {},
+        );
       }
       if (remote.cards && remote.cards.length > 0) {
         const merged = mergeSavedCards(remote.cards);
@@ -205,6 +250,8 @@ export function PersonalizationProvider({ children }: { children: ReactNode }) {
     () => ({
       persona,
       setPersona,
+      interests,
+      toggleInterest,
       cards,
       moveCard,
       toggleCardVisibility,
@@ -214,11 +261,13 @@ export function PersonalizationProvider({ children }: { children: ReactNode }) {
     [
       applyRemotePreferences,
       cards,
+      interests,
       moveCard,
       persona,
       resetCardLayout,
       setPersona,
       toggleCardVisibility,
+      toggleInterest,
     ],
   );
 

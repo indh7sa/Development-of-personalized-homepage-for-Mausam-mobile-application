@@ -1,6 +1,6 @@
-import { DarkTheme, type Theme } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, type Theme } from '@react-navigation/native';
 
-import { COLORS } from '../constants/theme';
+import { getThemeTokens, type ThemeColorScheme } from '../constants/theme';
 
 export type RootTabParamList = {
   Home: undefined;
@@ -16,20 +16,31 @@ export type RootStackParamList = {
   Register: undefined;
   ForgotPassword: undefined;
   Assistant: undefined;
+  TravelPlanner: undefined;
+  WeatherCalendar: undefined;
+  GoldenHour: undefined;
+  WeatherJournal: undefined;
+  FamilyDashboard: undefined;
 };
+
+export function buildNavigationTheme(scheme: ThemeColorScheme): Theme {
+  const base = scheme === 'light' ? DefaultTheme : DarkTheme;
+  const { colors } = getThemeTokens(scheme);
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.accentBlue,
+      background: colors.backgroundPrimary,
+      card: colors.backgroundPrimary,
+      text: colors.textPrimary,
+      border: colors.borderSubtle,
+      notification: colors.accentPurple,
+    },
+  };
+}
 
 /**
  * React Navigation theme aligned with MAUSAM's deep-navy palette.
  */
-export const MAUSAM_NAVIGATION_THEME: Theme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    primary: COLORS.accentBlue,
-    background: COLORS.backgroundPrimary,
-    card: COLORS.backgroundPrimary,
-    text: COLORS.textPrimary,
-    border: COLORS.borderSubtle,
-    notification: COLORS.accentPurple,
-  },
-};
+export const MAUSAM_NAVIGATION_THEME: Theme = buildNavigationTheme('dark');

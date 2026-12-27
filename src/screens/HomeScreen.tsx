@@ -15,14 +15,17 @@ import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 
+import { AnimatedWeatherBackground } from '../components/AnimatedWeatherBackground';
 import { CitySearchModal } from '../components/CitySearchModal';
 import { CurrentWeatherHero } from '../components/CurrentWeatherHero';
 import { CustomizeHomepageModal } from '../components/CustomizeHomepageModal';
 import { GlassCard } from '../components/GlassCard';
 import { GreetingBanner } from '../components/GreetingBanner';
+import { HealthInsightsSection } from '../components/HealthInsightsSection';
 import { HomeHeader } from '../components/HomeHeader';
 import { HourlyForecastSection } from '../components/HourlyForecastSection';
 import { PersonaSelectorStrip } from '../components/PersonaSelectorStrip';
+import { RainPredictionTimeline } from '../components/RainPredictionTimeline';
 import { SavedLocationsSection } from '../components/SavedLocationsSection';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { SmartRecommendationsSection } from '../components/SmartRecommendationsSection';
@@ -30,10 +33,11 @@ import { WeatherAlertCard } from '../components/WeatherAlertCard';
 import { WeatherHighlightsSection } from '../components/WeatherHighlightsSection';
 import { WeatherStateView } from '../components/WeatherStateView';
 import { WeeklyForecastSection } from '../components/WeeklyForecastSection';
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { buildFavoriteLocationId, useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { usePersonalization } from '../context/PersonalizationContext';
+import { useTheme } from '../context/ThemeContext';
 import { useSavedLocationsWeather } from '../hooks/useSavedLocationsWeather';
 import { useWeatherData } from '../hooks/useWeatherData';
 import type { RootStackParamList, RootTabParamList } from '../navigation/types';
@@ -42,6 +46,7 @@ import type { HomeCardId } from '../types/weather';
 import { getTimeBasedGreeting } from '../utils/greeting';
 import { formatLocalizedTime } from '../utils/localeFormatting';
 import {
+  buildHealthInsights,
   buildLocalizedAlert,
   buildLocalizedHighlights,
   buildLocalizedHourlyForecast,
@@ -58,6 +63,7 @@ import { interpretWeatherCode } from '../utils/weatherCodes';
 export function HomeScreen() {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { colors } = useTheme();
   const {
     favoriteLocations,
     notificationPreferences,
@@ -72,6 +78,7 @@ export function HomeScreen() {
   const {
     persona,
     setPersona,
+    interests,
     cards,
     moveCard,
     toggleCardVisibility,
@@ -208,10 +215,24 @@ export function HomeScreen() {
             items={buildPersonaRecommendations(weather, persona, t, language)}
           />
         );
+      case 'healthInsights':
+        return (
+          <HealthInsightsSection
+            key="healthInsights"
+            items={buildHealthInsights(weather, interests, t, language)}
+          />
+        );
       case 'hourly':
         return (
           <HourlyForecastSection
             key="hourly"
+            items={buildLocalizedHourlyForecast(weather.hourlyForecast, t, language)}
+          />
+        );
+      case 'rainTimeline':
+        return (
+          <RainPredictionTimeline
+            key="rainTimeline"
             items={buildLocalizedHourlyForecast(weather.hourlyForecast, t, language)}
           />
         );
@@ -241,9 +262,11 @@ export function HomeScreen() {
 
   return (
     <ScreenContainer edges={['top', 'left', 'right']} style={styles.root}>
-      {/* Background atmospheric glow orbs */}
-      <View style={styles.ambientTopGlow} pointerEvents="none" />
-      <View style={styles.ambientBottomGlow} pointerEvents="none" />
+      {/* Animated atmospheric background matched to live weather */}
+      <AnimatedWeatherBackground
+        conditionType={weather?.conditionType}
+        isDay={weather?.isDay}
+      />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -252,8 +275,8 @@ export function HomeScreen() {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={() => void handleRefreshAll()}
-            tintColor={COLORS.accentBlue}
-            colors={[COLORS.accentBlue]}
+            tintColor={colors.accentBlue}
+            colors={[colors.accentBlue]}
           />
         }
       >
@@ -310,25 +333,162 @@ export function HomeScreen() {
                 updatedAtLabel={localizedUpdatedAt}
               />
 
-              <Pressable
-                onPress={() => stackNavigation.navigate('Assistant')}
-                style={({ pressed }) => [styles.assistantBannerWrap, pressed && styles.pressed]}
-                accessibilityRole="button"
-                accessibilityLabel={t('assistant.title')}
+              <View style={styles.quickHubRow}>
+                <Pressable
+                  onPress={() => stackNavigation.navigate('Assistant')}
+                  style={({ pressed }) => [styles.quickHubCard, pressed && styles.pressed]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('assistant.title')}
+                >
+                  <GlassCard
+                    accent="blue"
+                    padding={SPACING.sm + 2}
+                    style={styles.quickHubInner}
+                    contentStyle={styles.quickHubContent}
+                  >
+                    <View style={styles.assistantBannerRow}>
+                      <View
+                        style={[
+                          styles.assistantIcon,
+                          {
+                            backgroundColor: colors.glowBlue,
+                            borderColor: colors.borderAccent,
+                          },
+                        ]}
+                      >
+                        <Ionicons name="sparkles" size={16} color={colors.accentBlue} />
+                      </View>
+                      <View style={styles.assistantTextGroup}>
+                        <Text style={[styles.assistantTitle, { color: colors.textPrimary }]}>
+                          {t('assistant.title')}
+                        </Text>
+                        <Text style={[styles.assistantSubtitle, { color: colors.textSecondary }]}>
+                          {t('assistant.bannerTitle')}
+                        </Text>
+                      </View>
+                    </View>
+                  </GlassCard>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => stackNavigation.navigate('TravelPlanner')}
+                  style={({ pressed }) => [styles.quickHubCard, pressed && styles.pressed]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('travelPlanner.title')}
+                >
+                  <GlassCard
+                    accent="purple"
+                    padding={SPACING.sm + 2}
+                    style={styles.quickHubInner}
+                    contentStyle={styles.quickHubContent}
+                  >
+                    <View style={styles.assistantBannerRow}>
+                      <View
+                        style={[
+                          styles.assistantIcon,
+                          {
+                            backgroundColor: colors.glowPurple,
+                            borderColor: colors.borderPurple,
+                          },
+                        ]}
+                      >
+                        <Ionicons name="airplane-outline" size={16} color={colors.accentPurple} />
+                      </View>
+                      <View style={styles.assistantTextGroup}>
+                        <Text style={[styles.assistantTitle, { color: colors.textPrimary }]}>
+                          {t('travelPlanner.title')}
+                        </Text>
+                        <Text style={[styles.assistantSubtitle, { color: colors.textSecondary }]}>
+                          {t('travelPlanner.quickSubtitle')}
+                        </Text>
+                      </View>
+                    </View>
+                  </GlassCard>
+                </Pressable>
+              </View>
+
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.luxuryToolsScroll}
+                style={styles.luxuryToolsWrap}
               >
-                <GlassCard accent="blue" padding={SPACING.sm + 2}>
-                  <View style={styles.assistantBannerRow}>
-                    <View style={styles.assistantIcon}>
-                      <Ionicons name="sparkles" size={16} color={COLORS.accentBlue} />
-                    </View>
-                    <View style={styles.assistantTextGroup}>
-                      <Text style={styles.assistantTitle}>{t('assistant.bannerTitle')}</Text>
-                      <Text style={styles.assistantSubtitle}>{t('assistant.bannerSubtitle')}</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color={COLORS.accentBlue} />
-                  </View>
-                </GlassCard>
-              </Pressable>
+                <Pressable
+                  onPress={() => stackNavigation.navigate('WeatherCalendar')}
+                  style={({ pressed }) => [
+                    styles.luxuryToolChip,
+                    {
+                      backgroundColor: colors.backgroundSecondary,
+                      borderColor: colors.borderSubtle,
+                    },
+                    pressed && styles.pressed,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('homeTools.calendar')}
+                >
+                  <Ionicons name="calendar-outline" size={15} color={colors.accentGold} />
+                  <Text style={[styles.luxuryToolText, { color: colors.textPrimary }]}>
+                    {t('homeTools.calendar')}
+                  </Text>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => stackNavigation.navigate('GoldenHour')}
+                  style={({ pressed }) => [
+                    styles.luxuryToolChip,
+                    {
+                      backgroundColor: colors.backgroundSecondary,
+                      borderColor: colors.borderSubtle,
+                    },
+                    pressed && styles.pressed,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('homeTools.goldenHour')}
+                >
+                  <Ionicons name="sunny-outline" size={15} color={colors.accentGold} />
+                  <Text style={[styles.luxuryToolText, { color: colors.textPrimary }]}>
+                    {t('homeTools.goldenHour')}
+                  </Text>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => stackNavigation.navigate('WeatherJournal')}
+                  style={({ pressed }) => [
+                    styles.luxuryToolChip,
+                    {
+                      backgroundColor: colors.backgroundSecondary,
+                      borderColor: colors.borderSubtle,
+                    },
+                    pressed && styles.pressed,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('homeTools.journal')}
+                >
+                  <Ionicons name="book-outline" size={15} color={colors.accentGold} />
+                  <Text style={[styles.luxuryToolText, { color: colors.textPrimary }]}>
+                    {t('homeTools.journal')}
+                  </Text>
+                </Pressable>
+
+                <Pressable
+                  onPress={() => stackNavigation.navigate('FamilyDashboard')}
+                  style={({ pressed }) => [
+                    styles.luxuryToolChip,
+                    {
+                      backgroundColor: colors.backgroundSecondary,
+                      borderColor: colors.borderSubtle,
+                    },
+                    pressed && styles.pressed,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('homeTools.family')}
+                >
+                  <Ionicons name="people-outline" size={15} color={colors.accentGold} />
+                  <Text style={[styles.luxuryToolText, { color: colors.textPrimary }]}>
+                    {t('homeTools.family')}
+                  </Text>
+                </Pressable>
+              </ScrollView>
 
               <PersonaSelectorStrip
                 selectedPersona={persona}
@@ -340,7 +500,9 @@ export function HomeScreen() {
                 .filter((card) => card.visible)
                 .map((card) => renderSectionById(card.id))}
 
-              <Text style={styles.attributionText}>{t('common.attribution')}</Text>
+              <Text style={[styles.attributionText, { color: colors.textMuted }]}>
+                {t('common.attribution')}
+              </Text>
             </>
           )}
         </Animated.View>
@@ -370,24 +532,6 @@ const styles = StyleSheet.create({
     flex: 1,
     overflow: 'hidden',
   },
-  ambientTopGlow: {
-    position: 'absolute',
-    top: -110,
-    right: -90,
-    width: 280,
-    height: 280,
-    borderRadius: RADII.full,
-    backgroundColor: COLORS.glowBlue,
-  },
-  ambientBottomGlow: {
-    position: 'absolute',
-    bottom: 60,
-    left: -120,
-    width: 280,
-    height: 280,
-    borderRadius: RADII.full,
-    backgroundColor: COLORS.glowPurple,
-  },
   scrollContent: {
     paddingTop: SPACING.sm,
     paddingHorizontal: SPACING.md,
@@ -398,8 +542,21 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 520,
   },
-  assistantBannerWrap: {
+  quickHubRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: SPACING.sm,
     marginBottom: SPACING.md,
+  },
+  quickHubCard: {
+    flex: 1,
+  },
+  quickHubInner: {
+    flexGrow: 1,
+    minHeight: 74,
+  },
+  quickHubContent: {
+    justifyContent: 'center',
   },
   assistantBannerRow: {
     flexDirection: 'row',
@@ -410,9 +567,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.glowBlue,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -421,17 +576,35 @@ const styles = StyleSheet.create({
   },
   assistantTitle: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     lineHeight: 19,
   },
   assistantSubtitle: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
-    lineHeight: 17,
+    fontSize: 11,
+    lineHeight: 16,
+  },
+  luxuryToolsWrap: {
+    marginBottom: SPACING.md,
+  },
+  luxuryToolsScroll: {
+    gap: SPACING.xs,
+    paddingRight: SPACING.xs,
+  },
+  luxuryToolChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: RADII.full,
+    paddingHorizontal: SPACING.sm + 4,
+    paddingVertical: SPACING.xs + 2,
+    gap: 6,
+  },
+  luxuryToolText: {
+    ...TYPOGRAPHY.caption,
+    fontWeight: '600',
   },
   attributionText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     textAlign: 'center',
     marginTop: SPACING.xs,
     marginBottom: SPACING.sm,

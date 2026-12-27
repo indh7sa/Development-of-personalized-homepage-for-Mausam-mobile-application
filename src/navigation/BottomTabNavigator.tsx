@@ -1,6 +1,6 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import { AlertsScreen } from '../screens/AlertsScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
@@ -14,6 +14,8 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
  * Root bottom tab navigator connecting Home, Weather Map, Alerts, and Profile screens.
  */
 export function BottomTabNavigator() {
+  const { colors } = useTheme();
+
   return (
     <Tab.Navigator
       initialRouteName="Home"
@@ -22,7 +24,7 @@ export function BottomTabNavigator() {
         headerShown: false,
         animation: 'fade',
         sceneStyle: {
-          backgroundColor: COLORS.backgroundPrimary,
+          backgroundColor: colors.backgroundPrimary,
         },
       }}
     >

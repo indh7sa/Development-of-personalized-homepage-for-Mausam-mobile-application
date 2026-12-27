@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { COLORS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { IoniconName } from '../types/weather';
 
 interface SectionHeaderProps {
@@ -15,6 +16,8 @@ interface SectionHeaderProps {
  * Consistent section title header with optional leading icon and trailing label.
  */
 export function SectionHeader({ title, subtitle, icon, style }: SectionHeaderProps) {
+  const { colors } = useTheme();
+
   return (
     <View style={[styles.row, style]}>
       <View style={styles.titleGroup}>
@@ -22,13 +25,15 @@ export function SectionHeader({ title, subtitle, icon, style }: SectionHeaderPro
           <Ionicons
             name={icon}
             size={18}
-            color={COLORS.accentBlue}
+            color={colors.accentBlue}
             style={styles.icon}
           />
         ) : null}
-        <Text style={styles.title}>{title}</Text>
+        <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
       </View>
-      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+      {subtitle ? (
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>{subtitle}</Text>
+      ) : null}
     </View>
   );
 }
@@ -52,13 +57,11 @@ const styles = StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.sectionTitle,
-    color: COLORS.textPrimary,
     flexShrink: 1,
     lineHeight: 24,
   },
   subtitle: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     flexShrink: 1,
     textAlign: 'right',
     lineHeight: 18,

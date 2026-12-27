@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 
 interface ScreenContainerProps {
   children: ReactNode;
@@ -14,18 +14,26 @@ interface ScreenContainerProps {
 const DEFAULT_EDGES: Edge[] = ['top', 'right', 'bottom', 'left'];
 
 /**
- * Root screen wrapper that applies MAUSAM's deep-navy background,
- * light status bar styling, and cross-platform safe area insets.
+ * Root screen wrapper applying MAUSAM's active dark/light background, status bar style, and safe areas.
  */
 export function ScreenContainer({
   children,
   style,
   edges = DEFAULT_EDGES,
 }: ScreenContainerProps) {
+  const { isDark, colors } = useTheme();
+
   return (
-    <SafeAreaView style={styles.safeArea} edges={edges}>
-      <StatusBar style="light" />
-      <View style={[styles.content, style]}>{children}</View>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: colors.backgroundPrimary }]}
+      edges={edges}
+    >
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <View
+        style={[styles.content, { backgroundColor: colors.backgroundPrimary }, style]}
+      >
+        {children}
+      </View>
     </SafeAreaView>
   );
 }
@@ -33,10 +41,8 @@ export function ScreenContainer({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: COLORS.backgroundPrimary,
   },
   content: {
     flex: 1,
-    backgroundColor: COLORS.backgroundPrimary,
   },
 });

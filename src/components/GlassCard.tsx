@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { COLORS, GRADIENTS, RADII, SPACING } from '../constants/theme';
+import { RADII, SPACING } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 
 type GlassAccent = 'none' | 'blue' | 'purple';
 
@@ -14,14 +15,8 @@ interface GlassCardProps {
   padding?: number;
 }
 
-const BORDER_BY_ACCENT: Record<GlassAccent, string> = {
-  none: COLORS.borderGlass,
-  blue: COLORS.borderAccent,
-  purple: COLORS.borderPurple,
-};
-
 /**
- * Reusable glassmorphic card surface with subtle linear sheen and hairline border.
+ * Reusable glassmorphic card surface with adaptive dark/light sheen, soft shadow, and border.
  */
 export function GlassCard({
   children,
@@ -30,10 +25,29 @@ export function GlassCard({
   contentStyle,
   padding = SPACING.md,
 }: GlassCardProps) {
+  const { colors, gradients, cardShadow } = useTheme();
+
+  const borderColor =
+    accent === 'blue'
+      ? colors.borderAccent
+      : accent === 'purple'
+        ? colors.borderPurple
+        : colors.borderGlass;
+
   return (
-    <View style={[styles.wrapper, { borderColor: BORDER_BY_ACCENT[accent] }, style]}>
+    <View
+      style={[
+        styles.wrapper,
+        cardShadow,
+        {
+          borderColor,
+          backgroundColor: colors.backgroundSecondary,
+        },
+        style,
+      ]}
+    >
       <LinearGradient
-        colors={GRADIENTS.glassCard}
+        colors={gradients.glassCard}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.gradient, { padding }, contentStyle]}
@@ -49,7 +63,6 @@ const styles = StyleSheet.create({
     borderRadius: RADII.lg,
     borderWidth: 1,
     overflow: 'hidden',
-    backgroundColor: COLORS.backgroundSecondary,
   },
   gradient: {
     width: '100%',

@@ -88,6 +88,14 @@
       "alerts": {
         "label": "ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
         "description": "ಮುನ್ಸೂಚನೆ ಆಧಾರಿತ ಸುರಕ್ಷತಾ ಮಾಹಿತಿ"
+      },
+      "healthInsights": {
+        "label": "ಆರೋಗ್ಯ ಮತ್ತು ಆರಾಮ ಮಾಹಿತಿ",
+        "description": "UV ರಕ್ಷಣೆ, AQI ಉಸಿರಾಟ ಮತ್ತು ಜೀವನಶೈಲಿ ಮಾರ್ಗದರ್ಶನ"
+      },
+      "rainTimeline": {
+        "label": "ಮಳೆ ಮುನ್ಸೂಚನೆ ಟೈಮ್‌ಲೈನ್",
+        "description": "ಗಂಟೆಯ ಮಳೆ ಸಾಧ್ಯತೆ ಮತ್ತು ನಿರೀಕ್ಷಿತ ಮಳೆ ಪ್ರಮಾಣ (mm)"
       }
     }
   },
@@ -152,7 +160,9 @@
       "outdoor": "ಹೊರಾಂಗಣ ಸೂಕ್ತತೆ",
       "bestTime": "ಹೊರಗೆ ಹೋಗಲು ಉತ್ತಮ ಸಮಯ",
       "travel": "ಪ್ರಯಾಣ ಸಲಹೆ",
-      "routine": "{{persona}} ದಿನಚರಿ"
+      "routine": "{{persona}} ದಿನಚರಿ",
+      "hydration": "ನೀರಿನ ಆರೋಗ್ಯ",
+      "sunglasses": "ಕನ್ನಡಕ"
     },
     "wear": {
       "hotFitnessTitle": "ಬೆವರು ಹೀರುವ ಉಡುಪು",
@@ -212,6 +222,18 @@
       "fitnessDetail": "5 ನಿಮಿಷಗಳ ವಾರ್ಮ್-ಅಪ್‌ನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ ನಿಮ್ಮ ಶಕ್ತಿಗೆ ತಕ್ಕಂತೆ ವೇಗ ಹೊಂದಿಸಿ.",
       "commuterTitle": "ದಟ್ಟಣೆ ಸಮಯಕ್ಕೂ ಮುನ್ನ ಹೊರಡಿ",
       "commuterDetail": "ಪ್ರಯಾಣದ ವಿಳಂಬ ತಪ್ಪಿಸಲು 10 ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಹೊರಡಿ."
+    },
+    "hydration": {
+      "highDetail": "ಅನುಭವ ತಾಪಮಾನ {{feelsLike}}°C ಮತ್ತು ತೇವಾಂಶ {{humidity}}% — ನಿಯಮಿತವಾಗಿ ನೀರು ಕುಡಿಯಿರಿ.",
+      "highTitle": "ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ",
+      "steadyDetail": "ಮಧ್ಯಮ ಹವಾಮಾನ; ದಿನವಿಡೀ ತಕ್ಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ.",
+      "steadyTitle": "ನಿಯಮಿತ ಜಲಸೇವನೆ"
+    },
+    "sunglasses": {
+      "optionalDetail": "ಗರಿಷ್ಠ UV {{uvMax}} — ಕಡಿಮೆ ಬಿಸಿಲಿನಲ್ಲಿ ಸನ್‌ಗ್ಲಾಸ್ ಐಚ್ಛಿಕ.",
+      "optionalTitle": "ಲಘು ಹಗಲು ಬೆಳಕು",
+      "wearDetail": "UV ಸೂಚ್ಯಂಕ {{uvMax}} — ಬಿಸಿಲಿನಲ್ಲಿ UV-400 ಸನ್‌ಗ್ಲಾಸ್ ಧರಿಸಿ.",
+      "wearTitle": "ಸನ್‌ಗ್ಲಾಸ್ ಧರಿಸಿ"
     }
   },
   "hourly": {
@@ -339,7 +361,26 @@
       "temp": "ತಾಪಮಾನ ಹೀಟ್‌ಮ್ಯಾಪ್",
       "wind": "ಗಾಳಿ ಪ್ರವಾಹಗಳು",
       "clouds": "ಮೋಡ ಆವರಣ"
-    }
+    },
+    "coordinatesLabel": "{{lat}}, {{lon}}",
+    "currentLocationBtn": "ನನ್ನ ಸ್ಥಳ",
+    "frameTime": "ಸಮಯ {{time}}",
+    "legendHeavy": "ಭಾರೀ ಮಳೆ / ಬಿರುಗಾಳಿ",
+    "legendLight": "ಲಘು ಮಳೆ",
+    "legendModerate": "ಮಧ್ಯಮ ಮಳೆ",
+    "legendTitle": "ರಾಡಾರ್ ಸೂಚಿ",
+    "mapOfflineBody": "ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ ಮತ್ತು ರಾಡಾರ್ ಲೋಡ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್‌ಗೆ ಸಂಪರ್ಕಿಸಿ.",
+    "mapOfflineTitle": "ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+    "radarActiveLabel": "ಲೈವ್ RainViewer ರಾಡಾರ್",
+    "radarLoading": "ಲೈವ್ ಮಳೆ ರಾಡಾರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+    "radarUnavailableBody": "ಲೈವ್ ರಾಡಾರ್ ಡೇಟಾ ಸದ್ಯ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "radarUnavailableTitle": "ಮಳೆ ರಾಡಾರ್ ಲಭ್ಯವಿಲ್ಲ",
+    "recenterA11y": "ಆಯ್ದ ನಗರದ ಮೇಲೆ ಕೇಂದ್ರಿಕರಿಸಿ",
+    "retryRadar": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "searchCity": "ನಗರ ಹುಡುಕಿ",
+    "toggleRadar": "ಮಳೆ ರಾಡಾರ್",
+    "zoomInA11y": "ಜೂಮ್ ಇನ್",
+    "zoomOutA11y": "ಜೂಮ್ ಔಟ್"
   },
   "alertsScreen": {
     "title": "ಎಚ್ಚರಿಕೆಗಳು",
@@ -354,7 +395,13 @@
       "rainDesc": "ನಿಮ್ಮ ಸ್ಥಳಕ್ಕೆ ಮಳೆ ಬರುವ ಮುನ್ನ ಸಮಯೋಚಿತ ಕೊಡೆ ನೆನಪುಗಳು.",
       "airTitle": "ಗಾಳಿ ಗುಣಮಟ್ಟ ಮತ್ತು UV ಸೂಚನೆಗಳು",
       "airDesc": "AQI ಅಥವಾ UV ಮಟ್ಟ ಮೀರಿದಾಗ ಉಪಯುಕ್ತ ಎಚ್ಚರಿಕೆಗಳು."
-    }
+    },
+    "checkNowButton": "ನೇರ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "checkedTriggered": "ನೇರ ಡೇಟಾ ಆಧಾರದ ಮೇಲೆ {{count}} ಅಧಿಸೂಚನೆ(ಗಳನ್ನು) ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "checkedClear": "ಯಾವುದೇ ಎಚ್ಚರಿಕೆ ಮಿತಿ ಮೀರಿಲ್ಲ ಅಥವಾ ಇಂದು ಈಗಾಗಲೇ ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "needPermissionHint": "ಮೊದಲು ಮೇಲಿನ ಅಧಿಸೂಚನೆ ಅನುಮತಿಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.",
+    "checkedMultiTriggered": "{{locations}} ಸ್ಥಳಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ: {{count}} ಎಚ್ಚರಿಕೆ(ಗಳು) ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "checkedMultiClear": "{{locations}} ಸ್ಥಳಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ: ಸಕ್ರಿಯ ಮಿತಿ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ."
   },
   "profile": {
     "title": "ಪ್ರೊಫೈಲ್",
@@ -366,7 +413,10 @@
     "tempScale": "ತಾಪಮಾನ ಮಾಪಕ",
     "tempScaleValue": "ಸೆಲ್ಸಿಯಸ್ (°C)",
     "appearance": "ವಿನ್ಯಾಸ",
-    "appearanceValue": "MAUSAM ಡೀಪ್ ನೇವಿ"
+    "appearanceValue": "MAUSAM ಡೀಪ್ ನೇವಿ",
+    "themeDark": "ಡಾರ್ಕ್",
+    "themeLight": "ಲೈಟ್",
+    "themeSystem": "ಸಿಸ್ಟಮ್"
   },
   "languageScreen": {
     "title": "ಭಾಷೆ",
@@ -420,7 +470,11 @@
       "wear": "ಇಂದು ಏನು ಧರಿಸಬೇಕು?",
       "outdoor": "ಹೊರಗೆ ಹೋಗಲು ಉತ್ತಮ ಸಮಯ?",
       "aqiUv": "UV, AQI ಮತ್ತು ಸೂರ್ಯ ಸಮಯ",
-      "weekly": "ನಾಳೆಯ ಮುನ್ಸೂಚನೆ ಏನು?"
+      "weekly": "ನಾಳೆಯ ಮುನ್ಸೂಚನೆ ಏನು?",
+      "chennai": "ಚೆನ್ನೈ ಹವಾಮಾನ ತೋರಿಸಿ.",
+      "inniku": "ಇಂದು ಹವಾಮಾನ ಹೇಗಿದೆ?",
+      "mazhai": "ನಾಳೆ ಮಳೆ ಬರುತ್ತದೆಯೇ?",
+      "travelTomorrow": "ನಾಳೆ ಪ್ರಯಾಣಿಸಲು ಉತ್ತಮ ಸಮಯ ಯಾವುದು?"
     },
     "replies": {
       "summary": "{{city}}: {{condition}}, {{temp}}°C (ಅನುಭವ {{feels}}°C), ಗರಿಷ್ಠ {{high}}°C / ಕನಿಷ್ಠ {{low}}°C. {{brief}}",
@@ -432,7 +486,16 @@
       "aqiUv": "{{city}} ವಿವರಗಳು: UV ಸೂಚ್ಯಂಕ {{uv}} (ಗರಿಷ್ಠ {{uvMax}}). {{aqiPart}}. ಸೂರ್ಯೋದಯ {{sunrise}}, ಸೂರ್ಯಾಸ್ತ {{sunset}}.",
       "weekly": "{{city}} ಇಂದು: {{high}}°C / {{low}}°C. ನಾಳೆಯ ಮುನ್ಸೂಚನೆ: {{tomorrowCondition}}, {{tomorrowLow}}°C ನಿಂದ {{tomorrowHigh}}°C, {{tomorrowRain}}% ಮಳೆ ಸಾಧ್ಯತೆ.",
       "windTravel": "{{city}} ಗಾಳಿ ಮತ್ತು ಪ್ರಯಾಣ: {{wind}} km/h {{compass}} ಗಾಳಿ. {{title}} — {{detail}}"
-    }
+    },
+    "autoSpeakOff": "ಧ್ವನಿ ಆಫ್",
+    "autoSpeakOn": "ಧ್ವನಿ ಆನ್",
+    "cityLiveTag": "ಲೈವ್ ಡೇಟಾ: {{city}} · {{temp}}°C",
+    "switchToEnglish": "EN",
+    "switchToTamil": "தமிழ்",
+    "voiceMicA11y": "ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಸಹಾಯ",
+    "voiceReadAloud": "ಕೇಳಿ",
+    "voiceStop": "ನಿಲ್ಲಿಸಿ",
+    "voiceUnavailableBanner": "ಲೈವ್ ಮೈಕ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆಗೆ ಡೆವಲಪ್‌ಮೆಂಟ್ ಬಿಲ್ಡ್ ಅಗತ್ಯವಿದೆ. ಕೀಬೋರ್ಡ್ ಮೈಕ್ ಬಳಸಿ ಅಥವಾ ಕೆಳಗಿನ ಆಯ್ಕೆಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ. ಧ್ವನಿ ಉತ್ತರ ಸಕ್ರಿಯವಾಗಿದೆ."
   },
   "notifications": {
     "permissionGrantedTitle": "ಸ್ಮಾರ್ಟ್ ಹವಾಮಾನ ಅಧಿಸೂಚನೆಗಳು ಸಕ್ರಿಯವಾಗಿವೆ",
@@ -445,7 +508,9 @@
     "extremeForecastTitle": "{{city}} ಮುನ್ಸೂಚನೆ ಸಲಹೆ",
     "extremeForecastBody": "ಮುನ್ಸೂಚನೆಯು {{wind}} km/h ಗಾಳಿ / {{high}}°C ಗರಿಷ್ಠ ತೋರಿಸುತ್ತದೆ. {{disclaimer}}",
     "rainForecastTitle": "ಮಳೆ ಮುನ್ಸೂಚನೆ ಜ್ಞಾಪನೆ · {{city}}",
-    "rainForecastBody": "Open-Meteo {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ ({{precipMm}} mm ಈಗ) ತೋರಿಸುತ್ತದೆ. ಕೊಡೆ ಇಟ್ಟುಕೊಳ್ಳಿ."
+    "rainForecastBody": "Open-Meteo {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ ({{precipMm}} mm ಈಗ) ತೋರಿಸುತ್ತದೆ. ಕೊಡೆ ಇಟ್ಟುಕೊಳ್ಳಿ.",
+    "dailySummaryTitle": "ದೈನಂದಿನ ಹವಾಮಾನ ಸಾರಾಂಶ · {{city}}",
+    "dailySummaryBody": "ಈಗ {{temp}}°C (ಗರಿಷ್ಠ {{high}}° / ಕನಿಷ್ಠ {{low}}°). ಮಳೆ {{rain}}%."
   },
   "notificationsPrefs": {
     "title": "ಅಧಿಸೂಚನೆ ಆದ್ಯತೆಗಳು",
@@ -500,5 +565,168 @@
     "unauthorizedProfileAccess": "ಇನ್ನೊಬ್ಬ ಬಳಕೆದಾರರ ಪ್ರೊಫೈಲ್ ಪ್ರವೇಶಿಸಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ.",
     "syncFailed": "ಆಫ್‌ಲೈನ್ ಆಗಿದೆ ಅಥವಾ ಸದ್ಯ ಆದ್ಯತೆಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
     "genericAuthFailed": "ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "interests": {
+    "title": "ಆಸಕ್ತಿಗಳು ಮತ್ತು ಜೀವನಶೈಲಿ",
+    "subtitle": "ದೈನಂದಿನ ಹವಾಮಾನ ಮತ್ತು ಆರೋಗ್ಯ ಸಲಹೆಗಳನ್ನು ಹೊಂದಿಸಲು ನಿಮ್ಮ ಆಸಕ್ತಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "items": {
+      "outdoorSports": "ಹೊರಾಂಗಣ ಕ್ರೀಡೆಗಳು",
+      "photography": "ಛಾಯಾಗ್ರಹಣ",
+      "gardening": "ತೋಟಗಾರಿಕೆ",
+      "airHealth": "ಗಾಳಿ ಮತ್ತು ಆರೋಗ್ಯ",
+      "roadTrips": "ರಸ್ತೆ ಪ್ರವಾಸಗಳು",
+      "uvCare": "UV ಮತ್ತು ಚರ್ಮ ರಕ್ಷಣೆ"
+    }
+  },
+  "healthInsights": {
+    "sectionTitle": "ಆರೋಗ್ಯ ಮತ್ತು ಆರಾಮ ಮಾಹಿತಿ",
+    "sectionSubtitle": "ನೇರ ಹವಾಮಾನ ಮಾರ್ಗದರ್ಶನ",
+    "aqiTitle": "ಗಾಳಿಯ ಗುಣಮಟ್ಟ ಮತ್ತು ಉಸಿರಾಟ",
+    "aqiGood": "PM2.5 {{pm25}} µg/m³ — ಹೊರಾಂಗಣ ವ್ಯಾಯಾಮಕ್ಕೆ ಶುದ್ಧ ಗಾಳಿ.",
+    "aqiModerate": "ಮಧ್ಯಮ ಗಾಳಿಯ ಗುಣಮಟ್ಟ; ಸಂವೇದನಾಶೀಲರು ಶ್ರಮವನ್ನು ನಿಯಂತ್ರಿಸಿ.",
+    "aqiSensitive": "ಗಾಳಿಯಲ್ಲಿ ಧೂಳು ಹೆಚ್ಚು; ಒಳಾಂಗಣ ವ್ಯಾಯಾಮ ಉತ್ತಮ.",
+    "uvTitle": "UV ಮತ್ತು ಬಿಸಿಲಿನ ರಕ್ಷಣೆ",
+    "uvPeak": "ಗರಿಷ್ಠ UV {{uv}}",
+    "uvHighDetail": "ಹೆಚ್ಚಿನ ಬಿಸಿಲು — SPF 30+, ಸನ್‌ಗ್ಲಾಸ್ ಬಳಸಿ ಮತ್ತು ನೆರಳಿನಲ್ಲಿ ಇರಿ.",
+    "uvLowDetail": "ಸಾಧಾರಣ UV ಮಟ್ಟ; ಬೆಳಗಿನ ಬಿಸಿಲು ಹಿತಕರವಾಗಿದೆ.",
+    "comfortTitle": "ಆರ್ದ್ರತೆ ಮತ್ತು ಉಷ್ಣ ಆರಾಮ",
+    "comfortHumidDetail": "{{feels}}°C ಅನುಭವ; ಹೊರಗೆ ನಿಯಮಿತವಾಗಿ ನೀರು ಕುಡಿಯಿರಿ.",
+    "comfortDryDetail": "ಒಣ ಗಾಳಿ; ನೀರನ್ನು ಜೊತೆಗಿಟ್ಟುಕೊಳ್ಳಿ.",
+    "comfortBalancedDetail": "ಸಮತೋಲಿತ ಆರ್ದ್ರತೆ ಹೊರಾಂಗಣ ಯೋಜನೆಗಳಿಗೆ ಪೂರಕವಾಗಿದೆ.",
+    "interestPhotography": "ಮೋಡ ಆವರಣ {{cloud}}% — ಉತ್ತಮ ಬೆಳಕಿಗಾಗಿ ಮುಂಜಾನೆ ಅಥವಾ ಸಂಜೆ ಸಮಯ ಆಯ್ಕೆಮಾಡಿ.",
+    "interestGardening": "ಇಂದು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ — ಗಿಡಗಳಿಗೆ ನೀರುಣಿಸುವುದನ್ನು ಹೊಂದಿಸಿ.",
+    "interestRoadTrips": "ಗಾಳಿಯ ವೇಗ {{wind}} km/h; ಹೆದ್ದಾರಿ ಪ್ರಯಾಣದ ಮೊದಲು ಮುನ್ಸೂಚನೆ ನೋಡಿ.",
+    "interestGeneralOutdoor": "{{temp}}°C ಮತ್ತು {{rain}}% ಮಳೆ ಸಾಧ್ಯತೆ — ಮೇಲಿನ ಉತ್ತಮ ಸಮಯವನ್ನು ನೋಡಿ."
+  },
+  "travelPlanner": {
+    "title": "ಸ್ಮಾರ್ಟ್ ಟ್ರಾವೆಲ್ ಪ್ಲಾನರ್",
+    "subtitle": "ಗಮ್ಯಸ್ಥಾನ ಮುನ್ಸೂಚನೆ ಮತ್ತು ಪ್ಯಾಕಿಂಗ್ ಸಲಹೆ",
+    "quickSubtitle": "ಪ್ರವಾಸ ಮತ್ತು ಪ್ಯಾಕಿಂಗ್",
+    "searchPlaceholder": "ಗಮ್ಯಸ್ಥಾನ ನಗರವನ್ನು ಹುಡುಕಿ...",
+    "windows": {
+      "today": "ಇಂದು",
+      "threeDays": "ಮುಂದಿನ 3 ದಿನಗಳು",
+      "fullWeek": "7-ದಿನದ ಪ್ರವಾಸ"
+    },
+    "emptyTitle": "ಗಮ್ಯಸ್ಥಾನವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "emptyBody": "ನೇರ ಹವಾಮಾನ ಮತ್ತು ಪ್ಯಾಕಿಂಗ್ ಸಲಹೆಗಳನ್ನು ನೋಡಲು ಮೇಲೆ ನಗರವನ್ನು ಹುಡುಕಿ.",
+    "readiness": {
+      "favorable": "ಪ್ರವಾಸಕ್ಕೆ ಅನುಕೂಲಕರ",
+      "favorableDetail": "ಆಯ್ದ ದಿನಗಳಲ್ಲಿ {{city}} ಪ್ರವಾಸಕ್ಕೆ ಹಿತಕರ ಹವಾಮಾನವಿದೆ.",
+      "packRainGear": "ಮಳೆ ರಕ್ಷಣೆ ಕೊಂಡೊಯ್ಯಿರಿ",
+      "rainDetail": "{{city}} ನಲ್ಲಿ {{rain}}% ವರೆಗೆ ಮಳೆ ಸಾಧ್ಯತೆ ಇದೆ; ಕೊಡೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+      "caution": "ಎಚ್ಚರಿಕೆ ವಹಿಸಿ",
+      "cautionDetail": "{{city}} ಬಳಿ ಬಿರುಗಾಳಿ ಅಥವಾ ಗಾಳಿಯ ಸಾಧ್ಯತೆ ({{rain}}% ಮಳೆ)."
+    },
+    "tempRangeLabel": "ತಾಪಮಾನ ಶ್ರೇಣಿ",
+    "peakRainLabel": "ಗರಿಷ್ಠ ಮಳೆ ಅಪಾಯ",
+    "bestSightseeingTitle": "ಪ್ರವಾಸಕ್ಕೆ ಉತ್ತಮ ಸಮಯ",
+    "packingTitle": "ಸ್ಮಾರ್ಟ್ ಉಡುಪು ಮತ್ತು ಪ್ಯಾಕಿಂಗ್ ಪಟ್ಟಿ",
+    "forecastTitle": "ಗಮ್ಯಸ್ಥಾನ ದೈನಂದಿನ ಮುನ್ಸೂಚನೆ",
+    "packing": {
+      "umbrellaTitle": "ಸಣ್ಣ ಕೊಡೆ ಮತ್ತು ರೇನ್ ಜಾಕೆಟ್",
+      "umbrellaReason": "ಪ್ರವಾಸದ ಸಮಯದಲ್ಲಿ {{rain}}% ವರೆಗೆ ಮಳೆ ಸಾಧ್ಯತೆ.",
+      "breathableTitle": "ಹಗುರವಾದ ಹತ್ತಿ ಉಡುಪುಗಳು",
+      "breathableReason": "ಹಗಲಿನ ತಾಪಮಾನ {{temp}}°C ತಲುಪುತ್ತದೆ.",
+      "layersTitle": "ಬೆಚ್ಚಗಿನ ಜಾಕೆಟ್ ಮತ್ತು ಪದರಗಳು",
+      "layersReason": "ಕನಿಷ್ಠ ತಾಪಮಾನ {{temp}}°C ಗೆ ಇಳಿಯಬಹುದು.",
+      "cottonTitle": "ಆರಾಮದಾಯಕ ಹತ್ತಿ ಉಡುಪುಗಳು",
+      "cottonReason": "{{min}}°C–{{max}}°C ಹಿತಕರ ತಾಪಮಾನ.",
+      "sunCareTitle": "ಸನ್‌ಸ್ಕ್ರೀನ್ ಮತ್ತು ಸನ್‌ಗ್ಲಾಸ್",
+      "sunCareReason": "ಗರಿಷ್ಠ UV {{uv}}; ಹಗಲಿನಲ್ಲಿ ಚರ್ಮವನ್ನು ರಕ್ಷಿಸಿ.",
+      "hydrationTitle": "ನೀರಿನ ಬಾಟಲ್",
+      "hydrationReason": "ಆರ್ದ್ರತೆ {{humidity}}%; ಪ್ರಯಾಣದಲ್ಲಿ ನೀರು ಕುಡಿಯುತ್ತಿರಿ."
+    },
+    "compareTitle": "ಪ್ರಸ್ತುತ vs ಗಮ್ಯಸ್ಥಾನ",
+    "coolerDelta": "{{diff}}°C ತಂಪು",
+    "currentCityLabel": "ಪ್ರಸ್ತುತ · {{city}}",
+    "destCityLabel": "ಗಮ್ಯಸ್ಥಾನ · {{city}}",
+    "sameTempDelta": "ಸಮಾನ ತಾಪಮಾನ",
+    "saveFavorite": "ಉಳಿಸಿ",
+    "savedFavorite": "ಉಳಿಸಲಾಗಿದೆ",
+    "warmerDelta": "+{{diff}}°C ಹೆಚ್ಚು ಬೆಚ್ಚಗೆ"
+  },
+  "rainTimeline": {
+    "title": "ಮಳೆ ಮುನ್ಸೂಚನೆ ಟೈಮ್‌ಲೈನ್",
+    "subtitle": "ಗಂಟೆಯ ಮಳೆ ಪ್ರಮಾಣ",
+    "peakLabel": "ಗರಿಷ್ಠ {{percent}}%",
+    "wetWindowNote": "ಮುಂದಿನ 12 ಗಂಟೆಗಳಲ್ಲಿ ಮಳೆ ಸಾಧ್ಯತೆ {{percent}}% ತಲುಪುತ್ತದೆ.",
+    "dryWindowNote": "ಮುಂದಿನ 12 ಗಂಟೆಗಳಲ್ಲಿ ಮಳೆ ಅಪಾಯ ಕಡಿಮೆ ಇದೆ.",
+    "expectedTotal": "ಒಟ್ಟು {{mm}} mm",
+    "mmUnit": "mm",
+    "unavailable": "ಗಂಟೆಯ ಮಳೆ ಟೈಮ್‌ಲೈನ್ ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ."
+  },
+  "calendarScreen": {
+    "legendNote": "ಬಣ್ಣದ ಚುಕ್ಕೆ ಮಳೆ ಸಂಭವನೀಯತೆಯನ್ನು (≥45%) ಸೂಚಿಸುತ್ತದೆ. 14 ದಿನಗಳ ಲೈವ್ ಮುನ್ಸೂಚನೆ.",
+    "noForecastBody": "ಮುಂದಿನ 14 ದಿನಗಳ ಲೈವ್ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.",
+    "noForecastTitle": "ಈ ದಿನಾಂಕಕ್ಕೆ ಮುನ್ಸೂಚನೆ ಲಭ್ಯವಿಲ್ಲ",
+    "rainChance": "ಮಳೆ ಸಂಭವನೀಯತೆ",
+    "subtitle": "14-ದಿನದ ಹವಾಮಾನ ಕ್ಯಾಲೆಂಡರ್",
+    "tempRange": "ತಾಪಮಾನ ವ್ಯಾಪ್ತಿ",
+    "title": "ಹವಾಮಾನ ಕ್ಯಾಲೆಂಡರ್"
+  },
+  "familyScreen": {
+    "addMemberTitle": "ಕುಟುಂಬ ಸ್ಥಳ ಸೇರಿಸಿ",
+    "comparisonTitle": "ಕುಟುಂಬ ಹವಾಮಾನ ಹೋಲಿಕೆ",
+    "consentToggle": "ಹಂಚಿದ ಟ್ರ್ಯಾಕಿಂಗ್‌ಗಾಗಿ ಈ ನಗರವನ್ನು ಉಳಿಸಲು ಒಪ್ಪಿಗೆ ಇದೆ",
+    "coolestLabel": "ಅತ್ಯಂತ ತಂಪಾದ ಸ್ಥಳ",
+    "editMemberTitle": "ಸ್ಥಳ ಸಂಪಾದಿಸಿ",
+    "emptyBody": "ತಾಪಮಾನ ಹೋಲಿಕೆ ಮತ್ತು ಮಳೆ ಎಚ್ಚರಿಕೆಗಳಿಗಾಗಿ ಒಪ್ಪಿಗೆಯೊಂದಿಗೆ ಕುಟುಂಬ ಸ್ಥಳಗಳನ್ನು ಸೇರಿಸಿ.",
+    "emptyTitle": "ಕುಟುಂಬ ಸ್ಥಳಗಳು ಇನ್ನೂ ಇಲ್ಲ",
+    "memberNamePlaceholder": "ಹೆಸರು ಅಥವಾ ಸಂಬಂಧ (ಉದಾ., ಅಮ್ಮ, ಸಹೋದರ)",
+    "privacyNotice": "ಸ್ಪಷ್ಟ ಒಪ್ಪಿಗೆಯೊಂದಿಗೆ ಮಾತ್ರ ಸ್ಥಳಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ.",
+    "rainAlertTag": "ಮಳೆ ಎಚ್ಚರಿಕೆ",
+    "rainAlertsSummary": "{{count}} ಸ್ಥಳ(ಗಳ)ಲ್ಲಿ ಮಳೆ ಸಂಭವನೀಯತೆ ≥50% ಇದೆ.",
+    "saveButton": "ಉಳಿಸಿ",
+    "selectCityButton": "ನಗರ ಆಯ್ಕೆಮಾಡಿ",
+    "subtitle": "ಬಹು-ಸ್ಥಳ ಕುಟುಂಬ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "title": "ಕುಟುಂಬ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "updateButton": "ನವೀಕರಿಸಿ",
+    "warmestLabel": "ಅತ್ಯಂತ ಬೆಚ್ಚಗಿನ ಸ್ಥಳ"
+  },
+  "goldenHour": {
+    "cloudCoverNote": "ಮಧ್ಯಮ ಮೋಡಗಳು ಸೂರ್ಯಾಸ್ತದ ಸುಂದರ ಬಣ್ಣಗಳನ್ನು ನೀಡುತ್ತವೆ.",
+    "cloudCoverTitle": "ಮೋಡ ಕವಿದ ಪ್ರಮಾಣ",
+    "eveningBlueHour": "ಸಂಜೆ ಬ್ಲೂ ಅವರ್",
+    "eveningGoldenHour": "ಸಂಜೆ ಗೋಲ್ಡನ್ ಅವರ್",
+    "morningBlueHour": "ಬೆಳಗ್ಗೆ ಬ್ಲೂ ಅವರ್",
+    "morningGoldenHour": "ಬೆಳಗ್ಗೆ ಗೋಲ್ಡನ್ ಅವರ್",
+    "recommendedWindow": "ಉತ್ತಮ ಫೋಟೋಗ್ರಫಿ ಸಮಯ",
+    "subtitle": "ಸೂರ್ಯನ ಸಮಯ ಮತ್ತು ಆಕಾಶ ಸ್ಥಿತಿ",
+    "suitability": {
+      "diffusedDetail": "ದಟ್ಟ ಮೋಡಗಳು ({{cloud}}%) ಮೃದುವಾದ ಬೆಳಕನ್ನು ನೀಡುತ್ತವೆ.",
+      "diffusedTitle": "ಮೃದುವಾದ ಬೆಳಕು",
+      "dramaticDetail": "ಸಮತೋಲಿತ ಮೋಡಗಳು ({{cloud}}%) ನಾಟಕೀಯ ಸೂರ್ಯಾಸ್ತದ ಚಿತ್ರಗಳಿಗೆ ಉತ್ತಮ.",
+      "dramaticTitle": "ಸುಂದರ ಸುವರ್ಣ ಆಕಾಶ",
+      "idealDetail": "ಸ್ಪಷ್ಟ ಆಕಾಶ ({{cloud}}% ಮೋಡ) ತೀಕ್ಷ್ಣ ಗೋಲ್ಡನ್ ಅವರ್ ಬೆಳಕಿಗೆ ಉತ್ತಮ.",
+      "idealTitle": "ಆದರ್ಶ ಗೋಲ್ಡನ್ ಅವರ್",
+      "wetDetail": "ಮಳೆ ಸಂಭವನೀಯತೆ ({{rain}}%) ಹೆಚ್ಚಾಗಿದೆ — ಕ್ಯಾಮೆರಾ ಸುರಕ್ಷಿತವಾಗಿರಿಸಿ.",
+      "wetTitle": "ಮಳೆ ಸೂಕ್ಷ್ಮ ಸ್ಥಿತಿ"
+    },
+    "suitabilityLabel": "ಫೋಟೋಗ್ರಫಿ ಸೂಕ್ತತೆ",
+    "sunrise": "ಸೂರ್ಯೋದಯ",
+    "sunset": "ಸೂರ್ಯಾಸ್ತ",
+    "title": "ಗೋಲ್ಡನ್ ಅವರ್ ಪ್ಲಾನರ್",
+    "unavailable": "ಸೂರ್ಯ ಸಮಯದ ಮಾಹಿತಿ ಸದ್ಯ ಲಭ್ಯವಿಲ್ಲ."
+  },
+  "homeTools": {
+    "calendar": "ಕ್ಯಾಲೆಂಡರ್",
+    "family": "ಕುಟುಂಬ",
+    "goldenHour": "ಗೋಲ್ಡನ್ ಅವರ್",
+    "journal": "ದಿನಚರಿ"
+  },
+  "journalScreen": {
+    "cancelEdit": "ರದ್ದುಮಾಡಿ",
+    "cloudSyncedNote": "ನಿಮ್ಮ Firebase ಖಾತೆಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಸಿಂಕ್ ಆಗಿದೆ",
+    "editHeading": "ಟಿಪ್ಪಣಿ ಸಂಪಾದಿಸಿ",
+    "emptyBody": "ನಿಮ್ಮ ನೆನಪಿನ ಮಳೆ ಮತ್ತು ಹವಾಮಾನ ಅನುಭವಗಳನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ.",
+    "emptyTitle": "ನಿಮ್ಮ ಹವಾಮಾನ ದಿನಚರಿ ಖಾಲಿಯಾಗಿದೆ",
+    "guestLocalNote": "ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+    "newHeading": "ಹೊಸ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ",
+    "noWeatherSnapshot": "ಹವಾಮಾನ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ",
+    "placeholder": "ಇಂದಿನ ಆಕಾಶ ಅಥವಾ ಹವಾಮಾನದ ಬಗ್ಗೆ ಬರೆಯಿರಿ...",
+    "saveButton": "ಉಳಿಸಿ",
+    "title": "ಹವಾಮಾನ ದಿನಚರಿ",
+    "updateButton": "ನವೀಕರಿಸಿ"
   }
 }

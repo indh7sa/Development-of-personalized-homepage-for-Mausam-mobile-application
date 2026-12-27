@@ -88,6 +88,14 @@
       "alerts": {
         "label": "Weather Alerts",
         "description": "Forecast-driven safety and condition advisories"
+      },
+      "healthInsights": {
+        "label": "Health & Comfort Insights",
+        "description": "UV protection, AQI respiratory & lifestyle insights"
+      },
+      "rainTimeline": {
+        "label": "Rain Prediction Timeline",
+        "description": "Hourly rain probability bars and expected rainfall (mm)"
       }
     }
   },
@@ -152,7 +160,9 @@
       "outdoor": "Outdoor suitability",
       "bestTime": "Best time outside",
       "travel": "Travel suggestion",
-      "routine": "{{persona}} routine"
+      "routine": "{{persona}} routine",
+      "hydration": "Hydration",
+      "sunglasses": "Eyewear"
     },
     "wear": {
       "hotFitnessTitle": "Moisture-Wicking Gear",
@@ -212,6 +222,18 @@
       "fitnessDetail": "Start with a 5-minute dynamic warm-up and adjust pace to your perceived exertion.",
       "commuterTitle": "Buffer Peak Departures",
       "commuterDetail": "Leave 10 minutes earlier during rush hour to avoid unexpected transit delays."
+    },
+    "hydration": {
+      "highDetail": "Feels like {{feelsLike}}°C with {{humidity}}% humidity — carry water regularly.",
+      "highTitle": "Stay Well Hydrated",
+      "steadyDetail": "Moderate conditions; drink water periodically throughout the day.",
+      "steadyTitle": "Regular Hydration"
+    },
+    "sunglasses": {
+      "optionalDetail": "Peak UV {{uvMax}} — sunglasses optional during brief daylight outings.",
+      "optionalTitle": "Light Daylight Glare",
+      "wearDetail": "Peak UV index hits {{uvMax}} — wear UV-400 sunglasses in direct sun.",
+      "wearTitle": "Wear UV Sunglasses"
     }
   },
   "hourly": {
@@ -339,7 +361,26 @@
       "temp": "Temperature Heatmap",
       "wind": "Wind Streams",
       "clouds": "Cloud Cover"
-    }
+    },
+    "coordinatesLabel": "{{lat}}, {{lon}}",
+    "currentLocationBtn": "My Location",
+    "frameTime": "Frame {{time}}",
+    "legendHeavy": "Heavy / Storm",
+    "legendLight": "Light Rain",
+    "legendModerate": "Moderate",
+    "legendTitle": "Radar Legend",
+    "mapOfflineBody": "Connect to the internet to load interactive base map and radar tiles.",
+    "mapOfflineTitle": "Map tiles could not be loaded",
+    "radarActiveLabel": "Live RainViewer Radar",
+    "radarLoading": "Loading live precipitation radar...",
+    "radarUnavailableBody": "Live radar frames could not be loaded right now. Check connection or retry.",
+    "radarUnavailableTitle": "Precipitation radar unavailable",
+    "recenterA11y": "Recenter map on selected city",
+    "retryRadar": "Retry Radar",
+    "searchCity": "Search city",
+    "toggleRadar": "Rain Radar",
+    "zoomInA11y": "Zoom in",
+    "zoomOutA11y": "Zoom out"
   },
   "alertsScreen": {
     "title": "Alerts",
@@ -354,7 +395,13 @@
       "rainDesc": "Timely umbrella reminders before rain reaches your location.",
       "airTitle": "Air Quality & UV Notices",
       "airDesc": "Helpful alerts when AQI or UV levels cross your comfort threshold."
-    }
+    },
+    "checkNowButton": "Evaluate Live Forecast Alerts",
+    "checkedTriggered": "Dispatched {{count}} forecast notification(s) based on live data.",
+    "checkedClear": "All active alert thresholds are clear or already notified today.",
+    "needPermissionHint": "Enable notification permission above first.",
+    "checkedMultiTriggered": "Checked {{locations}} locations: {{count}} alert advisory(s) triggered.",
+    "checkedMultiClear": "Checked {{locations}} locations: no active threshold alerts triggered."
   },
   "profile": {
     "title": "Profile",
@@ -366,7 +413,10 @@
     "tempScale": "Temperature Scale",
     "tempScaleValue": "Celsius (°C)",
     "appearance": "Appearance",
-    "appearanceValue": "MAUSAM Deep Navy"
+    "appearanceValue": "MAUSAM Deep Navy",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "themeSystem": "System"
   },
   "languageScreen": {
     "title": "Language",
@@ -420,7 +470,11 @@
       "wear": "What should I wear?",
       "outdoor": "Best time to go outside?",
       "aqiUv": "Check UV, AQI & sun times",
-      "weekly": "What's tomorrow's forecast?"
+      "weekly": "What's tomorrow's forecast?",
+      "chennai": "Show Chennai weather.",
+      "inniku": "Inniku weather epdi irukku?",
+      "mazhai": "Naalaikku mazhai varuma?",
+      "travelTomorrow": "Best time to travel tomorrow?"
     },
     "replies": {
       "summary": "{{city}}: {{condition}}, {{temp}}°C (feels like {{feels}}°C), high {{high}}°C / low {{low}}°C. {{brief}}",
@@ -432,7 +486,16 @@
       "aqiUv": "{{city}} insights: UV index {{uv}} (daily peak {{uvMax}}). {{aqiPart}}. Sunrise {{sunrise}}, sunset {{sunset}}.",
       "weekly": "{{city}} today: {{high}}°C / {{low}}°C. Tomorrow's forecast: {{tomorrowCondition}}, {{tomorrowLow}}°C to {{tomorrowHigh}}°C with {{tomorrowRain}}% rain probability.",
       "windTravel": "Wind & travel for {{city}}: {{wind}} km/h {{compass}} winds. {{title}} — {{detail}}"
-    }
+    },
+    "autoSpeakOff": "Voice Off",
+    "autoSpeakOn": "Voice On",
+    "cityLiveTag": "Live data: {{city}} · {{temp}}°C",
+    "switchToEnglish": "EN",
+    "switchToTamil": "தமிழ்",
+    "voiceMicA11y": "Voice input help",
+    "voiceReadAloud": "Listen",
+    "voiceStop": "Stop",
+    "voiceUnavailableBanner": "Live microphone speech-to-text requires a native development build. Use your Android keyboard mic to dictate in Tamil or English, or tap any quick command below. Voice playback is active."
   },
   "notifications": {
     "permissionGrantedTitle": "Smart Weather Notifications Enabled",
@@ -445,7 +508,9 @@
     "extremeForecastTitle": "Forecast Advisory for {{city}}",
     "extremeForecastBody": "Forecast indicates {{wind}} km/h winds / {{high}}°C peak. {{disclaimer}}",
     "rainForecastTitle": "Rain Forecast Reminder · {{city}}",
-    "rainForecastBody": "Open-Meteo shows {{rain}}% rain probability ({{precipMm}} mm current). Carry rain protection."
+    "rainForecastBody": "Open-Meteo shows {{rain}}% rain probability ({{precipMm}} mm current). Carry rain protection.",
+    "dailySummaryTitle": "Daily Forecast Summary · {{city}}",
+    "dailySummaryBody": "{{temp}}°C now (H {{high}}° / L {{low}}°). Rain chance {{rain}}%."
   },
   "notificationsPrefs": {
     "title": "Notification Preferences",
@@ -500,5 +565,168 @@
     "unauthorizedProfileAccess": "You do not have permission to access another user's profile.",
     "syncFailed": "Offline or unable to sync preferences right now.",
     "genericAuthFailed": "Authentication failed. Please try again."
+  },
+  "interests": {
+    "title": "Interests & Lifestyle",
+    "subtitle": "Select activities you enjoy to tailor daily weather and health insights.",
+    "items": {
+      "outdoorSports": "Outdoor Sports",
+      "photography": "Photography",
+      "gardening": "Gardening",
+      "airHealth": "Air & Wellness",
+      "roadTrips": "Road Trips",
+      "uvCare": "UV & Skin Care"
+    }
+  },
+  "healthInsights": {
+    "sectionTitle": "Health & Comfort Insights",
+    "sectionSubtitle": "Real atmospheric guidance",
+    "aqiTitle": "Air Quality & Breathing",
+    "aqiGood": "Clean air with PM2.5 at {{pm25}} µg/m³ — great for outdoor workouts.",
+    "aqiModerate": "Moderate air quality; sensitive groups should pace intense exertion.",
+    "aqiSensitive": "Elevated particulates; prefer indoor exercise and wear protection outdoors.",
+    "uvTitle": "UV & Sun Protection",
+    "uvPeak": "Peak UV {{uv}}",
+    "uvHighDetail": "High sun exposure today — apply SPF 30+, wear sunglasses, and seek midday shade.",
+    "uvLowDetail": "Manageable UV radiation; brief morning sun exposure is comfortable.",
+    "comfortTitle": "Humidity & Thermal Comfort",
+    "comfortHumidDetail": "Feels like {{feels}}°C with dense moisture — hydrate regularly outdoors.",
+    "comfortDryDetail": "Dry air detected; keep water handy and moisturize skin.",
+    "comfortBalancedDetail": "Balanced humidity supports comfortable breathing and outdoor plans.",
+    "interestPhotography": "Cloud cover is {{cloud}}% — watch golden hour light for crisp outdoor shots.",
+    "interestGardening": "{{rain}}% rain probability today — adjust outdoor watering accordingly.",
+    "interestRoadTrips": "Current winds are {{wind}} km/h; inspect forecast slots before highway drives.",
+    "interestGeneralOutdoor": "{{temp}}°C and {{rain}}% rain chance — check best outdoor window above."
+  },
+  "travelPlanner": {
+    "title": "Smart Travel Planner",
+    "subtitle": "Live destination forecasts & packing prep",
+    "quickSubtitle": "Trips & packing prep",
+    "searchPlaceholder": "Search destination city...",
+    "windows": {
+      "today": "Today",
+      "threeDays": "Next 3 Days",
+      "fullWeek": "7-Day Trip"
+    },
+    "emptyTitle": "Choose a destination",
+    "emptyBody": "Search for any city above to inspect live Open-Meteo forecasts and packing advice.",
+    "readiness": {
+      "favorable": "Favourable",
+      "favorableDetail": "{{city}} shows comfortable travel weather across your selected window.",
+      "packRainGear": "Pack Rain Gear",
+      "rainDetail": "{{city}} expects up to {{rain}}% precipitation chance; bring waterproof gear.",
+      "caution": "Exercise Caution",
+      "cautionDetail": "Storms or strong winds near {{city}} ({{rain}}% rain risk); stay flexible."
+    },
+    "tempRangeLabel": "Trip Temp Range",
+    "peakRainLabel": "Peak Rain Risk",
+    "bestSightseeingTitle": "Best Sightseeing Hours",
+    "packingTitle": "Smart Outfit & Packing List",
+    "forecastTitle": "Destination Day Forecast",
+    "packing": {
+      "umbrellaTitle": "Compact Umbrella & Rain Jacket",
+      "umbrellaReason": "Up to {{rain}}% rain chance during the trip window.",
+      "breathableTitle": "Light Breathable Outfits",
+      "breathableReason": "Daytime highs reach {{temp}}°C; pack airy fabrics and sun hat.",
+      "layersTitle": "Warm Layering & Jacket",
+      "layersReason": "Lows dip to {{temp}}°C; carry a warm outer layer.",
+      "cottonTitle": "Comfortable Cotton Layers",
+      "cottonReason": "Mild {{min}}°C–{{max}}°C range suited for versatile layering.",
+      "sunCareTitle": "Sunscreen & Sunglasses",
+      "sunCareReason": "Peak UV reaches {{uv}}; protect skin during daytime sightseeing.",
+      "hydrationTitle": "Refillable Water Bottle",
+      "hydrationReason": "Destination humidity at {{humidity}}%; stay hydrated while exploring."
+    },
+    "compareTitle": "Current vs Destination",
+    "coolerDelta": "{{diff}}°C cooler",
+    "currentCityLabel": "Current · {{city}}",
+    "destCityLabel": "Destination · {{city}}",
+    "sameTempDelta": "Same temperature",
+    "saveFavorite": "Save",
+    "savedFavorite": "Saved",
+    "warmerDelta": "+{{diff}}°C warmer"
+  },
+  "rainTimeline": {
+    "title": "Rain Prediction Timeline",
+    "subtitle": "Hourly precipitation",
+    "peakLabel": "Peak {{percent}}%",
+    "wetWindowNote": "Peak rain probability reaches {{percent}}% over the next 12 hours.",
+    "dryWindowNote": "Low rain risk across the next 12 hours.",
+    "expectedTotal": "{{mm}} mm total",
+    "mmUnit": "mm",
+    "unavailable": "Hourly rainfall timeline is unavailable right now."
+  },
+  "calendarScreen": {
+    "legendNote": "Blue dot marks elevated rain chance (≥45%). Upcoming 14-day live forecast.",
+    "noForecastBody": "Only live upcoming 14-day forecast data is shown. Past or distant dates are unavailable.",
+    "noForecastTitle": "Forecast not available for this date",
+    "rainChance": "Rain chance",
+    "subtitle": "14-Day Weather Outlook",
+    "tempRange": "Temp range",
+    "title": "Weather Calendar"
+  },
+  "familyScreen": {
+    "addMemberTitle": "Add Family Location",
+    "comparisonTitle": "Family Weather Comparison",
+    "consentToggle": "Family member consented to saving this city for shared tracking",
+    "coolestLabel": "Coolest location",
+    "editMemberTitle": "Edit Family Location",
+    "emptyBody": "Add locations of loved ones (with consent) to compare temperatures and watch for rain.",
+    "emptyTitle": "No family locations yet",
+    "memberNamePlaceholder": "Name or relationship (e.g., Amma, Brother)",
+    "privacyNotice": "Locations are added only with explicit consent. No live device tracking is shared without permission.",
+    "rainAlertTag": "Rain alert",
+    "rainAlertsSummary": "{{count}} location(s) currently show rain probability ≥50%.",
+    "saveButton": "Save Member Location",
+    "selectCityButton": "Select city",
+    "subtitle": "Multi-location family tracking",
+    "title": "Family Dashboard",
+    "updateButton": "Update Location",
+    "warmestLabel": "Warmest location"
+  },
+  "goldenHour": {
+    "cloudCoverNote": "Low-to-moderate cloud often creates rich golden sky color.",
+    "cloudCoverTitle": "Cloud Cover",
+    "eveningBlueHour": "Evening Blue Hour",
+    "eveningGoldenHour": "Evening Golden Hour",
+    "morningBlueHour": "Morning Blue Hour",
+    "morningGoldenHour": "Morning Golden Hour",
+    "recommendedWindow": "Best Photography Window",
+    "subtitle": "Solar timing & sky conditions",
+    "suitability": {
+      "diffusedDetail": "Dense cloud cover ({{cloud}}%) gives soft, even natural lighting.",
+      "diffusedTitle": "Soft Diffused Light",
+      "dramaticDetail": "Balanced cloud cover ({{cloud}}%) is ideal for warm dramatic sunset tones.",
+      "dramaticTitle": "Dramatic Golden Skies",
+      "idealDetail": "Clear skies ({{cloud}}% cloud) deliver crisp golden sunbeams and clean silhouettes.",
+      "idealTitle": "Ideal Crisp Golden Hour",
+      "wetDetail": "High rain chance ({{rain}}%) may obscure direct sunlight—protect camera gear.",
+      "wetTitle": "Rain-Sensitive Conditions"
+    },
+    "suitabilityLabel": "Photography Suitability",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "title": "Golden Hour Planner",
+    "unavailable": "Solar timing data is unavailable right now."
+  },
+  "homeTools": {
+    "calendar": "Calendar",
+    "family": "Family",
+    "goldenHour": "Golden Hour",
+    "journal": "Journal"
+  },
+  "journalScreen": {
+    "cancelEdit": "Cancel",
+    "cloudSyncedNote": "Synced securely to your Firebase account",
+    "editHeading": "Edit Weather Note",
+    "emptyBody": "Record memorable skies, monsoons, or daily weather notes tied to real conditions.",
+    "emptyTitle": "Your weather journal is empty",
+    "guestLocalNote": "Saved privately on this device (sign in to sync)",
+    "newHeading": "Add Daily Note",
+    "noWeatherSnapshot": "Weather snapshot unavailable",
+    "placeholder": "Write about today’s sky, breeze, or weather experience...",
+    "saveButton": "Save Entry",
+    "title": "Weather Journal",
+    "updateButton": "Update Entry"
   }
 }

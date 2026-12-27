@@ -3,7 +3,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { WeatherAlertItem } from '../types/weather';
 import { SectionHeader } from './SectionHeader';
 
@@ -16,6 +17,7 @@ interface WeatherAlertCardProps {
  */
 export function WeatherAlertCard({ alert }: WeatherAlertCardProps) {
   const { t } = useTranslation();
+  const { colors, gradients, cardShadow } = useTheme();
 
   return (
     <View style={styles.section}>
@@ -25,27 +27,48 @@ export function WeatherAlertCard({ alert }: WeatherAlertCardProps) {
         icon="shield-checkmark-outline"
       />
 
-      <View style={styles.cardOuter}>
+      <View
+        style={[
+          styles.cardOuter,
+          cardShadow,
+          {
+            borderColor: colors.borderPurple,
+            backgroundColor: colors.backgroundSecondary,
+          },
+        ]}
+      >
         <LinearGradient
-          colors={GRADIENTS.alertCard}
+          colors={gradients.alertCard}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.cardInner}
         >
           <View style={styles.topRow}>
-            <View style={styles.badge}>
-              <Ionicons name="alert-circle" size={14} color={COLORS.accentPurple} />
-              <Text style={styles.badgeText}>{alert.severity}</Text>
+            <View
+              style={[
+                styles.badge,
+                {
+                  backgroundColor: colors.tintSecondary,
+                  borderColor: colors.borderPurple,
+                },
+              ]}
+            >
+              <Ionicons name="alert-circle" size={14} color={colors.accentPurple} />
+              <Text style={[styles.badgeText, { color: colors.textPrimary }]}>
+                {alert.severity}
+              </Text>
             </View>
 
             <View style={styles.timeRow}>
-              <Ionicons name="time-outline" size={13} color={COLORS.textSecondary} />
-              <Text style={styles.timeText}>{alert.timeWindow}</Text>
+              <Ionicons name="time-outline" size={13} color={colors.textSecondary} />
+              <Text style={[styles.timeText, { color: colors.textSecondary }]}>
+                {alert.timeWindow}
+              </Text>
             </View>
           </View>
 
-          <Text style={styles.title}>{alert.title}</Text>
-          <Text style={styles.summary}>{alert.summary}</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>{alert.title}</Text>
+          <Text style={[styles.summary, { color: colors.textSecondary }]}>{alert.summary}</Text>
         </LinearGradient>
       </View>
     </View>
@@ -59,8 +82,6 @@ const styles = StyleSheet.create({
   cardOuter: {
     borderRadius: RADII.lg,
     borderWidth: 1,
-    borderColor: COLORS.borderPurple,
-    backgroundColor: COLORS.backgroundSecondary,
     overflow: 'hidden',
   },
   cardInner: {
@@ -77,17 +98,14 @@ const styles = StyleSheet.create({
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(147, 102, 255, 0.18)',
     borderRadius: RADII.full,
     borderWidth: 1,
-    borderColor: COLORS.borderPurple,
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.xxs,
     gap: SPACING.xxs + 1,
   },
   badgeText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textPrimary,
     fontWeight: '600',
     lineHeight: 17,
   },
@@ -98,18 +116,15 @@ const styles = StyleSheet.create({
   },
   timeText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 17,
   },
   title: {
     ...TYPOGRAPHY.cardTitle,
-    color: COLORS.textPrimary,
     marginBottom: SPACING.xxs + 2,
     lineHeight: 22,
   },
   summary: {
     ...TYPOGRAPHY.body,
-    color: COLORS.textSecondary,
     lineHeight: 22,
   },
 });

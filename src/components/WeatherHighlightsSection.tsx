@@ -2,7 +2,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { WeatherHighlightItem } from '../types/weather';
 import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
@@ -16,6 +17,7 @@ interface WeatherHighlightsSectionProps {
  */
 export function WeatherHighlightsSection({ items }: WeatherHighlightsSectionProps) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
 
   return (
     <View style={styles.section}>
@@ -36,12 +38,12 @@ export function WeatherHighlightsSection({ items }: WeatherHighlightsSectionProp
                   <View style={[styles.iconPill, { backgroundColor: `${item.accentColor}20` }]}>
                     <Ionicons name={item.icon} size={16} color={item.accentColor} />
                   </View>
-                  <Text style={styles.labelText} numberOfLines={2}>
+                  <Text style={[styles.labelText, { color: colors.textSecondary }]} numberOfLines={2}>
                     {item.label}
                   </Text>
                 </View>
 
-                <Text style={styles.valueText} numberOfLines={1}>
+                <Text style={[styles.valueText, { color: colors.textPrimary }]} numberOfLines={1}>
                   {item.value}
                 </Text>
 
@@ -49,7 +51,7 @@ export function WeatherHighlightsSection({ items }: WeatherHighlightsSectionProp
                   {item.status}
                 </Text>
 
-                <View style={styles.progressTrack}>
+                <View style={[styles.progressTrack, { backgroundColor: colors.surfaceTrack }]}>
                   <View
                     style={[
                       styles.progressFill,
@@ -61,7 +63,7 @@ export function WeatherHighlightsSection({ items }: WeatherHighlightsSectionProp
                   />
                 </View>
 
-                <Text style={styles.detailText} numberOfLines={2}>
+                <Text style={[styles.detailText, { color: colors.textMuted }]} numberOfLines={2}>
                   {item.detail}
                 </Text>
               </GlassCard>
@@ -87,7 +89,7 @@ const styles = StyleSheet.create({
     padding: SPACING.xxs + 2,
   },
   card: {
-    height: '100%',
+    flexGrow: 1,
   },
   headerRow: {
     flexDirection: 'row',
@@ -104,14 +106,12 @@ const styles = StyleSheet.create({
   },
   labelText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     flex: 1,
     lineHeight: 17,
   },
   valueText: {
     fontSize: 23,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     marginBottom: 2,
     lineHeight: 30,
   },
@@ -124,7 +124,6 @@ const styles = StyleSheet.create({
   progressTrack: {
     height: 4,
     borderRadius: RADII.full,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
     overflow: 'hidden',
     marginBottom: SPACING.xs,
   },
@@ -134,7 +133,6 @@ const styles = StyleSheet.create({
   },
   detailText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     fontSize: 11,
     lineHeight: 16,
   },

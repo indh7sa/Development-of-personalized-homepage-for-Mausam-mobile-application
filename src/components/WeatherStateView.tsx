@@ -1,10 +1,12 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import { GlassCard } from './GlassCard';
+import { WeatherSkeleton } from './WeatherSkeleton';
 
 type WeatherStateMode = 'loading' | 'permission_denied' | 'error';
 
@@ -16,7 +18,7 @@ interface WeatherStateViewProps {
 }
 
 /**
- * Displays localized loading, denied-permission, and error/retry cards in MAUSAM's theme.
+ * Displays localized shimmer skeleton loading, denied-permission, and error/retry states.
  */
 export function WeatherStateView({
   mode,
@@ -25,20 +27,10 @@ export function WeatherStateView({
   onSearchCity,
 }: WeatherStateViewProps) {
   const { t } = useTranslation();
+  const { colors, gradients } = useTheme();
 
   if (mode === 'loading') {
-    return (
-      <GlassCard
-        accent="blue"
-        style={styles.card}
-        contentStyle={styles.cardContent}
-        padding={SPACING.xxl}
-      >
-        <ActivityIndicator size="large" color={COLORS.accentBlue} style={styles.loader} />
-        <Text style={styles.title}>{t('states.loadingTitle')}</Text>
-        <Text style={styles.description}>{message ?? t('states.loadingMessage')}</Text>
-      </GlassCard>
-    );
+    return <WeatherSkeleton />;
   }
 
   const isDenied = mode === 'permission_denied';
@@ -50,19 +42,27 @@ export function WeatherStateView({
       contentStyle={styles.cardContent}
       padding={SPACING.xl}
     >
-      <View style={styles.iconBadge}>
+      <View
+        style={[
+          styles.iconBadge,
+          {
+            backgroundColor: colors.backgroundPrimary,
+            borderColor: colors.borderGlass,
+          },
+        ]}
+      >
         <Ionicons
           name={isDenied ? 'location-outline' : 'cloud-offline-outline'}
           size={28}
-          color={isDenied ? COLORS.accentPurple : COLORS.accentBlue}
+          color={isDenied ? colors.accentPurple : colors.accentBlue}
         />
       </View>
 
-      <Text style={styles.title}>
+      <Text style={[styles.title, { color: colors.textPrimary }]}>
         {isDenied ? t('states.permissionTitle') : t('states.errorTitle')}
       </Text>
 
-      <Text style={styles.description}>
+      <Text style={[styles.description, { color: colors.textSecondary }]}>
         {message ??
           (isDenied ? t('states.permissionDefault') : t('states.errorDefault'))}
       </Text>
@@ -76,13 +76,15 @@ export function WeatherStateView({
             accessibilityLabel={t('states.searchCity')}
           >
             <LinearGradient
-              colors={GRADIENTS.accentPill}
+              colors={gradients.accentPill}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.primaryButton}
             >
-              <Ionicons name="search-outline" size={17} color={COLORS.textPrimary} />
-              <Text style={styles.primaryButtonText}>{t('states.searchCity')}</Text>
+              <Ionicons name="search-outline" size={17} color={colors.textOnAccent} />
+              <Text style={[styles.primaryButtonText, { color: colors.textOnAccent }]}>
+                {t('states.searchCity')}
+              </Text>
             </LinearGradient>
           </Pressable>
         ) : null}
@@ -90,12 +92,19 @@ export function WeatherStateView({
         {onRetry ? (
           <Pressable
             onPress={onRetry}
-            style={({ pressed }) => [styles.secondaryButton, pressed && styles.buttonPressed]}
+            style={({ pressed }) => [
+              styles.secondaryButton,
+              {
+                backgroundColor: colors.backgroundPrimary,
+                borderColor: colors.borderAccent,
+              },
+              pressed && styles.buttonPressed,
+            ]}
             accessibilityRole="button"
             accessibilityLabel={isDenied ? t('states.allowLocation') : t('common.retry')}
           >
-            <Ionicons name="refresh-outline" size={17} color={COLORS.textPrimary} />
-            <Text style={styles.secondaryButtonText}>
+            <Ionicons name="refresh-outline" size={17} color={colors.textPrimary} />
+            <Text style={[styles.secondaryButtonText, { color: colors.textPrimary }]}>
               {isDenied ? t('states.allowLocation') : t('common.retry')}
             </Text>
           </Pressable>
@@ -112,30 +121,23 @@ const styles = StyleSheet.create({
   cardContent: {
     alignItems: 'center',
   },
-  loader: {
-    marginBottom: SPACING.md,
-  },
   iconBadge: {
     width: 60,
     height: 60,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: SPACING.md,
   },
   title: {
     ...TYPOGRAPHY.sectionTitle,
-    color: COLORS.textPrimary,
     textAlign: 'center',
     marginBottom: SPACING.xs,
     lineHeight: 24,
   },
   description: {
     ...TYPOGRAPHY.body,
-    color: COLORS.textSecondary,
     textAlign: 'center',
     marginBottom: SPACING.lg,
     lineHeight: 22,
@@ -159,15 +161,12 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     lineHeight: 19,
   },
   secondaryButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.sm + 2,
@@ -175,7 +174,6 @@ const styles = StyleSheet.create({
   },
   secondaryButtonText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     lineHeight: 19,
   },
   buttonPressed: {

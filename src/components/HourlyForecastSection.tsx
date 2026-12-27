@@ -3,8 +3,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import type { HourlyForecastItem } from '../types/weather';
 import { getWeatherIconName } from '../utils/greeting';
 import { formatLocalizedNumber } from '../utils/localeFormatting';
@@ -20,6 +21,7 @@ interface HourlyForecastSectionProps {
 export function HourlyForecastSection({ items }: HourlyForecastSectionProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { colors, gradients, cardShadow } = useTheme();
 
   return (
     <View style={styles.section}>
@@ -43,16 +45,27 @@ export function HourlyForecastSection({ items }: HourlyForecastSectionProps) {
           return (
             <View
               key={slot.id}
-              style={[styles.hourCardOuter, isCurrent && styles.hourCardActiveBorder]}
+              style={[
+                styles.hourCardOuter,
+                cardShadow,
+                {
+                  borderColor: isCurrent ? colors.accentBlue : colors.borderGlass,
+                  backgroundColor: colors.backgroundSecondary,
+                },
+              ]}
             >
               <LinearGradient
-                colors={isCurrent ? GRADIENTS.heroCard : GRADIENTS.glassCard}
+                colors={isCurrent ? gradients.heroCard : gradients.glassCard}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 0.4, y: 1 }}
                 style={styles.hourCardInner}
               >
                 <Text
-                  style={[styles.timeText, isCurrent && styles.timeTextActive]}
+                  style={[
+                    styles.timeText,
+                    { color: isCurrent ? colors.textPrimary : colors.textSecondary },
+                    isCurrent && styles.timeTextActive,
+                  ]}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   minimumFontScale={0.8}
@@ -63,12 +76,12 @@ export function HourlyForecastSection({ items }: HourlyForecastSectionProps) {
                 <Ionicons
                   name={iconName}
                   size={24}
-                  color={slot.condition === 'sunny' ? COLORS.accentAmber : COLORS.accentBlue}
+                  color={slot.condition === 'sunny' ? colors.accentAmber : colors.accentBlue}
                   style={styles.weatherIcon}
                 />
 
-                <Text style={styles.precipText}>{precipStr}%</Text>
-                <Text style={styles.tempText}>{tempStr}°</Text>
+                <Text style={[styles.precipText, { color: colors.accentCyan }]}>{precipStr}%</Text>
+                <Text style={[styles.tempText, { color: colors.textPrimary }]}>{tempStr}°</Text>
               </LinearGradient>
             </View>
           );
@@ -90,12 +103,7 @@ const styles = StyleSheet.create({
     width: 96,
     borderRadius: RADII.lg,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     overflow: 'hidden',
-    backgroundColor: COLORS.backgroundSecondary,
-  },
-  hourCardActiveBorder: {
-    borderColor: COLORS.accentBlue,
   },
   hourCardInner: {
     alignItems: 'center',
@@ -104,12 +112,10 @@ const styles = StyleSheet.create({
   },
   timeText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.sm,
     lineHeight: 18,
   },
   timeTextActive: {
-    color: COLORS.textPrimary,
     fontWeight: '700',
   },
   weatherIcon: {
@@ -118,12 +124,10 @@ const styles = StyleSheet.create({
   precipText: {
     fontSize: 11,
     fontWeight: '500',
-    color: COLORS.accentCyan,
     marginBottom: SPACING.xs,
   },
   tempText: {
     ...TYPOGRAPHY.sectionTitle,
-    color: COLORS.textPrimary,
     lineHeight: 24,
   },
 });

@@ -4,7 +4,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { HomeCardId, HomeCardPreference } from '../types/weather';
 import { GlassCard } from './GlassCard';
 
@@ -29,6 +30,7 @@ export function CustomizeHomepageModal({
   onResetLayout,
 }: CustomizeHomepageModalProps) {
   const { t } = useTranslation();
+  const { colors, gradients } = useTheme();
   const visibleCount = cards.filter((card) => card.visible).length;
 
   return (
@@ -38,19 +40,33 @@ export function CustomizeHomepageModal({
       presentationStyle="pageSheet"
       onRequestClose={onClose}
     >
-      <SafeAreaView style={styles.safeArea} edges={['top', 'right', 'bottom', 'left']}>
+      <SafeAreaView
+        style={[styles.safeArea, { backgroundColor: colors.backgroundPrimary }]}
+        edges={['top', 'right', 'bottom', 'left']}
+      >
         <View style={styles.header}>
           <View style={styles.headerTextGroup}>
-            <Text style={styles.title}>{t('customizeModal.title')}</Text>
-            <Text style={styles.subtitle}>{t('customizeModal.subtitle')}</Text>
+            <Text style={[styles.title, { color: colors.textPrimary }]}>
+              {t('customizeModal.title')}
+            </Text>
+            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+              {t('customizeModal.subtitle')}
+            </Text>
           </View>
           <Pressable
             onPress={onClose}
-            style={({ pressed }) => [styles.closeButton, pressed && styles.pressed]}
+            style={({ pressed }) => [
+              styles.closeButton,
+              {
+                backgroundColor: colors.backgroundSecondary,
+                borderColor: colors.borderGlass,
+              },
+              pressed && styles.pressed,
+            ]}
             accessibilityRole="button"
             accessibilityLabel={t('customizeModal.closeA11y')}
           >
-            <Ionicons name="close" size={22} color={COLORS.textPrimary} />
+            <Ionicons name="close" size={22} color={colors.textPrimary} />
           </Pressable>
         </View>
 
@@ -83,6 +99,10 @@ export function CustomizeHomepageModal({
                       onPress={() => onMoveCard(card.id, 'up')}
                       style={({ pressed }) => [
                         styles.arrowButton,
+                        {
+                          backgroundColor: colors.backgroundPrimary,
+                          borderColor: colors.borderGlass,
+                        },
                         isFirst && styles.arrowDisabled,
                         pressed && styles.pressed,
                       ]}
@@ -92,7 +112,7 @@ export function CustomizeHomepageModal({
                       <Ionicons
                         name="arrow-up"
                         size={16}
-                        color={isFirst ? COLORS.textMuted : COLORS.textPrimary}
+                        color={isFirst ? colors.textMuted : colors.textPrimary}
                       />
                     </Pressable>
                     <Pressable
@@ -100,6 +120,10 @@ export function CustomizeHomepageModal({
                       onPress={() => onMoveCard(card.id, 'down')}
                       style={({ pressed }) => [
                         styles.arrowButton,
+                        {
+                          backgroundColor: colors.backgroundPrimary,
+                          borderColor: colors.borderGlass,
+                        },
                         isLast && styles.arrowDisabled,
                         pressed && styles.pressed,
                       ]}
@@ -109,14 +133,18 @@ export function CustomizeHomepageModal({
                       <Ionicons
                         name="arrow-down"
                         size={16}
-                        color={isLast ? COLORS.textMuted : COLORS.textPrimary}
+                        color={isLast ? colors.textMuted : colors.textPrimary}
                       />
                     </Pressable>
                   </View>
 
                   <View style={styles.infoGroup}>
-                    <Text style={styles.cardTitle}>{cardLabel}</Text>
-                    <Text style={styles.cardDescription}>{cardDesc}</Text>
+                    <Text style={[styles.cardTitle, { color: colors.textPrimary }]}>
+                      {cardLabel}
+                    </Text>
+                    <Text style={[styles.cardDescription, { color: colors.textSecondary }]}>
+                      {cardDesc}
+                    </Text>
                   </View>
 
                   <Switch
@@ -124,10 +152,10 @@ export function CustomizeHomepageModal({
                     disabled={disableToggleOff}
                     onValueChange={() => onToggleCard(card.id)}
                     trackColor={{
-                      false: 'rgba(255, 255, 255, 0.14)',
-                      true: COLORS.accentBlue,
+                      false: colors.surfaceSwitchOff,
+                      true: colors.accentBlue,
                     }}
-                    thumbColor={COLORS.textPrimary}
+                    thumbColor={colors.textOnAccent}
                     accessibilityLabel={t('customizeModal.toggleA11y', { label: cardLabel })}
                   />
                 </View>
@@ -136,15 +164,24 @@ export function CustomizeHomepageModal({
           })}
         </ScrollView>
 
-        <View style={styles.footer}>
+        <View style={[styles.footer, { borderTopColor: colors.borderSubtle }]}>
           <Pressable
             onPress={onResetLayout}
-            style={({ pressed }) => [styles.resetButton, pressed && styles.pressed]}
+            style={({ pressed }) => [
+              styles.resetButton,
+              {
+                backgroundColor: colors.backgroundSecondary,
+                borderColor: colors.borderGlass,
+              },
+              pressed && styles.pressed,
+            ]}
             accessibilityRole="button"
             accessibilityLabel={t('common.resetDefault')}
           >
-            <Ionicons name="refresh-outline" size={16} color={COLORS.textSecondary} />
-            <Text style={styles.resetText}>{t('common.resetDefault')}</Text>
+            <Ionicons name="refresh-outline" size={16} color={colors.textSecondary} />
+            <Text style={[styles.resetText, { color: colors.textSecondary }]}>
+              {t('common.resetDefault')}
+            </Text>
           </Pressable>
 
           <Pressable
@@ -154,12 +191,14 @@ export function CustomizeHomepageModal({
             accessibilityLabel={t('common.done')}
           >
             <LinearGradient
-              colors={GRADIENTS.accentPill}
+              colors={gradients.accentPill}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.doneButton}
             >
-              <Text style={styles.doneText}>{t('common.done')}</Text>
+              <Text style={[styles.doneText, { color: colors.textOnAccent }]}>
+                {t('common.done')}
+              </Text>
             </LinearGradient>
           </Pressable>
         </View>
@@ -171,7 +210,6 @@ export function CustomizeHomepageModal({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: COLORS.backgroundPrimary,
     paddingHorizontal: SPACING.md,
   },
   header: {
@@ -187,12 +225,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     lineHeight: 28,
   },
   subtitle: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     marginTop: 2,
     lineHeight: 18,
   },
@@ -200,9 +236,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -228,9 +262,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 28,
     borderRadius: RADII.sm,
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -242,13 +274,11 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     ...TYPOGRAPHY.cardTitle,
-    color: COLORS.textPrimary,
     marginBottom: 2,
     lineHeight: 22,
   },
   cardDescription: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 18,
   },
   footer: {
@@ -257,15 +287,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: SPACING.md,
     borderTopWidth: 1,
-    borderTopColor: COLORS.borderSubtle,
     gap: SPACING.sm,
   },
   resetButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm + 2,
@@ -273,7 +300,6 @@ const styles = StyleSheet.create({
   },
   resetText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
     lineHeight: 19,
   },
   doneWrap: {
@@ -288,7 +314,6 @@ const styles = StyleSheet.create({
   },
   doneText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
     fontSize: 15,
     lineHeight: 20,
   },

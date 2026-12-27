@@ -3,7 +3,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { IoniconName } from '../types/weather';
 
 interface HomeHeaderProps {
@@ -32,16 +33,35 @@ function HeaderIconButton({
   showDot = false,
   onPress,
 }: HeaderIconButtonProps) {
+  const { colors, cardShadow } = useTheme();
   return (
     <Pressable
       onPress={onPress}
       hitSlop={4}
-      style={({ pressed }) => [styles.iconButton, pressed && styles.iconButtonPressed]}
+      style={({ pressed }) => [
+        styles.iconButton,
+        cardShadow,
+        {
+          backgroundColor: colors.backgroundSecondary,
+          borderColor: colors.borderGlass,
+        },
+        pressed && styles.iconButtonPressed,
+      ]}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
     >
-      <Ionicons name={icon} size={19} color={COLORS.textPrimary} />
-      {showDot ? <View style={styles.notificationDot} /> : null}
+      <Ionicons name={icon} size={19} color={colors.textPrimary} />
+      {showDot ? (
+        <View
+          style={[
+            styles.notificationDot,
+            {
+              backgroundColor: colors.accentPurple,
+              borderColor: colors.backgroundSecondary,
+            },
+          ]}
+        />
+      ) : null}
     </Pressable>
   );
 }
@@ -62,20 +82,25 @@ export function HomeHeader({
   onNotificationsPress,
 }: HomeHeaderProps) {
   const { t } = useTranslation();
+  const { colors, gradients } = useTheme();
 
   return (
     <View style={styles.container}>
       <View style={styles.leftColumn}>
         <View style={styles.brandRow}>
           <LinearGradient
-            colors={GRADIENTS.accentPill}
+            colors={gradients.accentPill}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.logoMark}
           >
-            <View style={styles.logoInnerDot} />
+            <View
+              style={[styles.logoInnerDot, { backgroundColor: colors.backgroundPrimary }]}
+            />
           </LinearGradient>
-          <Text style={styles.brandText}>{t('common.appName')}</Text>
+          <Text style={[styles.brandText, { color: colors.textPrimary }]}>
+            {t('common.appName')}
+          </Text>
         </View>
 
         <Pressable
@@ -87,12 +112,12 @@ export function HomeHeader({
           <Ionicons
             name={locationSource === 'gps' ? 'navigate' : 'location-sharp'}
             size={13}
-            color={COLORS.accentBlue}
+            color={colors.accentBlue}
           />
-          <Text style={styles.locationText} numberOfLines={1}>
+          <Text style={[styles.locationText, { color: colors.textSecondary }]} numberOfLines={1}>
             {regionLabel ? `${locationName}, ${regionLabel}` : locationName}
           </Text>
-          <Ionicons name="chevron-down" size={13} color={COLORS.textMuted} style={styles.chevron} />
+          <Ionicons name="chevron-down" size={13} color={colors.textMuted} style={styles.chevron} />
         </Pressable>
       </View>
 
@@ -157,11 +182,9 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundPrimary,
   },
   brandText: {
     ...TYPOGRAPHY.brandHeader,
-    color: COLORS.textPrimary,
   },
   locationRow: {
     flexDirection: 'row',
@@ -169,7 +192,6 @@ const styles = StyleSheet.create({
   },
   locationText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     marginLeft: SPACING.xxs,
     flexShrink: 1,
     lineHeight: 18,
@@ -186,9 +208,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -203,8 +223,6 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.accentPurple,
     borderWidth: 1,
-    borderColor: COLORS.backgroundSecondary,
   },
 });

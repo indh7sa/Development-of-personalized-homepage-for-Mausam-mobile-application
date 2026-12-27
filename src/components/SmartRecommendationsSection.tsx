@@ -2,7 +2,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { RecommendationItem } from '../types/weather';
 import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
@@ -20,6 +21,7 @@ export function SmartRecommendationsSection({
   personaLabel,
 }: SmartRecommendationsSectionProps) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
 
   return (
     <View style={styles.section}>
@@ -59,28 +61,36 @@ export function SmartRecommendationsSection({
                   >
                     <Ionicons name={item.icon} size={18} color={item.accentColor} />
                   </View>
-                  <Text style={styles.categoryLabel} numberOfLines={2}>
+                  <Text style={[styles.categoryLabel, { color: colors.textMuted }]} numberOfLines={2}>
                     {item.category}
                   </Text>
                 </View>
 
-                <Text style={styles.titleText} numberOfLines={2}>
+                <Text style={[styles.titleText, { color: colors.textPrimary }]} numberOfLines={2}>
                   {item.title}
                 </Text>
-                <Text style={styles.detailText} numberOfLines={4}>
+                <Text style={[styles.detailText, { color: colors.textSecondary }]} numberOfLines={4}>
                   {item.detail}
                 </Text>
 
                 <View
                   style={[
                     styles.basisPill,
-                    isGeneral ? styles.basisPillGeneral : styles.basisPillWeather,
+                    isGeneral
+                      ? {
+                          backgroundColor: colors.tintSecondary,
+                          borderColor: colors.borderPurple,
+                        }
+                      : {
+                          backgroundColor: colors.tintPrimary,
+                          borderColor: colors.borderAccent,
+                        },
                   ]}
                 >
                   <Text
                     style={[
                       styles.basisText,
-                      isGeneral ? styles.basisTextGeneral : styles.basisTextWeather,
+                      { color: isGeneral ? colors.accentPurple : colors.accentBlue },
                     ]}
                   >
                     {badgeLabel}
@@ -109,7 +119,7 @@ const styles = StyleSheet.create({
     padding: SPACING.xxs + 2,
   },
   card: {
-    height: '100%',
+    flexGrow: 1,
   },
   cardTop: {
     flexDirection: 'row',
@@ -127,19 +137,16 @@ const styles = StyleSheet.create({
   },
   categoryLabel: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     flex: 1,
     lineHeight: 17,
   },
   titleText: {
     ...TYPOGRAPHY.cardTitle,
-    color: COLORS.textPrimary,
     marginBottom: SPACING.xxs,
     lineHeight: 22,
   },
   detailText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 18,
     marginBottom: SPACING.xs,
   },
@@ -151,23 +158,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 'auto',
   },
-  basisPillWeather: {
-    backgroundColor: 'rgba(77, 159, 255, 0.14)',
-    borderColor: COLORS.borderAccent,
-  },
-  basisPillGeneral: {
-    backgroundColor: 'rgba(147, 102, 255, 0.16)',
-    borderColor: COLORS.borderPurple,
-  },
   basisText: {
     fontSize: 10,
     fontWeight: '600',
     lineHeight: 14,
-  },
-  basisTextWeather: {
-    color: COLORS.accentBlue,
-  },
-  basisTextGeneral: {
-    color: COLORS.accentPurple,
   },
 });

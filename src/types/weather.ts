@@ -45,6 +45,7 @@ export interface OpenMeteoHourlyWeather {
   time: string[];
   temperature_2m: number[];
   precipitation_probability: number[];
+  precipitation?: number[];
   weather_code: number[];
   uv_index?: number[];
   is_day?: number[];
@@ -95,6 +96,14 @@ export interface OpenMeteoGeocodingResponse {
 
 export type UserPersonaId = 'student' | 'farmer' | 'traveller' | 'fitness' | 'commuter';
 
+export type UserInterestId =
+  | 'outdoorSports'
+  | 'photography'
+  | 'gardening'
+  | 'airHealth'
+  | 'roadTrips'
+  | 'uvCare';
+
 export interface UserPersonaConfig {
   id: UserPersonaId;
   label: string;
@@ -109,7 +118,9 @@ export type HomeCardId =
   | 'greeting'
   | 'savedLocations'
   | 'recommendations'
+  | 'healthInsights'
   | 'hourly'
+  | 'rainTimeline'
   | 'weekly'
   | 'highlights'
   | 'alerts';
@@ -139,6 +150,7 @@ export interface HourlyForecastItem {
   temperature: number;
   condition: WeatherConditionType;
   precipitationChance: number;
+  precipitationMm?: number;
   isDay?: boolean;
   isCurrent?: boolean;
 }

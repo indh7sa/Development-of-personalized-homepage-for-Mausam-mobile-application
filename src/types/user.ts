@@ -1,5 +1,5 @@
 import type { AppLanguageCode } from '../i18n/languages';
-import type { HomeCardId, UserPersonaId } from './weather';
+import type { HomeCardId, UserInterestId, UserPersonaId } from './weather';
 
 export interface FavoriteLocationItem {
   id: string;
@@ -29,6 +29,7 @@ export interface UserProfileDocument {
   email: string;
   selectedLanguage: AppLanguageCode;
   selectedPersona: UserPersonaId;
+  selectedInterests?: UserInterestId[];
   favoriteLocations: FavoriteLocationItem[];
   notificationPreferences: NotificationPreferences;
   homepageCustomization: HomepageCustomizationPreference;
@@ -43,6 +44,7 @@ export type UserPreferencesPatch = Partial<
     | 'displayName'
     | 'selectedLanguage'
     | 'selectedPersona'
+    | 'selectedInterests'
     | 'favoriteLocations'
     | 'notificationPreferences'
     | 'homepageCustomization'
@@ -54,4 +56,27 @@ export interface AuthUserSummary {
   uid: string;
   email: string;
   displayName: string;
+}
+
+export interface WeatherJournalEntry {
+  id: string;
+  uid?: string;
+  dateIso: string;
+  locationName: string;
+  weatherSummary: string;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FamilyLocationMember {
+  id: string;
+  uid?: string;
+  memberName: string;
+  locationName: string;
+  region: string;
+  latitude: number;
+  longitude: number;
+  consentConfirmed: boolean;
+  updatedAt: string;
 }

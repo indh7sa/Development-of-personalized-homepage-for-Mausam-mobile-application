@@ -2,7 +2,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import { GlassCard } from './GlassCard';
 
 interface GreetingBannerProps {
@@ -15,29 +16,41 @@ interface GreetingBannerProps {
  * Personalized time-of-day greeting banner with persona-adapted weather guidance.
  */
 export function GreetingBanner({ greeting, message, personaLabel }: GreetingBannerProps) {
+  const { colors, gradients } = useTheme();
+
   return (
     <GlassCard accent="purple" style={styles.card}>
       <View style={styles.headerRow}>
         <View style={styles.greetingLeft}>
           <LinearGradient
-            colors={GRADIENTS.accentPill}
+            colors={gradients.accentPill}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.iconBadge}
           >
-            <Ionicons name="sparkles" size={14} color={COLORS.textPrimary} />
+            <Ionicons name="sparkles" size={14} color={colors.textOnAccent} />
           </LinearGradient>
-          <Text style={styles.greetingText}>{greeting}</Text>
+          <Text style={[styles.greetingText, { color: colors.textPrimary }]}>{greeting}</Text>
         </View>
 
         {personaLabel ? (
-          <View style={styles.personaBadge}>
-            <Text style={styles.personaBadgeText}>{personaLabel}</Text>
+          <View
+            style={[
+              styles.personaBadge,
+              {
+                backgroundColor: colors.glowPurple,
+                borderColor: colors.borderPurple,
+              },
+            ]}
+          >
+            <Text style={[styles.personaBadgeText, { color: colors.textPrimary }]}>
+              {personaLabel}
+            </Text>
           </View>
         ) : null}
       </View>
 
-      <Text style={styles.messageText}>{message}</Text>
+      <Text style={[styles.messageText, { color: colors.textSecondary }]}>{message}</Text>
     </GlassCard>
   );
 }
@@ -69,14 +82,11 @@ const styles = StyleSheet.create({
   },
   greetingText: {
     ...TYPOGRAPHY.sectionTitle,
-    color: COLORS.textPrimary,
     flexShrink: 1,
     lineHeight: 24,
   },
   personaBadge: {
-    backgroundColor: COLORS.glowPurple,
     borderWidth: 1,
-    borderColor: COLORS.borderPurple,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.sm,
     paddingVertical: 3,
@@ -84,12 +94,10 @@ const styles = StyleSheet.create({
   personaBadgeText: {
     fontSize: 11,
     fontWeight: '600',
-    color: COLORS.textPrimary,
     lineHeight: 16,
   },
   messageText: {
     ...TYPOGRAPHY.body,
-    color: COLORS.textSecondary,
     lineHeight: 22,
   },
 });

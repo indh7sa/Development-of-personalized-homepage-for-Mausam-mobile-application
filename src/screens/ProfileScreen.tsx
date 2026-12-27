@@ -18,15 +18,22 @@ import { CustomizeHomepageModal } from '../components/CustomizeHomepageModal';
 import { GlassCard } from '../components/GlassCard';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { COLORS, GRADIENTS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY, type ThemeMode } from '../constants/theme';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { usePersonalization } from '../context/PersonalizationContext';
+import { useTheme } from '../context/ThemeContext';
 import { getLanguageMeta } from '../i18n/languages';
 import type { RootStackParamList } from '../navigation/types';
 import { requestNotificationPermission } from '../services/notificationService';
 import { formatLocalizedNumber } from '../utils/localeFormatting';
-import { getPersonaConfig, USER_PERSONAS } from '../utils/personalization';
+import { getPersonaConfig, USER_INTERESTS, USER_PERSONAS } from '../utils/personalization';
+
+const THEME_OPTIONS: { id: ThemeMode; labelKey: string; icon: 'moon-outline' | 'sunny-outline' | 'contrast-outline' }[] = [
+  { id: 'dark', labelKey: 'profile.themeDark', icon: 'moon-outline' },
+  { id: 'light', labelKey: 'profile.themeLight', icon: 'sunny-outline' },
+  { id: 'system', labelKey: 'profile.themeSystem', icon: 'contrast-outline' },
+];
 
 /**
  * Profile tab screen integrating Firebase Auth account, cloud preferences, favourites, persona, and language.
@@ -34,6 +41,7 @@ import { getPersonaConfig, USER_PERSONAS } from '../utils/personalization';
 export function ProfileScreen() {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { colors, gradients, themeMode, setThemeMode } = useTheme();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [customizeVisible, setCustomizeVisible] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -53,6 +61,8 @@ export function ProfileScreen() {
   const {
     persona,
     setPersona,
+    interests,
+    toggleInterest,
     cards,
     moveCard,
     toggleCardVisibility,
@@ -84,7 +94,7 @@ export function ProfileScreen() {
 
   return (
     <ScreenContainer edges={['top', 'left', 'right']} style={styles.root}>
-      <View style={styles.ambientGlow} pointerEvents="none" />
+      <View style={[styles.ambientGlow, { backgroundColor: colors.glowBlue }]} pointerEvents="none" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -101,7 +111,7 @@ export function ProfileScreen() {
           <GlassCard accent="blue" style={styles.profileCard} padding={SPACING.lg}>
             <View style={styles.profileRow}>
               <LinearGradient
-                colors={GRADIENTS.accentPill}
+                colors={gradients.accentPill}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.avatar}
@@ -109,17 +119,17 @@ export function ProfileScreen() {
                 <Ionicons
                   name={user ? 'person' : activePersona.icon}
                   size={26}
-                  color={COLORS.textPrimary}
+                  color={colors.textOnAccent}
                 />
               </LinearGradient>
 
               <View style={styles.profileInfo}>
-                <Text style={styles.profileName}>
+                <Text style={[styles.profileName, { color: colors.textPrimary }]}>
                   {user
                     ? (profile?.displayName || user.displayName || activePersona.label)
                     : t('account.guestTitle')}
                 </Text>
-                <Text style={styles.profileNote}>
+                <Text style={[styles.profileNote, { color: colors.textSecondary }]}>
                   {user ? user.email : t('account.guestSubtitle')}
                 </Text>
                 {user ? (
@@ -127,12 +137,12 @@ export function ProfileScreen() {
                     <Ionicons
                       name={syncErrorKey ? 'cloud-offline-outline' : 'cloud-done-outline'}
                       size={13}
-                      color={syncErrorKey ? COLORS.accentPurple : COLORS.accentEmerald}
+                      color={syncErrorKey ? colors.accentPurple : colors.accentEmerald}
                     />
                     <Text
                       style={[
                         styles.syncBadgeText,
-                        syncErrorKey ? styles.syncWarningText : styles.syncOkText,
+                        { color: syncErrorKey ? colors.accentPurple : colors.accentEmerald },
                       ]}
                     >
                       {syncErrorKey ? t(syncErrorKey) : t('account.cloudSynced')}
@@ -146,23 +156,34 @@ export function ProfileScreen() {
               <Pressable
                 onPress={() => void handleLogout()}
                 disabled={isLoggingOut}
-                style={({ pressed }) => [styles.logoutButton, pressed && styles.pressed]}
+                style={({ pressed }) => [
+                  styles.logoutButton,
+                  {
+                    backgroundColor: colors.backgroundPrimary,
+                    borderColor: colors.borderGlass,
+                  },
+                  pressed && styles.pressed,
+                ]}
                 accessibilityRole="button"
                 accessibilityLabel={t('account.signOut')}
               >
                 {isLoggingOut ? (
-                  <ActivityIndicator size="small" color={COLORS.textPrimary} />
+                  <ActivityIndicator size="small" color={colors.textPrimary} />
                 ) : (
                   <>
-                    <Ionicons name="log-out-outline" size={17} color={COLORS.textPrimary} />
-                    <Text style={styles.logoutText}>{t('account.signOut')}</Text>
+                    <Ionicons name="log-out-outline" size={17} color={colors.textPrimary} />
+                    <Text style={[styles.logoutText, { color: colors.textPrimary }]}>
+                      {t('account.signOut')}
+                    </Text>
                   </>
                 )}
               </Pressable>
             ) : (
               <View style={styles.authActionsBlock}>
                 {!isConfigured ? (
-                  <Text style={styles.configNote}>{t('auth.configMissingBanner')}</Text>
+                  <Text style={[styles.configNote, { color: colors.accentPurple }]}>
+                    {t('auth.configMissingBanner')}
+                  </Text>
                 ) : null}
                 <View style={styles.authButtonsRow}>
                   <Pressable
@@ -172,22 +193,33 @@ export function ProfileScreen() {
                     accessibilityLabel={t('auth.signInAction')}
                   >
                     <LinearGradient
-                      colors={GRADIENTS.accentPill}
+                      colors={gradients.accentPill}
                       start={{ x: 0, y: 0 }}
                       end={{ x: 1, y: 1 }}
                       style={styles.authPrimaryButton}
                     >
-                      <Text style={styles.authPrimaryText}>{t('auth.signInAction')}</Text>
+                      <Text style={[styles.authPrimaryText, { color: colors.textOnAccent }]}>
+                        {t('auth.signInAction')}
+                      </Text>
                     </LinearGradient>
                   </Pressable>
 
                   <Pressable
                     onPress={() => navigation.navigate('Register')}
-                    style={({ pressed }) => [styles.authSecondaryButton, pressed && styles.pressed]}
+                    style={({ pressed }) => [
+                      styles.authSecondaryButton,
+                      {
+                        backgroundColor: colors.backgroundPrimary,
+                        borderColor: colors.borderAccent,
+                      },
+                      pressed && styles.pressed,
+                    ]}
                     accessibilityRole="button"
                     accessibilityLabel={t('auth.createAccountAction')}
                   >
-                    <Text style={styles.authSecondaryText}>{t('auth.createAccountAction')}</Text>
+                    <Text style={[styles.authSecondaryText, { color: colors.accentBlue }]}>
+                      {t('auth.createAccountAction')}
+                    </Text>
                   </Pressable>
                 </View>
               </View>
@@ -195,25 +227,44 @@ export function ProfileScreen() {
           </GlassCard>
 
           {/* Saved Favourite Locations (Guest & Signed In) */}
-          <Text style={styles.groupHeading}>{t('favorites.savedCities')}</Text>
+          <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+            {t('favorites.savedCities')}
+          </Text>
           <GlassCard style={styles.sectionCard} padding={SPACING.md}>
             {favoriteLocations.length === 0 ? (
-              <Text style={styles.emptyNote}>{t('favorites.emptyNote')}</Text>
+              <Text style={[styles.emptyNote, { color: colors.textMuted }]}>
+                {t('favorites.emptyNote')}
+              </Text>
             ) : (
               favoriteLocations.map((loc, index) => {
                 const isLast = index === favoriteLocations.length - 1;
                 return (
                   <View
                     key={loc.id}
-                    style={[styles.prefRow, !isLast && styles.rowDivider]}
+                    style={[
+                      styles.prefRow,
+                      !isLast && [styles.rowDivider, { borderBottomColor: colors.borderSubtle }],
+                    ]}
                   >
                     <View style={styles.prefLeft}>
-                      <View style={styles.prefIcon}>
-                        <Ionicons name="heart" size={16} color={COLORS.accentPurple} />
+                      <View
+                        style={[
+                          styles.prefIcon,
+                          {
+                            backgroundColor: colors.backgroundPrimary,
+                            borderColor: colors.borderSubtle,
+                          },
+                        ]}
+                      >
+                        <Ionicons name="heart" size={16} color={colors.accentPurple} />
                       </View>
                       <View style={styles.personaTextGroup}>
-                        <Text style={styles.prefLabel}>{loc.name}</Text>
-                        <Text style={styles.personaSubtext}>{loc.region}</Text>
+                        <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                          {loc.name}
+                        </Text>
+                        <Text style={[styles.personaSubtext, { color: colors.textMuted }]}>
+                          {loc.region}
+                        </Text>
                       </View>
                     </View>
                     <Pressable
@@ -222,7 +273,7 @@ export function ProfileScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={t('favorites.removeA11y')}
                     >
-                      <Ionicons name="trash-outline" size={18} color={COLORS.textMuted} />
+                      <Ionicons name="trash-outline" size={18} color={colors.textMuted} />
                     </Pressable>
                   </View>
                 );
@@ -230,55 +281,80 @@ export function ProfileScreen() {
             )}
           </GlassCard>
 
-          <Text style={styles.groupHeading}>{t('notificationsPrefs.title')}</Text>
+          <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+            {t('notificationsPrefs.title')}
+          </Text>
           <GlassCard style={styles.sectionCard} padding={SPACING.md}>
-            <View style={[styles.prefRow, styles.rowDivider]}>
+            <View style={[styles.prefRow, styles.rowDivider, { borderBottomColor: colors.borderSubtle }]}>
               <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="thunderstorm-outline" size={17} color={COLORS.accentBlue} />
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="thunderstorm-outline" size={17} color={colors.accentBlue} />
                 </View>
-                <Text style={styles.prefLabel}>{t('notificationsPrefs.severeAlerts')}</Text>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('notificationsPrefs.severeAlerts')}
+                </Text>
               </View>
               <Switch
                 value={notificationPreferences.severeAlerts}
                 onValueChange={(value) => void handleToggleNotification('severeAlerts', value)}
-                trackColor={{ false: 'rgba(255,255,255,0.14)', true: COLORS.accentBlue }}
-                thumbColor={COLORS.textPrimary}
+                trackColor={{ false: colors.surfaceSwitchOff, true: colors.accentBlue }}
+                thumbColor={colors.textOnAccent}
               />
             </View>
 
-            <View style={[styles.prefRow, styles.rowDivider]}>
+            <View style={[styles.prefRow, styles.rowDivider, { borderBottomColor: colors.borderSubtle }]}>
               <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="umbrella-outline" size={17} color={COLORS.accentBlue} />
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="umbrella-outline" size={17} color={colors.accentBlue} />
                 </View>
-                <Text style={styles.prefLabel}>{t('notificationsPrefs.rainReminders')}</Text>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('notificationsPrefs.rainReminders')}
+                </Text>
               </View>
               <Switch
                 value={notificationPreferences.rainReminders}
                 onValueChange={(value) => void handleToggleNotification('rainReminders', value)}
-                trackColor={{ false: 'rgba(255,255,255,0.14)', true: COLORS.accentBlue }}
-                thumbColor={COLORS.textPrimary}
+                trackColor={{ false: colors.surfaceSwitchOff, true: colors.accentBlue }}
+                thumbColor={colors.textOnAccent}
               />
             </View>
 
             <View style={styles.prefRow}>
               <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="sunny-outline" size={17} color={COLORS.accentBlue} />
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="sunny-outline" size={17} color={colors.accentBlue} />
                 </View>
-                <Text style={styles.prefLabel}>{t('notificationsPrefs.dailySummary')}</Text>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('notificationsPrefs.dailySummary')}
+                </Text>
               </View>
               <Switch
                 value={notificationPreferences.dailySummary}
                 onValueChange={(value) => void handleToggleNotification('dailySummary', value)}
-                trackColor={{ false: 'rgba(255,255,255,0.14)', true: COLORS.accentBlue }}
-                thumbColor={COLORS.textPrimary}
+                trackColor={{ false: colors.surfaceSwitchOff, true: colors.accentBlue }}
+                thumbColor={colors.textOnAccent}
               />
             </View>
           </GlassCard>
 
-          <Text style={styles.groupHeading}>{t('personas.activePersona')}</Text>
+          <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+            {t('personas.activePersona')}
+          </Text>
 
           <GlassCard style={styles.sectionCard} padding={SPACING.sm}>
             {USER_PERSONAS.map((item, index) => {
@@ -292,7 +368,7 @@ export function ProfileScreen() {
                   onPress={() => setPersona(item.id)}
                   style={({ pressed }) => [
                     styles.personaRow,
-                    !isLast && styles.rowDivider,
+                    !isLast && [styles.rowDivider, { borderBottomColor: colors.borderSubtle }],
                     pressed && styles.pressed,
                   ]}
                   accessibilityRole="button"
@@ -300,91 +376,364 @@ export function ProfileScreen() {
                   accessibilityLabel={localized.label}
                 >
                   <View style={styles.prefLeft}>
-                    <View style={[styles.prefIcon, isSelected && styles.prefIconActive]}>
+                    <View
+                      style={[
+                        styles.prefIcon,
+                        {
+                          backgroundColor: isSelected
+                            ? colors.tintPrimary
+                            : colors.backgroundPrimary,
+                          borderColor: isSelected ? colors.borderAccent : colors.borderSubtle,
+                        },
+                      ]}
+                    >
                       <Ionicons
                         name={item.icon}
                         size={17}
-                        color={isSelected ? COLORS.accentBlue : COLORS.textSecondary}
+                        color={isSelected ? colors.accentBlue : colors.textSecondary}
                       />
                     </View>
                     <View style={styles.personaTextGroup}>
-                      <Text style={styles.prefLabel}>{localized.label}</Text>
-                      <Text style={styles.personaSubtext}>{localized.tagline}</Text>
+                      <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                        {localized.label}
+                      </Text>
+                      <Text style={[styles.personaSubtext, { color: colors.textMuted }]}>
+                        {localized.tagline}
+                      </Text>
                     </View>
                   </View>
 
                   <Ionicons
                     name={isSelected ? 'checkmark-circle' : 'ellipse-outline'}
                     size={20}
-                    color={isSelected ? COLORS.accentBlue : COLORS.textMuted}
+                    color={isSelected ? colors.accentBlue : colors.textMuted}
                   />
                 </Pressable>
               );
             })}
           </GlassCard>
 
-          <Text style={styles.groupHeading}>{t('profile.settingsHeading')}</Text>
+          <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+            {t('interests.title')}
+          </Text>
+          <GlassCard style={styles.sectionCard} padding={SPACING.md}>
+            <Text style={[styles.interestHint, { color: colors.textSecondary }]}>
+              {t('interests.subtitle')}
+            </Text>
+            <View style={styles.interestGrid}>
+              {USER_INTERESTS.map((item) => {
+                const selected = interests.includes(item.id);
+                return (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => toggleInterest(item.id)}
+                    style={({ pressed }) => [
+                      styles.interestChip,
+                      {
+                        backgroundColor: selected
+                          ? colors.tintSecondary
+                          : colors.backgroundPrimary,
+                        borderColor: selected ? colors.borderPurple : colors.borderSubtle,
+                      },
+                      pressed && styles.pressed,
+                    ]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={t(`interests.items.${item.id}`)}
+                  >
+                    <Ionicons
+                      name={item.icon}
+                      size={15}
+                      color={selected ? colors.accentPurple : colors.textSecondary}
+                    />
+                    <Text
+                      style={[
+                        styles.interestChipText,
+                        { color: selected ? colors.textPrimary : colors.textSecondary },
+                      ]}
+                    >
+                      {t(`interests.items.${item.id}`)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </GlassCard>
+
+          <Text style={[styles.groupHeading, { color: colors.textSecondary }]}>
+            {t('profile.settingsHeading')}
+          </Text>
 
           <GlassCard padding={SPACING.md}>
+            <View style={[styles.themeBlock, styles.rowDivider, { borderBottomColor: colors.borderSubtle }]}>
+              <View style={styles.prefLeft}>
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="color-palette-outline" size={17} color={colors.accentBlue} />
+                </View>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('profile.appearance')}
+                </Text>
+              </View>
+              <View style={styles.themePillsRow}>
+                {THEME_OPTIONS.map((opt) => {
+                  const active = opt.id === themeMode;
+                  return (
+                    <Pressable
+                      key={opt.id}
+                      onPress={() => void setThemeMode(opt.id)}
+                      style={[
+                        styles.themePill,
+                        {
+                          backgroundColor: active ? colors.accentBlue : colors.backgroundPrimary,
+                          borderColor: active ? colors.accentBlue : colors.borderGlass,
+                        },
+                      ]}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: active }}
+                    >
+                      <Ionicons
+                        name={opt.icon}
+                        size={13}
+                        color={active ? colors.textOnAccent : colors.textSecondary}
+                      />
+                      <Text
+                        style={[
+                          styles.themePillText,
+                          { color: active ? colors.textOnAccent : colors.textSecondary },
+                        ]}
+                      >
+                        {t(opt.labelKey)}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
+            <Pressable
+              onPress={() => navigation.navigate('TravelPlanner')}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t('travelPlanner.title')}
+            >
+              <View style={styles.prefLeft}>
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="airplane-outline" size={17} color={colors.accentPurple} />
+                </View>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('travelPlanner.title')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+            </Pressable>
+
+            <Pressable
+              onPress={() => navigation.navigate('WeatherCalendar')}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t('homeTools.calendar')}
+            >
+              <View style={styles.prefLeft}>
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="calendar-outline" size={17} color={colors.accentGold} />
+                </View>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('homeTools.calendar')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+            </Pressable>
+
+            <Pressable
+              onPress={() => navigation.navigate('GoldenHour')}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t('homeTools.goldenHour')}
+            >
+              <View style={styles.prefLeft}>
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="sunny-outline" size={17} color={colors.accentGold} />
+                </View>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('homeTools.goldenHour')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+            </Pressable>
+
+            <Pressable
+              onPress={() => navigation.navigate('WeatherJournal')}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t('homeTools.journal')}
+            >
+              <View style={styles.prefLeft}>
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="book-outline" size={17} color={colors.accentGold} />
+                </View>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('homeTools.journal')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+            </Pressable>
+
+            <Pressable
+              onPress={() => navigation.navigate('FamilyDashboard')}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t('homeTools.family')}
+            >
+              <View style={styles.prefLeft}>
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="people-outline" size={17} color={colors.accentGold} />
+                </View>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('homeTools.family')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+            </Pressable>
+
             <Pressable
               onPress={() => navigation.navigate('Language')}
-              style={({ pressed }) => [styles.prefRow, styles.rowDivider, pressed && styles.pressed]}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
               accessibilityRole="button"
               accessibilityLabel={t('profile.changeLanguage')}
             >
               <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="language-outline" size={17} color={COLORS.accentBlue} />
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="language-outline" size={17} color={colors.accentBlue} />
                 </View>
-                <Text style={styles.prefLabel}>{t('profile.changeLanguage')}</Text>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('profile.changeLanguage')}
+                </Text>
               </View>
               <View style={styles.chevronRow}>
-                <Text style={styles.prefValueAccent}>{activeLanguageMeta.nativeName}</Text>
-                <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                <Text style={[styles.prefValueAccent, { color: colors.accentBlue }]}>
+                  {activeLanguageMeta.nativeName}
+                </Text>
+                <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
               </View>
             </Pressable>
 
             <Pressable
               onPress={() => setCustomizeVisible(true)}
-              style={({ pressed }) => [styles.prefRow, styles.rowDivider, pressed && styles.pressed]}
+              style={({ pressed }) => [
+                styles.prefRow,
+                styles.rowDivider,
+                { borderBottomColor: colors.borderSubtle },
+                pressed && styles.pressed,
+              ]}
               accessibilityRole="button"
               accessibilityLabel={t('profile.customizeCards')}
             >
               <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="options-outline" size={17} color={COLORS.accentBlue} />
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="options-outline" size={17} color={colors.accentBlue} />
                 </View>
-                <Text style={styles.prefLabel}>{t('profile.customizeCards')}</Text>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('profile.customizeCards')}
+                </Text>
               </View>
               <View style={styles.chevronRow}>
-                <Text style={styles.prefValue}>
+                <Text style={[styles.prefValue, { color: colors.textMuted }]}>
                   {t('profile.visibleCount', {
                     visible: formatLocalizedNumber(visibleCardCount, language),
                     total: formatLocalizedNumber(cards.length, language),
                   })}
                 </Text>
-                <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
               </View>
             </Pressable>
 
-            <View style={[styles.prefRow, styles.rowDivider]}>
-              <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="thermometer-outline" size={17} color={COLORS.accentBlue} />
-                </View>
-                <Text style={styles.prefLabel}>{t('profile.tempScale')}</Text>
-              </View>
-              <Text style={styles.prefValue}>{t('profile.tempScaleValue')}</Text>
-            </View>
-
             <View style={styles.prefRow}>
               <View style={styles.prefLeft}>
-                <View style={styles.prefIcon}>
-                  <Ionicons name="color-palette-outline" size={17} color={COLORS.accentBlue} />
+                <View
+                  style={[
+                    styles.prefIcon,
+                    { backgroundColor: colors.backgroundPrimary, borderColor: colors.borderSubtle },
+                  ]}
+                >
+                  <Ionicons name="thermometer-outline" size={17} color={colors.accentBlue} />
                 </View>
-                <Text style={styles.prefLabel}>{t('profile.appearance')}</Text>
+                <Text style={[styles.prefLabel, { color: colors.textPrimary }]}>
+                  {t('profile.tempScale')}
+                </Text>
               </View>
-              <Text style={styles.prefValue}>{t('profile.appearanceValue')}</Text>
+              <Text style={[styles.prefValue, { color: colors.textMuted }]}>
+                {t('profile.tempScaleValue')}
+              </Text>
             </View>
           </GlassCard>
         </View>
@@ -414,7 +763,6 @@ const styles = StyleSheet.create({
     width: 260,
     height: 260,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.glowBlue,
   },
   scrollContent: {
     paddingHorizontal: SPACING.md,
@@ -445,13 +793,11 @@ const styles = StyleSheet.create({
   },
   profileName: {
     ...TYPOGRAPHY.sectionTitle,
-    color: COLORS.textPrimary,
     marginBottom: 4,
     lineHeight: 24,
   },
   profileNote: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     lineHeight: 18,
   },
   syncBadge: {
@@ -464,27 +810,18 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
   },
-  syncOkText: {
-    color: COLORS.accentEmerald,
-  },
-  syncWarningText: {
-    color: COLORS.accentPurple,
-  },
   logoutButton: {
     marginTop: SPACING.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     borderRadius: RADII.full,
     paddingVertical: SPACING.sm,
     gap: 6,
   },
   logoutText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
   },
   authActionsBlock: {
     marginTop: SPACING.md,
@@ -492,7 +829,6 @@ const styles = StyleSheet.create({
   },
   configNote: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.accentPurple,
     lineHeight: 18,
   },
   authButtonsRow: {
@@ -511,25 +847,20 @@ const styles = StyleSheet.create({
   },
   authPrimaryText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textPrimary,
   },
   authSecondaryButton: {
     flex: 1,
     height: 44,
     borderRadius: RADII.full,
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   authSecondaryText: {
     ...TYPOGRAPHY.label,
-    color: COLORS.accentBlue,
   },
   groupHeading: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.sm,
     paddingHorizontal: SPACING.xxs,
     lineHeight: 19,
@@ -539,7 +870,6 @@ const styles = StyleSheet.create({
   },
   emptyNote: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     lineHeight: 18,
   },
   personaRow: {
@@ -555,7 +885,6 @@ const styles = StyleSheet.create({
   },
   personaSubtext: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     fontSize: 11,
     lineHeight: 16,
   },
@@ -568,7 +897,6 @@ const styles = StyleSheet.create({
   },
   rowDivider: {
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.borderSubtle,
   },
   prefLeft: {
     flexDirection: 'row',
@@ -580,33 +908,24 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: RADII.sm,
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: SPACING.sm,
   },
-  prefIconActive: {
-    borderColor: COLORS.borderAccent,
-    backgroundColor: 'rgba(77, 159, 255, 0.14)',
-  },
   prefLabel: {
     ...TYPOGRAPHY.cardTitle,
-    color: COLORS.textPrimary,
     lineHeight: 22,
     flexShrink: 1,
   },
   prefValue: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     lineHeight: 18,
     flexShrink: 1,
     textAlign: 'right',
   },
   prefValueAccent: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.accentBlue,
     fontWeight: '600',
     lineHeight: 18,
     flexShrink: 1,
@@ -616,6 +935,52 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+  },
+  interestHint: {
+    ...TYPOGRAPHY.caption,
+    marginBottom: SPACING.sm,
+    lineHeight: 18,
+  },
+  interestGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.xs,
+  },
+  interestChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: RADII.full,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: SPACING.xs,
+    gap: 6,
+  },
+  interestChipText: {
+    ...TYPOGRAPHY.caption,
+    fontWeight: '600',
+    lineHeight: 17,
+  },
+  themeBlock: {
+    paddingVertical: SPACING.sm + 2,
+    gap: SPACING.sm,
+  },
+  themePillsRow: {
+    flexDirection: 'row',
+    gap: SPACING.xs,
+  },
+  themePill: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: RADII.full,
+    paddingVertical: SPACING.xs,
+    gap: 4,
+  },
+  themePillText: {
+    ...TYPOGRAPHY.caption,
+    fontWeight: '600',
   },
   pressed: {
     opacity: 0.78,

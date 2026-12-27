@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { IoniconName } from '../types/weather';
 
 interface AuthTextFieldProps {
@@ -20,7 +21,7 @@ interface AuthTextFieldProps {
 }
 
 /**
- * Accessible dark-navy input field with leading icon, password toggle, and validation error state.
+ * Accessible adaptive input field with leading icon, password toggle, and validation error state.
  */
 export function AuthTextField({
   label,
@@ -35,28 +36,37 @@ export function AuthTextField({
   showToggleLabel = 'Show password',
   hideToggleLabel = 'Hide password',
 }: AuthTextFieldProps) {
+  const { colors } = useTheme();
   const [hidden, setHidden] = useState(secureTextEntry);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
 
-      <View style={[styles.inputBox, error ? styles.inputBoxError : null]}>
+      <View
+        style={[
+          styles.inputBox,
+          {
+            backgroundColor: colors.backgroundPrimary,
+            borderColor: error ? colors.accentPurple : colors.borderGlass,
+          },
+        ]}
+      >
         <Ionicons
           name={icon}
           size={18}
-          color={error ? COLORS.accentPurple : COLORS.accentBlue}
+          color={error ? colors.accentPurple : colors.accentBlue}
         />
         <TextInput
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
-          placeholderTextColor={COLORS.textMuted}
+          placeholderTextColor={colors.textMuted}
           secureTextEntry={secureTextEntry && hidden}
           keyboardType={keyboardType}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
-          style={styles.input}
+          style={[styles.input, { color: colors.textPrimary }]}
         />
         {secureTextEntry ? (
           <Pressable
@@ -67,13 +77,13 @@ export function AuthTextField({
             <Ionicons
               name={hidden ? 'eye-outline' : 'eye-off-outline'}
               size={18}
-              color={COLORS.textSecondary}
+              color={colors.textSecondary}
             />
           </Pressable>
         ) : null}
       </View>
 
-      {error ? <Text style={styles.errorText}>{error}</Text> : null}
+      {error ? <Text style={[styles.errorText, { color: colors.accentPurple }]}>{error}</Text> : null}
     </View>
   );
 }
@@ -84,32 +94,24 @@ const styles = StyleSheet.create({
   },
   label: {
     ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.xs,
     lineHeight: 19,
   },
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundPrimary,
     borderWidth: 1,
-    borderColor: COLORS.borderGlass,
     borderRadius: RADII.md,
     paddingHorizontal: SPACING.md,
     height: 50,
     gap: SPACING.xs,
   },
-  inputBoxError: {
-    borderColor: COLORS.accentPurple,
-  },
   input: {
     flex: 1,
     ...TYPOGRAPHY.body,
-    color: COLORS.textPrimary,
   },
   errorText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.accentPurple,
     marginTop: 4,
     lineHeight: 17,
   },

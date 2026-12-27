@@ -5,7 +5,8 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { COLORS, RADII, SPACING } from '../constants/theme';
+import { RADII, SPACING } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 import type { IoniconName } from '../types/weather';
 import type { RootTabParamList } from './types';
 
@@ -57,6 +58,7 @@ function TabBarItem({
   onPress,
   onLongPress,
 }: TabBarItemProps) {
+  const { colors } = useTheme();
   const config = TAB_CONFIG[routeName];
   const [focusAnim] = useState(() => new Animated.Value(isFocused ? 1 : 0));
 
@@ -90,18 +92,32 @@ function TabBarItem({
       style={({ pressed }) => [styles.tabButton, pressed && styles.tabButtonPressed]}
     >
       <View style={styles.iconSlot}>
-        <Animated.View style={[styles.activePill, { opacity: pillOpacity }]} />
+        <Animated.View
+          style={[
+            styles.activePill,
+            {
+              opacity: pillOpacity,
+              backgroundColor: colors.tintPrimary,
+              borderColor: colors.borderAccent,
+            },
+          ]}
+        />
         <Animated.View style={{ transform: [{ scale: iconScale }] }}>
           <Ionicons
             name={isFocused ? config.activeIcon : config.inactiveIcon}
             size={21}
-            color={isFocused ? COLORS.accentBlue : COLORS.textMuted}
+            color={isFocused ? colors.accentGold : colors.accentSilver}
           />
         </Animated.View>
       </View>
 
       <Text
-        style={[styles.tabLabel, isFocused ? styles.tabLabelActive : styles.tabLabelInactive]}
+        style={[
+          styles.tabLabel,
+          isFocused
+            ? [styles.tabLabelActive, { color: colors.accentGold }]
+            : [styles.tabLabelInactive, { color: colors.textMuted }],
+        ]}
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.75}
@@ -117,11 +133,21 @@ function TabBarItem({
  */
 export function MausamTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomPadding = Math.max(insets.bottom, SPACING.xs);
 
   return (
-    <View style={[styles.container, { paddingBottom: bottomPadding }]}>
+    <View
+      style={[
+        styles.container,
+        {
+          paddingBottom: bottomPadding,
+          backgroundColor: colors.backgroundPrimary,
+          borderTopColor: colors.borderSubtle,
+        },
+      ]}
+    >
       <View style={styles.row} accessibilityRole="tablist">
         {state.routes.map((route, index) => {
           const descriptor = descriptors[route.key];
@@ -169,9 +195,7 @@ export function MausamTabBar({ state, descriptors, navigation }: BottomTabBarPro
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.backgroundPrimary,
     borderTopWidth: 1,
-    borderTopColor: COLORS.borderSubtle,
     paddingTop: SPACING.xs,
     paddingHorizontal: SPACING.xs,
   },
@@ -203,9 +227,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     borderRadius: RADII.full,
-    backgroundColor: 'rgba(77, 159, 255, 0.16)',
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
   },
   tabLabel: {
     fontSize: 11,
@@ -214,11 +236,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   tabLabelActive: {
-    color: COLORS.accentBlue,
     fontWeight: '700',
   },
   tabLabelInactive: {
-    color: COLORS.textMuted,
     fontWeight: '500',
   },
 });

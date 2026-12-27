@@ -2,8 +2,9 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { RADII, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import type { SavedLocationWeatherEntry } from '../hooks/useSavedLocationsWeather';
 import type { FavoriteLocationItem } from '../types/user';
 import { getWeatherIconName } from '../utils/greeting';
@@ -36,6 +37,7 @@ export function SavedLocationsSection({
 }: SavedLocationsSectionProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { colors } = useTheme();
 
   return (
     <View style={styles.section}>
@@ -47,21 +49,34 @@ export function SavedLocationsSection({
         />
         <Pressable
           onPress={onAddLocation}
-          style={({ pressed }) => [styles.addChip, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.addChip,
+            {
+              backgroundColor: colors.backgroundSecondary,
+              borderColor: colors.borderAccent,
+            },
+            pressed && styles.pressed,
+          ]}
           accessibilityRole="button"
           accessibilityLabel={t('favorites.addCityButton')}
         >
-          <Ionicons name="add" size={15} color={COLORS.accentBlue} />
-          <Text style={styles.addChipText}>{t('favorites.addCityButton')}</Text>
+          <Ionicons name="add" size={15} color={colors.accentBlue} />
+          <Text style={[styles.addChipText, { color: colors.accentBlue }]}>
+            {t('favorites.addCityButton')}
+          </Text>
         </Pressable>
       </View>
-      <Text style={styles.sectionSubtitle}>{t('favorites.liveSnapshots')}</Text>
+      <Text style={[styles.sectionSubtitle, { color: colors.textMuted }]}>
+        {t('favorites.liveSnapshots')}
+      </Text>
 
       {entries.length === 0 ? (
         <GlassCard padding={SPACING.md}>
           <View style={styles.emptyRow}>
-            <Ionicons name="location-outline" size={20} color={COLORS.accentBlue} />
-            <Text style={styles.emptyText}>{t('favorites.emptyNote')}</Text>
+            <Ionicons name="location-outline" size={20} color={colors.accentBlue} />
+            <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
+              {t('favorites.emptyNote')}
+            </Text>
           </View>
         </GlassCard>
       ) : (
@@ -97,10 +112,10 @@ export function SavedLocationsSection({
                 >
                   <View style={styles.cardTop}>
                     <View style={styles.cityGroup}>
-                      <Text style={styles.cityName} numberOfLines={1}>
+                      <Text style={[styles.cityName, { color: colors.textPrimary }]} numberOfLines={1}>
                         {location.name}
                       </Text>
-                      <Text style={styles.regionName} numberOfLines={1}>
+                      <Text style={[styles.regionName, { color: colors.textMuted }]} numberOfLines={1}>
                         {location.region}
                       </Text>
                     </View>
@@ -114,13 +129,13 @@ export function SavedLocationsSection({
                       accessibilityRole="button"
                       accessibilityLabel={t('favorites.removeA11y')}
                     >
-                      <Ionicons name="close-circle-outline" size={18} color={COLORS.textMuted} />
+                      <Ionicons name="close-circle-outline" size={18} color={colors.textMuted} />
                     </Pressable>
                   </View>
 
                   {status === 'loading' ? (
                     <View style={styles.stateRow}>
-                      <ActivityIndicator size="small" color={COLORS.accentBlue} />
+                      <ActivityIndicator size="small" color={colors.accentBlue} />
                     </View>
                   ) : status === 'error' || !weather ? (
                     <Pressable
@@ -130,16 +145,21 @@ export function SavedLocationsSection({
                       }}
                       style={styles.errorRow}
                     >
-                      <Ionicons name="refresh-outline" size={15} color={COLORS.accentPurple} />
-                      <Text style={styles.errorText}>{t('common.retry')}</Text>
+                      <Ionicons name="refresh-outline" size={15} color={colors.accentPurple} />
+                      <Text style={[styles.errorText, { color: colors.accentPurple }]}>
+                        {t('common.retry')}
+                      </Text>
                     </Pressable>
                   ) : (
                     <View style={styles.weatherRow}>
                       <View style={styles.tempGroup}>
-                        <Text style={styles.tempValue}>
+                        <Text style={[styles.tempValue, { color: colors.textPrimary }]}>
                           {formatLocalizedNumber(weather.currentTemperature, language)}°
                         </Text>
-                        <Text style={styles.conditionLabel} numberOfLines={1}>
+                        <Text
+                          style={[styles.conditionLabel, { color: colors.textSecondary }]}
+                          numberOfLines={1}
+                        >
                           {conditionText}
                         </Text>
                       </View>
@@ -150,11 +170,11 @@ export function SavedLocationsSection({
                           size={22}
                           color={
                             weather.conditionType === 'sunny'
-                              ? COLORS.accentAmber
-                              : COLORS.accentBlue
+                              ? colors.accentAmber
+                              : colors.accentBlue
                           }
                         />
-                        <Text style={styles.rangeText}>
+                        <Text style={[styles.rangeText, { color: colors.textMuted }]}>
                           {formatLocalizedNumber(weather.highTemp, language)}° /{' '}
                           {formatLocalizedNumber(weather.lowTemp, language)}°
                         </Text>
@@ -188,7 +208,6 @@ const styles = StyleSheet.create({
   },
   sectionSubtitle: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
     paddingHorizontal: SPACING.xxs,
     marginBottom: SPACING.sm,
     lineHeight: 18,
@@ -196,9 +215,7 @@ const styles = StyleSheet.create({
   addChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.borderAccent,
     borderRadius: RADII.full,
     paddingHorizontal: SPACING.sm,
     paddingVertical: 4,
@@ -207,7 +224,6 @@ const styles = StyleSheet.create({
   },
   addChipText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.accentBlue,
     fontWeight: '600',
     lineHeight: 16,
   },
@@ -218,7 +234,6 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
     flex: 1,
     lineHeight: 18,
   },
@@ -244,12 +259,10 @@ const styles = StyleSheet.create({
   },
   cityName: {
     ...TYPOGRAPHY.cardTitle,
-    color: COLORS.textPrimary,
     lineHeight: 21,
   },
   regionName: {
     fontSize: 11,
-    color: COLORS.textMuted,
     lineHeight: 15,
   },
   stateRow: {
@@ -264,7 +277,6 @@ const styles = StyleSheet.create({
   },
   errorText: {
     ...TYPOGRAPHY.caption,
-    color: COLORS.accentPurple,
     fontWeight: '600',
   },
   weatherRow: {
@@ -279,12 +291,10 @@ const styles = StyleSheet.create({
   tempValue: {
     fontSize: 24,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     lineHeight: 28,
   },
   conditionLabel: {
     fontSize: 11,
-    color: COLORS.textSecondary,
     lineHeight: 16,
   },
   rightStats: {
@@ -293,7 +303,6 @@ const styles = StyleSheet.create({
   },
   rangeText: {
     fontSize: 11,
-    color: COLORS.textMuted,
     fontWeight: '600',
   },
   pressed: {

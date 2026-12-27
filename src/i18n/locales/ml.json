@@ -88,6 +88,14 @@
       "alerts": {
         "label": "കാലാവസ്ഥാ മുന്നറിയിപ്പുകൾ",
         "description": "പ്രവചനത്തെ അടിസ്ഥാനമാക്കിയുള്ള സുരക്ഷാ നിർദ്ദേശങ്ങൾ"
+      },
+      "healthInsights": {
+        "label": "ആരോഗ്യവും സുരക്ഷാ വിവരങ്ങളും",
+        "description": "UV സുരക്ഷ, വായു ഗുണനിലവാരം, ജീവിതശൈലി നിർദ്ദേശങ്ങൾ"
+      },
+      "rainTimeline": {
+        "label": "മഴ പ്രവചന ടൈംലൈൻ",
+        "description": "മണിക്കൂർ തോറുമുള്ള മഴ സാധ്യതയും പ്രതീക്ഷിക്കുന്ന മഴയും (mm)"
       }
     }
   },
@@ -152,7 +160,9 @@
       "outdoor": "പുറത്തെ അനുയോജ്യത",
       "bestTime": "പുറത്തിറങ്ങാൻ മികച്ച സമയം",
       "travel": "യാത്രാ നിർദ്ദേശം",
-      "routine": "{{persona}} ദിനചര്യ"
+      "routine": "{{persona}} ദിനചര്യ",
+      "hydration": "ജലാംശം",
+      "sunglasses": "സൺഗ്ലാസ്"
     },
     "wear": {
       "hotFitnessTitle": "വിയർപ്പ് വലിച്ചെടുക്കുന്ന വസ്ത്രം",
@@ -212,6 +222,18 @@
       "fitnessDetail": "5 മിനിറ്റ് വാം-അപ്പിൽ തുടങ്ങി നിങ്ങളുടെ ഊർജ്ജത്തിനനുസരിച്ച് വേഗത നിയന്ത്രിക്കുക.",
       "commuterTitle": "തിരക്കേറിയ സമയത്തിന് മുമ്പ് ഇറങ്ങുക",
       "commuterDetail": "യാത്രാ തടസ്സങ്ങൾ ഒഴിവാക്കാൻ 10 മിനിറ്റ് നേരത്തെ പുറപ്പെടുക."
+    },
+    "hydration": {
+      "highDetail": "അനുഭവപ്പെടുന്ന ചൂട് {{feelsLike}}°C, ആർദ്രത {{humidity}}% — ഇടയ്ക്കിടെ വെള്ളം കുടിക്കുക.",
+      "highTitle": "നന്നായി വെള്ളം കുടിക്കുക",
+      "steadyDetail": "മിതമായ കാലാവസ്ഥ; ദിവസം മുഴുവൻ ആവശ്യത്തിന് വെള്ളം കുടിക്കുക.",
+      "steadyTitle": "സ്ഥിരമായ ജലപാനം"
+    },
+    "sunglasses": {
+      "optionalDetail": "ഉയർന്ന UV {{uvMax}} — നേരിയ വെയിലിൽ കണ്ണട നിർബന്ധമില്ല.",
+      "optionalTitle": "നേരിയ പകൽ വെളിച്ചം",
+      "wearDetail": "UV സൂചിക {{uvMax}} — വെയിലിൽ UV-400 സൺഗ്ലാസ് ധരിക്കുക.",
+      "wearTitle": "സൺഗ്ലാസ് ധരിക്കുക"
     }
   },
   "hourly": {
@@ -339,7 +361,26 @@
       "temp": "താപനില ഹീറ്റ്‌മാപ്പ്",
       "wind": "കാറ്റിന്റെ ഗതി",
       "clouds": "മേഘാവരണം"
-    }
+    },
+    "coordinatesLabel": "{{lat}}, {{lon}}",
+    "currentLocationBtn": "എന്റെ സ്ഥലം",
+    "frameTime": "സമയം {{time}}",
+    "legendHeavy": "കനത്ത മഴ / കൊടുങ്കാറ്റ്",
+    "legendLight": "നേരിയ മഴ",
+    "legendModerate": "മിതമായ മഴ",
+    "legendTitle": "റഡാർ സൂചിക",
+    "mapOfflineBody": "മാപ്പും റഡാറും കാണുന്നതിന് ഇന്റർനെറ്റുമായി ബന്ധിപ്പിക്കുക.",
+    "mapOfflineTitle": "മാപ്പ് ലോഡ് ചെയ്യാനായില്ല",
+    "radarActiveLabel": "ലൈവ് RainViewer റഡാർ",
+    "radarLoading": "ലൈവ് മഴ റഡാർ ലോഡ് ചെയ്യുന്നു...",
+    "radarUnavailableBody": "ലൈവ് റഡാർ ഡാറ്റ ഇപ്പോൾ ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "radarUnavailableTitle": "മഴ റഡാർ ലഭ്യമല്ല",
+    "recenterA11y": "നഗരത്തിലേക്ക് കേന്ദ്രീകരിക്കുക",
+    "retryRadar": "വീണ്ടും ശ്രമിക്കുക",
+    "searchCity": "നഗരം തിരയുക",
+    "toggleRadar": "മഴ റഡാർ",
+    "zoomInA11y": "സൂം ഇൻ",
+    "zoomOutA11y": "സൂം ഔട്ട്"
   },
   "alertsScreen": {
     "title": "അറിയിപ്പുകൾ",
@@ -354,7 +395,13 @@
       "rainDesc": "നിങ്ങളുടെ സ്ഥലത്ത് മഴ എത്തുന്നതിന് മുമ്പ് കുട ഓർമ്മപ്പെടുത്തലുകൾ.",
       "airTitle": "വായു ഗുണനിലവാരവും UV അറിയിപ്പുകളും",
       "airDesc": "AQI അല്ലെങ്കിൽ UV പരിധി കടക്കുമ്പോൾ സഹായകരമായ മുന്നറിയിപ്പുകൾ."
-    }
+    },
+    "checkNowButton": "തത്സമയ അറിയിപ്പുകൾ പരിശോധിക്കുക",
+    "checkedTriggered": "തത്സമയ വിവരങ്ങൾ പ്രകാരം {{count}} അറിയിപ്പ്(കൾ) അയച്ചു.",
+    "checkedClear": "അറിയിപ്പ് പരിധികൾ ഒന്നുമില്ല അല്ലെങ്കിൽ ഇന്ന് ഇതിനകം അയച്ചിട്ടുണ്ട്.",
+    "needPermissionHint": "ആദ്യം മുകളിൽ അറിയിപ്പ് അനുമതി നൽകുക.",
+    "checkedMultiTriggered": "{{locations}} സ്ഥലങ്ങൾ പരിശോധിച്ചു: {{count}} മുന്നറിയിപ്പ്(കൾ) അയച്ചു.",
+    "checkedMultiClear": "{{locations}} സ്ഥലങ്ങൾ പരിശോധിച്ചു: സജീവ പരിധി മുന്നറിയിപ്പുകളില്ല."
   },
   "profile": {
     "title": "പ്രൊഫൈൽ",
@@ -366,7 +413,10 @@
     "tempScale": "താപനില അളവ്",
     "tempScaleValue": "സെൽഷ്യസ് (°C)",
     "appearance": "രൂപം",
-    "appearanceValue": "MAUSAM ഡീപ് നേവി"
+    "appearanceValue": "MAUSAM ഡീപ് നേവി",
+    "themeDark": "ഡാർക്ക്",
+    "themeLight": "ലൈറ്റ്",
+    "themeSystem": "സിസ്റ്റം"
   },
   "languageScreen": {
     "title": "ഭാഷ",
@@ -420,7 +470,11 @@
       "wear": "ഇന്ന് എന്ത് ധരിക്കണം?",
       "outdoor": "പുറത്തിറങ്ങാൻ മികച്ച സമയം?",
       "aqiUv": "UV, AQI & സൂര്യ സമയം",
-      "weekly": "നാളത്തെ പ്രവചനം എന്താണ്?"
+      "weekly": "നാളത്തെ പ്രവചനം എന്താണ്?",
+      "chennai": "ചെന്നൈയിലെ കാലാവസ്ഥ കാണിക്കുക.",
+      "inniku": "ഇന്ന് കാലാവസ്ഥ എങ്ങനെയുണ്ട്?",
+      "mazhai": "നാളെ മഴ പെയ്യുമോ?",
+      "travelTomorrow": "നാളെ യാത്രയ്ക്ക് ഏറ്റവും നല്ല സമയം ഏതാണ്?"
     },
     "replies": {
       "summary": "{{city}}: {{condition}}, {{temp}}°C (അനുഭവപ്പെടുന്നത് {{feels}}°C), കൂടിയത് {{high}}°C / കുറഞ്ഞത് {{low}}°C. {{brief}}",
@@ -432,7 +486,16 @@
       "aqiUv": "{{city}} വിവരങ്ങൾ: UV സൂചിക {{uv}} (ഉയർന്നത് {{uvMax}}). {{aqiPart}}. ഉദയം {{sunrise}}, അസ്തമയം {{sunset}}.",
       "weekly": "{{city}} ഇന്ന്: {{high}}°C / {{low}}°C. നാളത്തെ പ്രവചനം: {{tomorrowCondition}}, {{tomorrowLow}}°C മുതൽ {{tomorrowHigh}}°C വരെ, {{tomorrowRain}}% മഴ സാധ്യത.",
       "windTravel": "{{city}} കാറ്റും യാത്രയും: {{wind}} km/h {{compass}} കാറ്റ്. {{title}} — {{detail}}"
-    }
+    },
+    "autoSpeakOff": "ശബ്ദം ഓഫ്",
+    "autoSpeakOn": "ശബ്ദം ഓൺ",
+    "cityLiveTag": "ലൈവ് ഡാറ്റ: {{city}} · {{temp}}°C",
+    "switchToEnglish": "EN",
+    "switchToTamil": "தமிழ்",
+    "voiceMicA11y": "വോയ്‌സ് ഇൻപുട്ട് സഹായം",
+    "voiceReadAloud": "കേൾക്കുക",
+    "voiceStop": "നിർത്തുക",
+    "voiceUnavailableBanner": "തത്സമയ മൈക്ക് വോയ്‌സ് തിരിച്ചറിയലിന് ഡെവലപ്‌മെന്റ് ബിൽഡ് ആവശ്യമാണ്. കീബോർഡ് മൈക്ക് ഉപയോഗിക്കുകയോ താഴെയുള്ള കമാൻഡുകൾ ടാപ്പ് ചെയ്യുകയോ ചെയ്യുക. ശബ്ദ മറുപടി സജീവമാണ്."
   },
   "notifications": {
     "permissionGrantedTitle": "സ്മാർട്ട് കാലാവസ്ഥാ അറിയിപ്പുകൾ സജീവമാണ്",
@@ -445,7 +508,9 @@
     "extremeForecastTitle": "{{city}} പ്രവചന ഉപദേശം",
     "extremeForecastBody": "പ്രവചനം {{wind}} km/h കാറ്റ് / {{high}}°C ഉയർന്ന ചൂട് കാണിക്കുന്നു. {{disclaimer}}",
     "rainForecastTitle": "മഴ പ്രവചന ഓർമ്മപ്പെടുത്തൽ · {{city}}",
-    "rainForecastBody": "Open-Meteo {{rain}}% മഴ സാധ്യത ({{precipMm}} mm ഇപ്പോൾ) കാണിക്കുന്നു. കുട കരുതുക."
+    "rainForecastBody": "Open-Meteo {{rain}}% മഴ സാധ്യത ({{precipMm}} mm ഇപ്പോൾ) കാണിക്കുന്നു. കുട കരുതുക.",
+    "dailySummaryTitle": "പ്രതിദിന കാലാവസ്ഥാ സംഗ്രഹം · {{city}}",
+    "dailySummaryBody": "ഇപ്പോൾ {{temp}}°C (ഉയർന്നത് {{high}}° / കുറഞ്ഞത് {{low}}°). മഴ {{rain}}%."
   },
   "notificationsPrefs": {
     "title": "അറിയിപ്പ് മുൻഗണനകൾ",
@@ -500,5 +565,168 @@
     "unauthorizedProfileAccess": "മറ്റൊരു ഉപയോക്താവിന്റെ പ്രൊഫൈൽ ആക്സസ് ചെയ്യാൻ നിങ്ങൾക്ക് അനുമതിയില്ല.",
     "syncFailed": "ഓഫ്‌ലൈൻ ആണ് അല്ലെങ്കിൽ ഇപ്പോൾ മുൻഗണനകൾ സമന്വയിപ്പിക്കാനായില്ല.",
     "genericAuthFailed": "പ്രാമാണീകരണം പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക."
+  },
+  "interests": {
+    "title": "താൽപ്പര്യങ്ങളും ജീവിതശൈലിയും",
+    "subtitle": "കാലാവസ്ഥയും ആരോഗ്യ നിർദ്ദേശങ്ങളും ക്രമീകരിക്കാൻ നിങ്ങളുടെ താൽപ്പര്യങ്ങൾ തിരഞ്ഞെടുക്കുക.",
+    "items": {
+      "outdoorSports": "പുറത്തെ കായിക വിനോദങ്ങൾ",
+      "photography": "ഫോട്ടോഗ്രാഫി",
+      "gardening": "തോട്ടപരിപാലനം",
+      "airHealth": "വായുവും ആരോഗ്യവും",
+      "roadTrips": "റോഡ് യാത്രകൾ",
+      "uvCare": "UV & ചർമ്മ സംരക്ഷണം"
+    }
+  },
+  "healthInsights": {
+    "sectionTitle": "ആരോഗ്യവും സുരക്ഷാ വിവരങ്ങളും",
+    "sectionSubtitle": "തത്സമയ കാലാവസ്ഥാ മാർഗ്ഗനിർദ്ദേശം",
+    "aqiTitle": "വായു ഗുണനിലവാരവും ശ്വസനവും",
+    "aqiGood": "PM2.5 {{pm25}} µg/m³ — പുറത്തെ വ്യായാമങ്ങൾക്ക് ശുദ്ധവായു.",
+    "aqiModerate": "മിതമായ വായു ഗുണനിലവാരം; കഠിന വ്യായാമങ്ങൾ നിയന്ത്രിക്കുക.",
+    "aqiSensitive": "വായു മലിനീകരണം കൂടുതൽ; വീടിനുള്ളിൽ വ്യായാമം ചെയ്യുക.",
+    "uvTitle": "UV & സൂര്യപ്രകാശ സുരക്ഷ",
+    "uvPeak": "ഉയർന്ന UV {{uv}}",
+    "uvHighDetail": "ഉയർന്ന സൂര്യപ്രകാശം — SPF 30+, സൺഗ്ലാസ് എന്നിവ ഉപയോഗിക്കുക.",
+    "uvLowDetail": "മിതമായ UV നില; പ്രഭാത വെയിൽ സുഖകരമാണ്.",
+    "comfortTitle": "ഈർപ്പവും താപ സുഖവും",
+    "comfortHumidDetail": "{{feels}}°C അനുഭവപ്പെടുന്നു; പുറത്തുപോകുമ്പോൾ ധാരാളം വെള്ളം കുടിക്കുക.",
+    "comfortDryDetail": "വരണ്ട വായു; വെള്ളം കൈയിൽ കരുതുക.",
+    "comfortBalancedDetail": "സന്തുലിതമായ ഈർപ്പം പുറത്തെ പരിപാടികൾക്ക് അനുയോജ്യമാണ്.",
+    "interestPhotography": "മേഘാവൃതം {{cloud}}% — നല്ല പ്രകാശത്തിനായി രാവിലെയോ വൈകുന്നേരമോ തിരഞ്ഞെടുക്കുക.",
+    "interestGardening": "ഇന്ന് {{rain}}% മഴ സാധ്യത — ചെടികൾക്ക് നനയ്ക്കൽ ക്രമീകരിക്കുക.",
+    "interestRoadTrips": "കാറ്റിന്റെ വേഗത {{wind}} km/h; യാത്രയ്ക്ക് മുമ്പ് പ്രവചനം പരിശോധിക്കുക.",
+    "interestGeneralOutdoor": "{{temp}}°C ഉം {{rain}}% മഴ സാധ്യതയും — മുകളിലെ മികച്ച സമയം പരിശോധിക്കുക."
+  },
+  "travelPlanner": {
+    "title": "സ്മാർട്ട് ട്രാവൽ പ്ലാനർ",
+    "subtitle": "ലക്ഷ്യസ്ഥാന കാലാവസ്ഥയും പാക്കിംഗ് സഹായവും",
+    "quickSubtitle": "യാത്രയും പാക്കിംഗും",
+    "searchPlaceholder": "ലക്ഷ്യസ്ഥാന നഗരം തിരയുക...",
+    "windows": {
+      "today": "ഇന്ന്",
+      "threeDays": "അടുത്ത 3 ദിവസം",
+      "fullWeek": "7-ദിവസ യാത്ര"
+    },
+    "emptyTitle": "ഒരു ലക്ഷ്യസ്ഥാനം തിരഞ്ഞെടുക്കുക",
+    "emptyBody": "തത്സമയ പ്രവചനവും പാക്കിംഗ് നിർദ്ദേശങ്ങളും കാണാൻ മുകളിൽ നഗരം തിരയുക.",
+    "readiness": {
+      "favorable": "അനുയോജ്യം",
+      "favorableDetail": "തിരഞ്ഞെടുത്ത ദിവസങ്ങളിൽ {{city}} യാത്രയ്ക്ക് അനുയോജ്യമായ കാലാവസ്ഥയാണ്.",
+      "packRainGear": "മഴക്കവചം കരുതുക",
+      "rainDetail": "{{city}} പ്രദേശത്ത് {{rain}}% വരെ മഴ സാധ്യതയുണ്ട്; കുട കരുതുക.",
+      "caution": "ജാഗ്രത പാലിക്കുക",
+      "cautionDetail": "{{city}} സമീപം ശക്തമായ കാറ്റോ കൊടുങ്കാറ്റോ സാധ്യത ({{rain}}% മഴ)."
+    },
+    "tempRangeLabel": "താപനില പരിധി",
+    "peakRainLabel": "പരമാവധി മഴ സാധ്യത",
+    "bestSightseeingTitle": "യാത്രയ്ക്ക് മികച്ച സമയം",
+    "packingTitle": "സ്മാർട്ട് വസ്ത്രങ്ങളും പാക്കിംഗ് ലിസ്റ്റും",
+    "forecastTitle": "ലക്ഷ്യസ്ഥാന പ്രതിദിന പ്രവചനം",
+    "packing": {
+      "umbrellaTitle": "ചെറിയ കുടയും റെയിൻ ജാക്കറ്റും",
+      "umbrellaReason": "യാത്രയ്ക്കിടെ {{rain}}% വരെ മഴ സാധ്യത.",
+      "breathableTitle": "ലഘു കോട്ടൺ വസ്ത്രങ്ങൾ",
+      "breathableReason": "പകൽ താപനില {{temp}}°C വരെ ഉയരും.",
+      "layersTitle": "ചൂടുള്ള ജാക്കറ്റും വസ്ത്രങ്ങളും",
+      "layersReason": "കുറഞ്ഞ താപനില {{temp}}°C വരെ താഴാം.",
+      "cottonTitle": "സുഖകരമായ കോട്ടൺ വസ്ത്രങ്ങൾ",
+      "cottonReason": "{{min}}°C–{{max}}°C മിതമായ താപനില.",
+      "sunCareTitle": "സൺസ്ക്രീനും സൺഗ്ലാസും",
+      "sunCareReason": "ഉയർന്ന UV {{uv}}; പകൽ ചർമ്മത്തെ സംരക്ഷിക്കുക.",
+      "hydrationTitle": "വെള്ളക്കുപ്പി",
+      "hydrationReason": "ഈർപ്പം {{humidity}}%; യാത്രയിൽ ജലാംശം നിലനിർത്തുക."
+    },
+    "compareTitle": "നിലവിലെ സ്ഥലം vs ലക്ഷ്യം",
+    "coolerDelta": "{{diff}}°C തണുപ്പ് കൂടുതൽ",
+    "currentCityLabel": "നിലവിൽ · {{city}}",
+    "destCityLabel": "ലക്ഷ്യം · {{city}}",
+    "sameTempDelta": "ഒരേ താപനില",
+    "saveFavorite": "സേവ്",
+    "savedFavorite": "സേവ് ചെയ്തു",
+    "warmerDelta": "+{{diff}}°C ചൂട് കൂടുതൽ"
+  },
+  "rainTimeline": {
+    "title": "മഴ പ്രവചന ടൈംലൈൻ",
+    "subtitle": "മണിക്കൂർ തോറുമുള്ള മഴ",
+    "peakLabel": "ഉയർന്നത് {{percent}}%",
+    "wetWindowNote": "അടുത്ത 12 മണിക്കൂറിൽ {{percent}}% വരെ മഴ സാധ്യതയുണ്ട്.",
+    "dryWindowNote": "അടുത്ത 12 മണിക്കൂറിൽ മഴ സാധ്യത കുറവാണ്.",
+    "expectedTotal": "ആകെ {{mm}} mm",
+    "mmUnit": "mm",
+    "unavailable": "മണിക്കൂർ തോറുമുള്ള മഴ പ്രവചനം ഇപ്പോൾ ലഭ്യമല്ല."
+  },
+  "calendarScreen": {
+    "legendNote": "നിറമുള്ള ബിന്ദു മഴ സാധ്യത (≥45%) സൂചിപ്പിക്കുന്നു. 14 ദിവസത്തെ ലൈവ് പ്രവചനം.",
+    "noForecastBody": "അടുത്ത 14 ദിവസത്തെ ലൈവ് കാലാവസ്ഥാ പ്രവചനം മാത്രമേ ലഭ്യമാകൂ.",
+    "noForecastTitle": "ഈ തീയതിയിൽ പ്രവചനമില്ല",
+    "rainChance": "മഴ സാധ്യത",
+    "subtitle": "14 ദിവസത്തെ കാലാവസ്ഥാ കലണ്ടർ",
+    "tempRange": "താപനില പരിധി",
+    "title": "കാലാവസ്ഥാ കലണ്ടർ"
+  },
+  "familyScreen": {
+    "addMemberTitle": "കുടുംബ സ്ഥലം ചേർക്കുക",
+    "comparisonTitle": "കുടുംബ കാലാവസ്ഥാ താരതമ്യം",
+    "consentToggle": "പങ്കിട്ട ട്രാക്കിംഗിനായി ഈ നഗരം സേവ് ചെയ്യാൻ സമ്മതമുണ്ട്",
+    "coolestLabel": "ഏറ്റവും തണുത്ത സ്ഥലം",
+    "editMemberTitle": "സ്ഥലം തിരുത്തുക",
+    "emptyBody": "താപനില താരതമ്യം ചെയ്യാനും മഴ മുന്നറിയിപ്പുകൾ അറിയാനും സമ്മതത്തോടെ സ്ഥലങ്ങൾ ചേർക്കുക.",
+    "emptyTitle": "കുടുംബ സ്ഥലങ്ങളൊന്നുമില്ല",
+    "memberNamePlaceholder": "പേര് അല്ലെങ്കിൽ ബന്ധം (ഉദാ., അമ്മ, സഹോദരൻ)",
+    "privacyNotice": "വ്യക്തമായ സമ്മതത്തോടെ മാത്രമേ സ്ഥലങ്ങൾ ചേർക്കുകയുള്ളൂ.",
+    "rainAlertTag": "മഴ മുന്നറിയിപ്പ്",
+    "rainAlertsSummary": "{{count}} സ്ഥലത്ത് മഴ സാധ്യത ≥50% ആണ്.",
+    "saveButton": "സേവ് ചെയ്യുക",
+    "selectCityButton": "നഗരം തിരഞ്ഞെടുക്കുക",
+    "subtitle": "പല സ്ഥലങ്ങളുടെ കുടുംബ ട്രാക്കിംഗ്",
+    "title": "കുടുംബ ഡാഷ്‌ബോർഡ്",
+    "updateButton": "അപ്‌ഡേറ്റ് ചെയ്യുക",
+    "warmestLabel": "ഏറ്റവും ചൂടുള്ള സ്ഥലം"
+  },
+  "goldenHour": {
+    "cloudCoverNote": "മിതമായ മേഘങ്ങൾ മനോഹരമായ അസ്തമയ നിറങ്ങൾ നൽകുന്നു.",
+    "cloudCoverTitle": "മേഘാവരണം",
+    "eveningBlueHour": "വൈകുന്നേരം ബ്ലൂ അവർ",
+    "eveningGoldenHour": "വൈകുന്നേരം ഗോൾഡൻ അവർ",
+    "morningBlueHour": "രാവിലെ ബ്ലൂ അവർ",
+    "morningGoldenHour": "രാവിലെ ഗോൾഡൻ അവർ",
+    "recommendedWindow": "മികച്ച ഫോട്ടോഗ്രാഫി സമയം",
+    "subtitle": "സൂര്യ സമയവും ആകാശവും",
+    "suitability": {
+      "diffusedDetail": "കനത്ത മേഘങ്ങൾ ({{cloud}}%) മൃദുവായ വെളിച്ചം നൽകുന്നു.",
+      "diffusedTitle": "മൃദുവായ പ്രകാശം",
+      "dramaticDetail": "സമതുലിത മേഘങ്ങൾ ({{cloud}}%) മനോഹരമായ അസ്തമയ ചിത്രങ്ങൾക്ക് ഉത്തമമാണ്.",
+      "dramaticTitle": "മനോഹര സുവർണ്ണ ആകാശം",
+      "idealDetail": "തെളിഞ്ഞ ആകാശം ({{cloud}}% മേഘം) മികച്ച ഗോൾഡൻ അവർ ചിത്രങ്ങൾക്ക് യോജ്യം.",
+      "idealTitle": "മികച്ച ഗോൾഡൻ അവർ",
+      "wetDetail": "മഴ സാധ്യത ({{rain}}%) കൂടുതലാണ് — ക്യാമറ സംരക്ഷിക്കുക.",
+      "wetTitle": "മഴ സാധ്യതയുള്ള സമയം"
+    },
+    "suitabilityLabel": "ഫോട്ടോഗ്രാഫി അനുയോജ്യത",
+    "sunrise": "സൂര്യോദയം",
+    "sunset": "സൂര്യാസ്തമയം",
+    "title": "ഗോൾഡൻ അവർ പ്ലാനർ",
+    "unavailable": "സൂര്യ സമയ വിവരം ഇപ്പോൾ ലഭ്യമല്ല."
+  },
+  "homeTools": {
+    "calendar": "കലണ്ടർ",
+    "family": "കുടുംബം",
+    "goldenHour": "ഗോൾഡൻ അവർ",
+    "journal": "ഡയറി"
+  },
+  "journalScreen": {
+    "cancelEdit": "റദ്ദാക്കുക",
+    "cloudSyncedNote": "നിങ്ങളുടെ Firebase അക്കൗണ്ടുമായി സുരക്ഷിതമായി സമന്വയിപ്പിച്ചു",
+    "editHeading": "കുറിപ്പ് തിരുത്തുക",
+    "emptyBody": "പ്രിയപ്പെട്ട മഴയും ആകാശവും കാലാവസ്ഥാ ഓർമ്മകളും ഇവിടെ രേഖപ്പെടുത്തുക.",
+    "emptyTitle": "നിങ്ങളുടെ കാലാവസ്ഥാ ഡയറി ശൂന്യമാണ്",
+    "guestLocalNote": "ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു",
+    "newHeading": "പുതിയ കുറിപ്പ് ചേർക്കുക",
+    "noWeatherSnapshot": "കാലാവസ്ഥാ വിവരം ലഭ്യമല്ല",
+    "placeholder": "ഇന്നത്തെ ആകാശത്തെയും കാലാവസ്ഥയെയും കുറിച്ച് എഴുതുക...",
+    "saveButton": "സേവ് ചെയ്യുക",
+    "title": "കാലാവസ്ഥാ ഡയറി",
+    "updateButton": "അപ്‌ഡേറ്റ് ചെയ്യുക"
   }
 }

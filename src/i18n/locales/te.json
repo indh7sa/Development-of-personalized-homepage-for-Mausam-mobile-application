@@ -88,6 +88,14 @@
       "alerts": {
         "label": "వాతావరణ హెచ్చరికలు",
         "description": "సూచన ఆధారిత భద్రతా సమాచారం"
+      },
+      "healthInsights": {
+        "label": "ఆరోగ్య మరియు సౌకర్య వివరాలు",
+        "description": "UV రక్షణ, AQI శ్వాసకోశ మరియు జీవనశైలి సూచనలు"
+      },
+      "rainTimeline": {
+        "label": "వర్షపు అంచనా టైమ్‌లైన్",
+        "description": "గంటవారీ వర్ష సూచన మరియు అంచనా వర్షపాతం (mm)"
       }
     }
   },
@@ -152,7 +160,9 @@
       "outdoor": "బయటి అనుకూలత",
       "bestTime": "బయటకు వెళ్ళే ఉత్తమ సమయం",
       "travel": "ప్రయాణ సూచన",
-      "routine": "{{persona}} దినచర్య"
+      "routine": "{{persona}} దినచర్య",
+      "hydration": "నీటి ఆరోగ్యం",
+      "sunglasses": "కళ్లద్దాలు"
     },
     "wear": {
       "hotFitnessTitle": "చెమట పీల్చుకునే దుస్తులు",
@@ -212,6 +222,18 @@
       "fitnessDetail": "5 నిమిషాల వార్మ్-అప్‌తో ప్రారంభించి మీ శక్తికి తగ్గట్టు వేగం ఎంచుకోండి.",
       "commuterTitle": "రద్దీ సమయానికి ముందే బయలుదేరండి",
       "commuterDetail": "ఆలస్యాన్ని నివారించడానికి 10 నిమిషాలు ముందుగానే ప్రయాణం ప్రారంభించండి."
+    },
+    "hydration": {
+      "highDetail": "అనుభవ ఉష్ణోగ్రత {{feelsLike}}°C, తేమ {{humidity}}% — తరచుగా నీరు త్రాగండి.",
+      "highTitle": "ఎక్కువ నీరు త్రాగండి",
+      "steadyDetail": "సాధారణ స్థితి; రోజంతా తగినంత నీరు త్రాగండి.",
+      "steadyTitle": "సరైన హైడ్రేషన్"
+    },
+    "sunglasses": {
+      "optionalDetail": "గరిష్ట UV {{uvMax}} — తక్కువ ఎండలో కళ్లద్దాలు ఐచ్ఛికం.",
+      "optionalTitle": "తేలికపాటి ఎండ వెలుగు",
+      "wearDetail": "UV సూచిక {{uvMax}} — ఎండలో UV-400 సన్‌గ్లాసెస్ ధరించండి.",
+      "wearTitle": "సన్‌గ్లాసెస్ ధరించండి"
     }
   },
   "hourly": {
@@ -339,7 +361,26 @@
       "temp": "ఉష్ణోగ్రత హీట్‌మ్యాప్",
       "wind": "గాలి ప్రవాహాలు",
       "clouds": "మేఘావృతం"
-    }
+    },
+    "coordinatesLabel": "{{lat}}, {{lon}}",
+    "currentLocationBtn": "నా స్థానం",
+    "frameTime": "సమయం {{time}}",
+    "legendHeavy": "భారీ వర్షం / తుఫాన్",
+    "legendLight": "తేలికపాటి వర్షం",
+    "legendModerate": "మోస్తరు వర్షం",
+    "legendTitle": "రాడార్ సూచిక",
+    "mapOfflineBody": "మ్యాప్ మరియు రాడార్ చూసేందుకు ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి.",
+    "mapOfflineTitle": "మ్యాప్ లోడ్ కాలేదు",
+    "radarActiveLabel": "లైవ్ RainViewer రాడార్",
+    "radarLoading": "లైవ్ వర్ష రాడార్ లోడ్ అవుతోంది...",
+    "radarUnavailableBody": "లైవ్ రాడార్ డేటా ప్రస్తుతం అందుబాటులో లేదు. మళ్లీ ప్రయత్నించండి.",
+    "radarUnavailableTitle": "వర్ష రాడార్ అందుబాటులో లేదు",
+    "recenterA11y": "నగరంపై మళ్లీ కేంద్రీకరించండి",
+    "retryRadar": "మళ్లీ ప్రయత్నించండి",
+    "searchCity": "నగరాన్ని వెతకండి",
+    "toggleRadar": "వర్ష రాడార్",
+    "zoomInA11y": "జూమ్ ఇన్",
+    "zoomOutA11y": "జూమ్ అవుట్"
   },
   "alertsScreen": {
     "title": "హెచ్చరికలు",
@@ -354,7 +395,13 @@
       "rainDesc": "మీ స్థానానికి వర్షం చేరే ముందు సకాలంలో గొడుగు రిమైండర్లు.",
       "airTitle": "గాలి నాణ్యత & UV నోటీసులు",
       "airDesc": "AQI లేదా UV స్థాయిలు మీ పరిమితిని దాటినప్పుడు సహాయక హెచ్చరికలు."
-    }
+    },
+    "checkNowButton": "ప్రత్యక్ష హెచ్చరికలను తనిఖీ చేయండి",
+    "checkedTriggered": "ప్రత్యక్ష డేటా ఆధారంగా {{count}} నోటిఫికేషన్(లు) పంపబడ్డాయి.",
+    "checkedClear": "హెచ్చరిక పరిమితులు లేవు లేదా ఈరోజు ఇప్పటికే పంపబడింది.",
+    "needPermissionHint": "ముందుగా పైన నోటిఫికేషన్ అనుమతిని ప్రారంభించండి.",
+    "checkedMultiTriggered": "{{locations}} ప్రాంతాలు తనిఖీ చేయబడ్డాయి: {{count}} అలర్ట్‌లు పంపబడ్డాయి.",
+    "checkedMultiClear": "{{locations}} ప్రాంతాలు తనిఖీ చేయబడ్డాయి: ప్రస్తుత పరిమితి అలర్ట్‌లు లేవు."
   },
   "profile": {
     "title": "ప్రొఫైల్",
@@ -366,7 +413,10 @@
     "tempScale": "ఉష్ణోగ్రత కొలమానం",
     "tempScaleValue": "సెల్సియస్ (°C)",
     "appearance": "రూపం",
-    "appearanceValue": "MAUSAM డీప్ నేవీ"
+    "appearanceValue": "MAUSAM డీప్ నేవీ",
+    "themeDark": "డార్క్",
+    "themeLight": "లైట్",
+    "themeSystem": "సిస్టమ్"
   },
   "languageScreen": {
     "title": "భాష",
@@ -420,7 +470,11 @@
       "wear": "ఈరోజు ఏమి ధరించాలి?",
       "outdoor": "బయటకు వెళ్ళే ఉత్తమ సమయం?",
       "aqiUv": "UV, AQI & సూర్య సమయాలు",
-      "weekly": "రేపటి సూచన ఏమిటి?"
+      "weekly": "రేపటి సూచన ఏమిటి?",
+      "chennai": "చెన్నై వాతావరణం చూపించు.",
+      "inniku": "ఈరోజు వాతావరణం ఎలా ఉంది?",
+      "mazhai": "రేపు వర్షం పడుతుందా?",
+      "travelTomorrow": "రేపు ప్రయాణానికి ఉత్తమ సమయం ఏది?"
     },
     "replies": {
       "summary": "{{city}}: {{condition}}, {{temp}}°C (అనిపించేది {{feels}}°C), గరిష్టం {{high}}°C / కనిష్టం {{low}}°C. {{brief}}",
@@ -432,7 +486,16 @@
       "aqiUv": "{{city}} వివరాలు: UV సూచిక {{uv}} (గరిష్టం {{uvMax}}). {{aqiPart}}. సూర్యోదయం {{sunrise}}, సూర్యాస్తమయం {{sunset}}.",
       "weekly": "{{city}} ఈరోజు: {{high}}°C / {{low}}°C. రేపటి సూచన: {{tomorrowCondition}}, {{tomorrowLow}}°C నుండి {{tomorrowHigh}}°C, {{tomorrowRain}}% వర్షపు అవకాశం.",
       "windTravel": "{{city}} గాలి & ప్రయాణం: {{wind}} km/h {{compass}} గాలులు. {{title}} — {{detail}}"
-    }
+    },
+    "autoSpeakOff": "వాయిస్ ఆఫ్",
+    "autoSpeakOn": "వాయిస్ ఆన్",
+    "cityLiveTag": "లైవ్ డేటా: {{city}} · {{temp}}°C",
+    "switchToEnglish": "EN",
+    "switchToTamil": "தமிழ்",
+    "voiceMicA11y": "వాయిస్ ఇన్‌పుట్ సహాయం",
+    "voiceReadAloud": "వినండి",
+    "voiceStop": "ఆపండి",
+    "voiceUnavailableBanner": "లైవ్ మైక్ వాయిస్ గుర్తింపుకు డెవలప్‌మెంట్ బిల్డ్ అవసరం. కీబోర్డ్ మైక్ ఉపయోగించండి లేదా కింద కమాండ్‌లు నొక్కండి. వాయిస్ సమాధానం పనిచేస్తోంది."
   },
   "notifications": {
     "permissionGrantedTitle": "స్మార్ట్ వాతావరణ నోటిఫికేషన్లు ప్రారంభించబడ్డాయి",
@@ -445,7 +508,9 @@
     "extremeForecastTitle": "{{city}} కోసం సూచన సలహా",
     "extremeForecastBody": "సూచన {{wind}} km/h గాలులు / {{high}}°C గరిష్టాన్ని చూపుతోంది. {{disclaimer}}",
     "rainForecastTitle": "వర్షపు సూచన రిమైండర్ · {{city}}",
-    "rainForecastBody": "Open-Meteo {{rain}}% వర్షపు అవకాశం ({{precipMm}} mm ప్రస్తుతం) చూపుతోంది. గొడుగు ఉంచుకోండి."
+    "rainForecastBody": "Open-Meteo {{rain}}% వర్షపు అవకాశం ({{precipMm}} mm ప్రస్తుతం) చూపుతోంది. గొడుగు ఉంచుకోండి.",
+    "dailySummaryTitle": "రోజువారీ వాతావరణ సారాంశం · {{city}}",
+    "dailySummaryBody": "ప్రస్తుతం {{temp}}°C (గరిష్ట {{high}}° / కనిష్ట {{low}}°). వర్షం {{rain}}%."
   },
   "notificationsPrefs": {
     "title": "నోటిఫికేషన్ ప్రాధాన్యతలు",
@@ -500,5 +565,168 @@
     "unauthorizedProfileAccess": "మరొక వినియోగదారు ప్రొఫైల్‌ను యాక్సెస్ చేయడానికి మీకు అనుమతి లేదు.",
     "syncFailed": "ఆఫ్‌లైన్ లేదా ప్రాధాన్యతలను సింక్ చేయడం సాధ్యం కాలేదు.",
     "genericAuthFailed": "ప్రమాణీకరణ విఫలమైంది. మళ్ళీ ప్రయత్నించండి."
+  },
+  "interests": {
+    "title": "ఆసక్తులు మరియు జీవనశైలి",
+    "subtitle": "రోజువారీ వాతావరణ మరియు ఆరోగ్య సూచనల కోసం మీ ఆసక్తులను ఎంచుకోండి.",
+    "items": {
+      "outdoorSports": "బయటి క్రీడలు",
+      "photography": "ఫోటోగ్రఫీ",
+      "gardening": "తోటపని",
+      "airHealth": "గాలి & ఆరోగ్యం",
+      "roadTrips": "రోడ్ ట్రిప్స్",
+      "uvCare": "UV & చర్మ రక్షణ"
+    }
+  },
+  "healthInsights": {
+    "sectionTitle": "ఆరోగ్య మరియు సౌకర్య వివరాలు",
+    "sectionSubtitle": "ప్రత్యక్ష వాతావరణ మార్గదర్శనం",
+    "aqiTitle": "గాలి నాణ్యత & శ్వాస",
+    "aqiGood": "PM2.5 {{pm25}} µg/m³ — బయటి వ్యాయామాలకు స్వచ్ఛమైన గాలి.",
+    "aqiModerate": "మధ్యస్థ గాలి నాణ్యత; సున్నితమైన వారు కఠిన వ్యాయామాన్ని తగ్గించండి.",
+    "aqiSensitive": "కాలుష్య కణాలు ఎక్కువగా ఉన్నాయి; ఇంట్లో వ్యాయామం మేలు.",
+    "uvTitle": "UV & ఎండ రక్షణ",
+    "uvPeak": "గరిష్ట UV {{uv}}",
+    "uvHighDetail": "ఎండ తీవ్రత ఎక్కువ — SPF 30+, సన్ గ్లాసెస్ ఉపయోగించండి.",
+    "uvLowDetail": "తక్కువ UV కిరణాలు; ఉదయం ఎండ సౌకర్యవంతంగా ఉంటుంది.",
+    "comfortTitle": "తేమ & ఉష్ణ సౌకర్యం",
+    "comfortHumidDetail": "{{feels}}°C అనుభూతి; బయట తగినంత నీరు త్రాగండి.",
+    "comfortDryDetail": "పొడి గాలి; నీరు వెంట ఉంచుకోండి.",
+    "comfortBalancedDetail": "సమతుల్య తేమ బయటి పనులకు అనుకూలంగా ఉంది.",
+    "interestPhotography": "మేఘావృతం {{cloud}}% — మంచి వెలుతురు కోసం ఉదయం లేదా సాయంత్రం ఎంచుకోండి.",
+    "interestGardening": "ఈరోజు {{rain}}% వర్ష సూచన — మొక్కలకు నీరు పోయడం సర్దుబాటు చేయండి.",
+    "interestRoadTrips": "గాలి వేగం {{wind}} km/h; హైవే ప్రయాణానికి ముందు సూచనలు చూడండి.",
+    "interestGeneralOutdoor": "{{temp}}°C మరియు {{rain}}% వర్ష అవకాశం — పై ఉత్తమ సమయాన్ని చూడండి."
+  },
+  "travelPlanner": {
+    "title": "స్మార్ట్ ట్రావెల్ ప్లానర్",
+    "subtitle": "గమ్యస్థాన వాతావరణం & ప్యాకింగ్ సూచనలు",
+    "quickSubtitle": "ప్రయాణ & ప్యాకింగ్ సలహా",
+    "searchPlaceholder": "గమ్యస్థాన నగరాన్ని శోధించండి...",
+    "windows": {
+      "today": "ఈరోజు",
+      "threeDays": "తదుపరి 3 రోజులు",
+      "fullWeek": "7-రోజుల యాత్ర"
+    },
+    "emptyTitle": "గమ్యస్థానాన్ని ఎంచుకోండి",
+    "emptyBody": "ప్రత్యక్ష వాతావరణం మరియు ప్యాకింగ్ సలహాల కోసం పైన నగరాన్ని శోధించండి.",
+    "readiness": {
+      "favorable": "అనుకూలమైనది",
+      "favorableDetail": "ఎంచుకున్న రోజులలో {{city}} ప్రయాణానికి అనుకూల వాతావరణం ఉంది.",
+      "packRainGear": "వర్ష సామగ్రి తీసుకోండి",
+      "rainDetail": "{{city}} లో {{rain}}% వరకు వర్ష సూచన ఉంది; గొడుగు తీసుకెళ్లండి.",
+      "caution": "జాగ్రత్త అవసరం",
+      "cautionDetail": "{{city}} వద్ద బలమైన గాలులు లేదా తుఫాను సూచన ({{rain}}% వర్షం)."
+    },
+    "tempRangeLabel": "ఉష్ణోగ్రత పరిధి",
+    "peakRainLabel": "గరిష్ట వర్ష ప్రమాదం",
+    "bestSightseeingTitle": "పర్యటనకు ఉత్తమ సమయం",
+    "packingTitle": "స్మార్ట్ దుస్తులు & ప్యాకింగ్ జాబితా",
+    "forecastTitle": "గమ్యస్థాన రోజువారీ అంచనా",
+    "packing": {
+      "umbrellaTitle": "చిన్న గొడుగు & రెయిన్ జాకెట్",
+      "umbrellaReason": "ప్రయాణ సమయంలో {{rain}}% వరకు వర్ష అవకాశం.",
+      "breathableTitle": "తేలికపాటి కాటన్ దుస్తులు",
+      "breathableReason": "గరిష్ట ఉష్ణోగ్రత {{temp}}°C వరకు చేరుతుంది.",
+      "layersTitle": "వెచ్చని జాకెట్ & పొరలు",
+      "layersReason": "కనిష్ట ఉష్ణోగ్రత {{temp}}°C కు పడిపోతుంది.",
+      "cottonTitle": "సౌకర్యవంతమైన కాటన్ దుస్తులు",
+      "cottonReason": "{{min}}°C–{{max}}°C ఆహ్లాదకర వాతావరణం.",
+      "sunCareTitle": "సన్‌స్క్రీన్ & సన్ గ్లాసెస్",
+      "sunCareReason": "గరిష్ట UV {{uv}}; పగటిపూట చర్మాన్ని రక్షించుకోండి.",
+      "hydrationTitle": "నీటి బాటిల్",
+      "hydrationReason": "తేమ {{humidity}}%; ప్రయాణంలో నీరు ఎక్కువగా త్రాగండి."
+    },
+    "compareTitle": "ప్రస్తుత vs గమ్యస్థానం",
+    "coolerDelta": "{{diff}}°C చల్లగా",
+    "currentCityLabel": "ప్రస్తుతం · {{city}}",
+    "destCityLabel": "గమ్యస్థానం · {{city}}",
+    "sameTempDelta": "అదే ఉష్ణోగ్రత",
+    "saveFavorite": "సేవ్",
+    "savedFavorite": "సేవ్ అయింది",
+    "warmerDelta": "+{{diff}}°C వెచ్చగా"
+  },
+  "rainTimeline": {
+    "title": "వర్షపు అంచనా టైమ్‌లైన్",
+    "subtitle": "గంటవారీ వర్షపాతం",
+    "peakLabel": "గరిష్టం {{percent}}%",
+    "wetWindowNote": "తదుపరి 12 గంటల్లో వర్ష అవకాశం {{percent}}% వరకు ఉంది.",
+    "dryWindowNote": "తదుపరి 12 గంటల్లో వర్ష ప్రమాదం తక్కువగా ఉంది.",
+    "expectedTotal": "మొత్తం {{mm}} mm",
+    "mmUnit": "mm",
+    "unavailable": "గంటవారీ వర్ష టైమ్‌లైన్ ప్రస్తుతం అందుబాటులో లేదు."
+  },
+  "calendarScreen": {
+    "legendNote": "రంగు చుక్క వర్షం అవకాశాన్ని (≥45%) చూపుతుంది. 14 రోజుల లైవ్ అంచనా.",
+    "noForecastBody": "రాబోయే 14 రోజుల లైవ్ వాతావరణ అంచనా మాత్రమే అందుబాటులో ఉంది.",
+    "noForecastTitle": "ఈ తేదీకి అంచనా అందుబాటులో లేదు",
+    "rainChance": "వర్షం అవకాశం",
+    "subtitle": "14-రోజుల వాతావరణ క్యాలెండర్",
+    "tempRange": "ఉష్ణోగ్రత స్థాయి",
+    "title": "వాతావరణ క్యాలెండర్"
+  },
+  "familyScreen": {
+    "addMemberTitle": "కుటుంబ ప్రాంతాన్ని జోడించండి",
+    "comparisonTitle": "కుటుంబ వాతావరణ పోలిక",
+    "consentToggle": "పంచుకున్న ట్రాకింగ్ కోసం ఈ నగరాన్ని సేవ్ చేయడానికి సమ్మతి ఉంది",
+    "coolestLabel": "చల్లని ప్రాంతం",
+    "editMemberTitle": "ప్రాంతాన్ని సవరించండి",
+    "emptyBody": "ఉష్ణోగ్రత మరియు వర్షం అలర్ట్‌ల కోసం సమ్మతితో కుటుంబ ప్రాంతాలను జోడించండి.",
+    "emptyTitle": "కుటుంబ ప్రాంతాలు ఇంకా లేవు",
+    "memberNamePlaceholder": "పేరు లేదా బంధం (ఉదా., అమ్మ, సోదరుడు)",
+    "privacyNotice": "స్పష్టమైన సమ్మతితో మాత్రమే ప్రాంతాలు సేవ్ అవుతాయి.",
+    "rainAlertTag": "వర్షం అలర్ట్",
+    "rainAlertsSummary": "{{count}} ప్రాంతం(ల)లో వర్షం అవకాశం ≥50% ఉంది.",
+    "saveButton": "సేవ్ చేయండి",
+    "selectCityButton": "నగరాన్ని ఎంచుకోండి",
+    "subtitle": "బహుళ-ప్రాంత కుటుంబ డ్యాష్‌బోర్డ్",
+    "title": "కుటుంబ డ్యాష్‌బోర్డ్",
+    "updateButton": "అప్‌డేట్ చేయండి",
+    "warmestLabel": "వేడిగా ఉన్న ప్రాంతం"
+  },
+  "goldenHour": {
+    "cloudCoverNote": "మితమైన మేఘాలు అందమైన సూర్యాస్తమయ రంగులను ఇస్తాయి.",
+    "cloudCoverTitle": "మేఘావృతం",
+    "eveningBlueHour": "సాయంత్రం బ్లూ అవర్",
+    "eveningGoldenHour": "సాయంత్రం గోల్డెన్ అవర్",
+    "morningBlueHour": "ఉదయం బ్లూ అవర్",
+    "morningGoldenHour": "ఉదయం గోల్డెన్ అవర్",
+    "recommendedWindow": "ఉత్తమ ఫోటోగ్రఫీ సమయం",
+    "subtitle": "సూర్య సమయం & ఆకాశ స్థితి",
+    "suitability": {
+      "diffusedDetail": "దట్టమైన మేఘాలు ({{cloud}}%) మృదువైన కాంతిని ఇస్తాయి.",
+      "diffusedTitle": "మృదువైన కాంతి",
+      "dramaticDetail": "సమతుల్య మేఘాలు ({{cloud}}%) నాటకీయ సూర్యాస్తమయానికి అనుకూలం.",
+      "dramaticTitle": "అందమైన బంగారు ఆకాశం",
+      "idealDetail": "నిర్మల ఆకాశం ({{cloud}}% మేఘాలు) స్పష్టమైన గోల్డెన్ లైట్ ఇస్తుంది.",
+      "idealTitle": "ఉత్తమ గోల్డెన్ అవర్",
+      "wetDetail": "వర్షం అవకాశం ({{rain}}%) ఎక్కువ — కెమెరాను జాగ్రత్తగా ఉంచండి.",
+      "wetTitle": "వర్ష సూచన స్థితి"
+    },
+    "suitabilityLabel": "ఫోటోగ్రఫీ అనుకూలత",
+    "sunrise": "సూర్యోదయం",
+    "sunset": "సూర్యాస్తమయం",
+    "title": "గోల్డెన్ అవర్ ప్లానర్",
+    "unavailable": "సూర్య సమయ వివరాలు ప్రస్తుతం అందుబాటులో లేవు."
+  },
+  "homeTools": {
+    "calendar": "క్యాలెండర్",
+    "family": "కుటుంబం",
+    "goldenHour": "గోల్డెన్ అవర్",
+    "journal": "డైరీ"
+  },
+  "journalScreen": {
+    "cancelEdit": "రద్దు",
+    "cloudSyncedNote": "మీ Firebase ఖాతాలో సురక్షితంగా సింక్ చేయబడింది",
+    "editHeading": "గమనికను సవరించండి",
+    "emptyBody": "గుర్తుండిపోయే వాతావరణ అనుభవాలను ఇక్కడ నమోదు చేయండి.",
+    "emptyTitle": "మీ వాతావరణ డైరీ ఖాళీగా ఉంది",
+    "guestLocalNote": "ఈ పరికరంలో సేవ్ చేయబడింది",
+    "newHeading": "కొత్త గమనిక జోడించండి",
+    "noWeatherSnapshot": "వాతావరణ వివరాలు లేవు",
+    "placeholder": "ఈరోజు ఆకాశం లేదా వాతావరణం గురించి రాయండి...",
+    "saveButton": "సేవ్ చేయండి",
+    "title": "వాతావరణ డైరీ",
+    "updateButton": "అప్‌డేట్ చేయండి"
   }
 }
