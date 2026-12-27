@@ -4,7 +4,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1B2F66,50:4D9FFF,100:9366FF&height=220&section=header&text=MAUSAM&fontSize=68&fontColor=ffffff&animation=fadeIn&desc=Your%20Weather.%20Your%20Lifestyle.%20Your%20Experience.&descSize=18&fontAlignY=36&descAlignY=58" alt="MAUSAM banner" width="100%" />
 
 <img src="./assets/icon.png" alt="MAUSAM app icon" width="130" />
-Link:https://mausam-weather-kr5ewwtr4-indhusanjay09-4767.vercel.app/
+
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=19&duration=3000&pause=1000&color=4D9FFF&center=true&vCenter=true&width=650&lines=A+weather+homepage+that+knows+your+day;5+lifestyles.+6+languages.+Live+forecasts.;Making+Weather+Personal)](https://git.io/typing-svg)
 
 **Development of Personalized Homepage for Mausam Mobile Application**
